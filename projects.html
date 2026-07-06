@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <title>Aryabod Nikpour | Projects</title>
@@ -23,64 +26,102 @@
         </div>
     </nav>
 
-    <h1 class="page-title"> Projects </h1>
+    <div class="page-title-wrap">
+        <div class="kicker">Things I've built</div>
+        <h1>Projects</h1>
+        <p>A selection of personal and university projects, from web apps to databases and utilities.</p>
+    </div>
 
-    <div class="featured">
-        
-        <div class="item">
-            <img src="assets/todo.png" onerror="this.src='assets/logo.png'" alt="ToDo App">
-            <div class="details">
-                <a href="#" target="_blank"><h3> ToDo App Task Manager </h3></a>
-                <div class="item-info">
-                   <div class="year-badge">2025</div> 
-                   <h4> HTML, CSS, JS </h4>
+    <div class="content">
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <img class="thumb" src="assets/airbnb-erd.svg" alt="Airbnb-style database schema diagram">
+                <div class="card-body">
+                    <h3><a href="assets/airbnb-database.sql" download="airbnb-database.sql">Airbnb-Style SQL Database</a></h3>
+                    <p>
+                        A complete relational database for a booking platform, built for the IU course
+                        "Build a Data Mart with SQL". Covers the full workflow: a normalized 20-table
+                        schema with junction tables and a recursive user-referral relationship,
+                        constraint-enforced sample data, and 10 analytical queries using multi-table
+                        joins and aggregations for insights like top-rated listings and revenue per host.
+                    </p>
+                    <div class="card-meta">
+                        <div class="year-badge">2026</div>
+                        <span class="tech-tag">SQL</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">Database Design</span>
+                    </div>
                 </div>
-                <p>
-                    A dynamic task management application built with vanilla JavaScript. Features include adding, editing, and deleting tasks, as well as local storage integration to persist data.
-                </p>
             </div>
-        </div>
 
-        <div class="item">
-            <img src="assets/portfolio.png" alt="Portfolio Website">
-            <div class="details">
-                <a href="https://github.com/Aryabod/aryabod.github.io" target="_blank"><h3> Portfolio Website </h3></a>
-                <div class="item-info">
-                   <div class="year-badge">2025</div> 
-                   <h4> HTML, CSS </h4>
+            <div class="project-card">
+                <img class="thumb" src="assets/todo.png" onerror="this.src='assets/logo.png'" alt="ToDo App">
+                <div class="card-body">
+                    <h3><a href="https://github.com/Aryabod/ToDo---DLBCSPJWD01" target="_blank">ToDo App</a></h3>
+                    <p>
+                        A full-stack task manager built for a university web development course. Features
+                        user sign-up and login, task creation, editing, completion filters, and a fully
+                        responsive interface.
+                    </p>
+                    <div class="card-meta">
+                        <div class="year-badge">2025</div>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Tailwind CSS</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">Node.js</span>
+                    </div>
                 </div>
-                <p>
-                    A fully responsive personal portfolio website designed to showcase professional experience and projects. Features a modern dark theme and mobile-friendly navigation.
-                </p>
             </div>
-        </div>
 
-        <div class="item">
-            <img src="assets/couchelec.png" alt="Electronic Layer Calculator">
-            <div class="details">
-                <a href="#" target="_blank"><h3> Electronic Layer Calculator </h3></a>
-                <div class="item-info">
-                   <div class="year-badge">2020</div> 
-                   <h4> Python </h4>
+            <div class="project-card">
+                <img class="thumb" src="assets/portfolio.png" alt="Portfolio Website">
+                <div class="card-body">
+                    <h3><a href="https://github.com/Aryabod/aryabod.github.io" target="_blank">Portfolio Website</a></h3>
+                    <p>
+                        This fully responsive personal portfolio, designed to showcase my experience and
+                        projects. Hand-built with no frameworks, featuring a modern dark theme and
+                        mobile-friendly navigation.
+                    </p>
+                    <div class="card-meta">
+                        <div class="year-badge">2024</div>
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                    </div>
                 </div>
-                <p>
-                    A Python-based utility tool that calculates electron configurations for chemical elements. Useful for chemistry students to quickly determine electron shells.
-                </p>
             </div>
-        </div>
 
+            <div class="project-card">
+                <img class="thumb" src="assets/couchelec.png" alt="Electronic Layer Calculator">
+                <div class="card-body">
+                    <h3>Electronic Layer Calculator</h3>
+                    <p>
+                        A Python utility that calculates electron configurations for chemical elements,
+                        a handy tool for chemistry students to quickly determine electron shells.
+                    </p>
+                    <div class="card-meta">
+                        <div class="year-badge">2020</div>
+                        <span class="tech-tag">Python</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </div>
 
     <footer>
-        <div class="socials"> 
-            <a href="https://www.linkedin.com/in/aryabod-nikpour-192391188/" target="_blank">
-                <i class='bx bxl-linkedin-square'></i>
+        <div class="socials">
+            <a href="https://www.linkedin.com/in/aryabod-nikpour-192391188/" target="_blank" aria-label="LinkedIn">
+                <i class='bx bxl-linkedin'></i>
             </a>
-            <a href="mailto:aryabod1383@gmail.com" target="_blank">
-                <i class="bx bxl-gmail"></i>
+            <a href="mailto:aryabod1383@gmail.com" aria-label="Email">
+                <i class="bx bx-envelope"></i>
+            </a>
+            <a href="https://github.com/Aryabod" target="_blank" aria-label="GitHub">
+                <i class='bx bxl-github'></i>
             </a>
         </div>
-        <p> Copyright ©2024, All rights reserved</p>
+        <p>© 2026 Aryabod Nikpour. All rights reserved.</p>
     </footer>
 
 </body>
