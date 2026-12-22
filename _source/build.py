@@ -140,7 +140,10 @@ def page(name,title,desc,body,here=''):
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="https://aryabod.github.io/assets/Profile.jpg">
+<meta property="og:image" content="https://aryabod.github.io/assets/share/{name}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
