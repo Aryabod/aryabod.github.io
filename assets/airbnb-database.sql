@@ -1,13 +1,16 @@
 -- =============================================================
 -- Airbnb-Style Database
 -- Course: DLBDSPBDM01 - Build a Data Mart in SQL
--- Student: Aryabod Nikpour | Matriculation: 92130892
+-- Student: Aryabod Nikpour
 -- Phase 2: Development / Implementation
 -- =============================================================
 
 -- =============================================================
 -- TABLE CREATION
 -- =============================================================
+
+-- SQLite only enforces foreign keys when asked to
+PRAGMA foreign_keys = ON;
 
 -- Create Roles table (defines user types: Admin, Host, Guest, etc.)
 CREATE TABLE Roles (

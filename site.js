@@ -1,0 +1,57 @@
+// Dropdowns: the details grow open under their title while the page glides to them.
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let glide = 0;
+for (const stop of ['wheel', 'touchstart', 'keydown']) addEventListener(stop, () => cancelAnimationFrame(glide), { passive: true });
+
+document.addEventListener('click', (event) => {
+    const summary = event.target.closest('summary');
+    if (!summary || calm.matches) return;
+    event.preventDefault();
+    const details = summary.parentNode, panel = summary.nextElementSibling;
+    const closing = details.open && !details.classList.contains('closing');
+    const from = details.open ? getComputedStyle(panel).height : '0px';
+    panel.getAnimations().forEach((a) => a.cancel());
+    details.open = true;
+    details.classList.toggle('closing', closing);
+    const full = panel.offsetHeight;
+    const shut = { height: '0px', paddingTop: 0, paddingBottom: 0, opacity: 0 }, open = { height: full + 'px', opacity: 1 };
+    const timing = { duration: closing ? 280 : 480, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' };
+    panel.style.overflow = 'clip';
+    const grow = panel.animate(closing ? [{ height: from }, shut] : [from === '0px' ? shut : { height: from }, open], timing);
+    grow.onfinish = () => {
+        panel.style.overflow = '';
+        if (closing) { details.open = false; details.classList.remove('closing'); }
+    };
+    cancelAnimationFrame(glide);
+    if (closing) return;
+    // Glide until all the details show, or until the title reaches the top of the screen.
+    const nav = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const title = (summary.querySelector('h3') || summary).getBoundingClientRect().top - nav - 24;
+    const rest = panel.getBoundingClientRect().top + full + 40 - innerHeight;
+    const far = Math.min(title, rest), start = scrollY, t0 = performance.now();
+    if (far <= 0) return;
+    const step = (now) => {
+        const t = Math.min(1, Math.max(0, now - t0) / 600);
+        scrollTo({ top: start + far * (1 - (1 - t) ** 3), behavior: 'instant' });
+        if (t < 1) glide = requestAnimationFrame(step);
+    };
+    glide = requestAnimationFrame(step);
+});
+
+// Links to an item, such as #todo, also open it.
+const openTarget = (hash) => {
+    const details = document.getElementById(hash.slice(1))?.closest('details');
+    if (details) details.open = true;
+};
+openTarget(location.hash);
+addEventListener('hashchange', () => openTarget(location.hash));
+document.addEventListener('click', (event) => openTarget(event.target.closest('a[href^="#"]')?.hash || ''));
+
+// Marks the section you are in, in the top bar.
+const links = [...document.querySelectorAll('.bar nav a[href^="#"]')];
+const mark = () => {
+    const eye = innerHeight * 0.4, atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const now = atEnd ? links.at(-1) : links.findLast((a) => document.querySelector(a.hash).getBoundingClientRect().top <= eye);
+    for (const a of links) a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+};
+for (const e of ['scroll', 'resize', 'load']) if (links.length) addEventListener(e, mark, { passive: true });
