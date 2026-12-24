@@ -64,6 +64,11 @@ document.addEventListener('click', (event) => {
     cv.showPopover();
 });
 
+// While a window is open, the keyboard stays in it.
+for (const pop of document.querySelectorAll('#cv, #touch')) pop.addEventListener('beforetoggle', (event) => {
+    for (const e of document.querySelectorAll('.bar, main, footer')) e.inert = event.newState === 'open';
+});
+
 // Another language opens at the section you are in.
 document.getElementById('lang')?.addEventListener('click', (event) => {
     const link = event.target.closest('a'), here = links.find((a) => a.hasAttribute('aria-current'));

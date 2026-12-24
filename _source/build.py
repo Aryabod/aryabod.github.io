@@ -127,6 +127,7 @@ LANGS={'en':'English','fr':'Français','de':'Deutsch','es':'Español'}
 SITE,WORDS,used_words,problems='https://aryabod.github.io/',{},set(),set()
 for block in open('_source/translations.txt').read().split('\n\n'):
     lines=[l for l in block.split('\n') if l and l[0]!='#']
+    problems|={f'listed twice: {k}' for k in [l[2:] for l in lines if l[0]=='='] or lines[:1] if k in WORDS}
     for l in lines:
         if l[0]=='=': WORDS[l[2:]]=dict.fromkeys(LANGS,l[2:])
     if lines and lines[0][0]!='=':
@@ -180,7 +181,7 @@ def page(name,title,desc,body,here=''):
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="https://aryabod.github.io/assets/share/{name}.jpg">
+<meta property="og:image" content="{SITE}assets/share/{name}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -271,7 +272,7 @@ for old in ("projects","experience","education","about"):
     <meta charset="UTF-8">
     <title>Aryabod Nikpour | Portfolio</title>
     <meta http-equiv="refresh" content="0; url=./#{old}">
-    <link rel="canonical" href="https://aryabod.github.io/">
+    <link rel="canonical" href="{SITE}">
 </head>
 <body><p><a href="./#{old}">This page has moved</a></p></body>
 </html>

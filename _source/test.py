@@ -1,6 +1,7 @@
-# Uses every page in every language like a visitor would. Run after build.py: python3 _source/test.py (needs a Mac with Chrome)
+# Uses every page in every language like a visitor would. It builds the pages first: python3 _source/test.py (needs a Mac with Chrome)
 import glob, http.server, json, os, queue, subprocess, sys, tempfile, threading
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+subprocess.run([sys.executable,"_source/build.py"],check=True)
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ALL='''const touch=$("#touch"),cv=$("#cv"),lang=$("#lang"),bar=$(".bar").getBoundingClientRect(),title=$("h1").getBoundingClientRect(),first=($(".up")||$("h1")).getBoundingClientRect();
 ok(first.top>=bar.bottom&&title.bottom<=innerHeight,"the title is not on the first screen");
@@ -10,10 +11,11 @@ const parts=[...document.querySelectorAll(".who,.bar nav a,.end .btn")].map(e=>e
 ok(!parts.some((a,i)=>parts.some((b,j)=>i<j&&a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)),"the top bar overlaps itself");
 press($("[popovertarget=touch]:not(.shut)"));await wait(500);
 ok(touch.matches(":popover-open")&&[...touch.querySelectorAll("a")].filter(a=>a.checkVisibility()).length==2,"Get in touch does not show email and LinkedIn");
-press($("#touch .shut"));await wait(300);ok(!touch.matches(":popover-open"),"the contact window does not close");
+ok($("main").inert,"the keyboard can leave the contact window");
+press($("#touch .shut"));await wait(300);ok(!touch.matches(":popover-open"),"the contact window does not close");ok(!$("main").inert,"the page stays off after a window closes");
 for(const b of document.querySelectorAll("[data-cv]")){press(b);await wait(500);const s=$(".sheet img"),r=cv.getBoundingClientRect(),d=$("#cv [download]").getBoundingClientRect();
 for(let i=0;i<30&&!s.naturalWidth;i++)await wait(100);
-ok(cv.matches(":popover-open")&&s.naturalWidth>1000&&s.checkVisibility(),"the resume does not show");
+ok(cv.matches(":popover-open")&&s.naturalWidth>1000&&s.checkVisibility(),"the resume does not show");ok($("main").inert,"the keyboard can leave the resume window");
 ok(r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&d.height&&d.bottom<=r.bottom&&s.parentNode.clientHeight>60,"the resume window does not fit");
 press($("#cv .shut"));await wait(200);ok(!cv.matches(":popover-open"),"the resume window does not close")}
 press($("[popovertarget=lang]"));await wait(400);const all=[...lang.querySelectorAll("a")].filter(a=>a.checkVisibility());
@@ -38,7 +40,8 @@ for page in glob.glob("*.html")+glob.glob("??/*.html"):
     if 'id="touch"' not in html: continue # only forwards to the home page
     visit(page,"laptop",ALL+(HOME if page.endswith("index.html") else ""),[1280,800],html)
     visit(page,"phone",ALL,[390,844],html)
-    visit(page,"small phone",ALL,[360,640],html)
+    visit(page,"small phone",ALL,[320,568],html)
+    visit(page,"phone with larger text",ALL,[390,844],html.replace("<html ","<html style=font-size:130% "))
     visit(page,"phone sideways",ALL,[844,390],html)
     visit(page,"small phone sideways",ALL,[667,331],html)
     if "/" not in page: visit(page,"old browser",OLD,[1280,800],html.replace(" popover "," ").replace("</head>","<style>"+open("style.css").read().replace("selector(:popover-open)","selector(:unknown)").replace("url(assets","url(/assets")+"</style></head>"))
@@ -56,6 +59,7 @@ class Server(http.server.SimpleHTTPRequestHandler):
         self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(page.encode())
     def do_POST(self):
         results.put(json.loads(self.rfile.read(int(self.headers["Content-Length"])))); self.send_response(204); self.end_headers()
+http.server.ThreadingHTTPServer.request_queue_size=256 # Chrome asks for many files at once
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Server)
 server.handle_error=lambda *x: None # Chrome drops a picture when its page closes; a page that fails is reported below
 threading.Thread(target=server.serve_forever,daemon=True).start()
