@@ -70,10 +70,15 @@ fr Télécharger le PDF (en anglais)
 de PDF herunterladen (Englisch)
 es Descargar PDF (en inglés)
 
-Open full size
-fr Ouvrir en grand
-de In voller Größe öffnen
-es Abrir a tamaño completo
+Full size
+fr Agrandir
+de Vergrößern
+es Ampliar
+
+Smaller
+fr Réduire
+de Verkleinern
+es Reducir
 
 The resume of Aryabod Nikpour, one page. The PDF has the same text.
 fr Le CV d’Aryabod Nikpour, une page. Le PDF contient le même texte.

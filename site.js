@@ -45,7 +45,13 @@ const openTarget = (hash) => {
 };
 openTarget(location.hash);
 addEventListener('hashchange', () => openTarget(location.hash));
-document.addEventListener('click', (event) => openTarget(event.target.closest('a[href^="#"]')?.hash || ''));
+document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    openTarget(link.hash);
+    // Only links within the page glide; coming from another page goes straight to the section.
+    if (!calm.matches) document.documentElement.style.scrollBehavior = 'smooth';
+});
 
 // Marks the section you are in, in the top bar.
 const links = [...document.querySelectorAll('.bar nav a[href^="#"]')];
@@ -56,12 +62,17 @@ const mark = () => {
 };
 for (const e of ['scroll', 'resize', 'load']) if (links.length) addEventListener(e, mark, { passive: true });
 
-// The resume opens in a window. Without this, or in an older browser, the link opens the PDF.
+// The resume opens in a window: large from the top of the home page, smaller from elsewhere.
+// Without this, or in an older browser, the link downloads the PDF.
 const cv = document.getElementById('cv');
 document.addEventListener('click', (event) => {
-    if (!event.target.closest('[data-cv]') || !cv?.showPopover || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (event.target.closest('[data-size]')) cv.classList.toggle('big');
+    const link = event.target.closest('[data-cv]');
+    if (!link || !cv?.showPopover) return;
     event.preventDefault();
+    cv.classList.toggle('big', !!link.closest('.open'));
     cv.showPopover();
+    cv.querySelector('.sheet').scrollTop = 0;
 });
 
 // While a window is open, the keyboard stays in it.

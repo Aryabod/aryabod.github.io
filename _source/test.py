@@ -3,7 +3,8 @@ import glob, http.server, json, os, queue, subprocess, sys, tempfile, threading
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 subprocess.run([sys.executable,"_source/build.py"],check=True)
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-ALL='''const touch=$("#touch"),cv=$("#cv"),lang=$("#lang"),bar=$(".bar").getBoundingClientRect(),title=$("h1").getBoundingClientRect(),first=($(".up")||$("h1")).getBoundingClientRect();
+ALL='''ok(getComputedStyle(document.documentElement).scrollBehavior=="auto","arriving at a section scrolls instead of jumping");
+const touch=$("#touch"),cv=$("#cv"),lang=$("#lang"),bar=$(".bar").getBoundingClientRect(),title=$("h1").getBoundingClientRect(),first=($(".up")||$("h1")).getBoundingClientRect();
 ok(first.top>=bar.bottom&&title.bottom<=innerHeight,"the title is not on the first screen");
 ok(!wide(document.documentElement),"the page scrolls sideways");
 for(const e of document.querySelectorAll(".bar,.bar .btn,.bar nav,h1,h2,h3,.btn"))ok(!e.checkVisibility()||!wide(e),"text does not fit: "+(e.className||e.tagName)+" "+e.textContent.trim().slice(0,30));
@@ -13,14 +14,17 @@ press($("[popovertarget=touch]:not(.shut)"));await wait(500);
 ok(touch.matches(":popover-open")&&[...touch.querySelectorAll("a")].filter(a=>a.checkVisibility()).length==2,"Get in touch does not show email and LinkedIn");
 ok($("main").inert,"the keyboard can leave the contact window");
 press($("#touch .shut"));await wait(300);ok(!touch.matches(":popover-open"),"the contact window does not close");ok(!$("main").inert,"the page stays off after a window closes");
-for(const b of document.querySelectorAll("[data-cv]")){press(b);await wait(500);const s=$(".sheet img"),r=cv.getBoundingClientRect(),d=$("#cv [download]").getBoundingClientRect();
+for(const b of document.querySelectorAll("[data-cv]")){press(b);await wait(500);const s=$(".sheet img");
 for(let i=0;i<30&&!s.naturalWidth;i++)await wait(100);
-ok(cv.matches(":popover-open")&&s.naturalWidth>1000&&s.checkVisibility(),"the resume does not show");ok($("main").inert,"the keyboard can leave the resume window");
-ok(r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&d.height&&d.bottom<=r.bottom&&s.parentNode.clientHeight>60,"the resume window does not fit");
+ok(cv.matches(":popover-open")&&s.naturalWidth>500&&s.checkVisibility(),"the resume does not show");ok($("main").inert,"the keyboard can leave the resume window");
+const width=[];for(const size of [1,2]){const r=cv.getBoundingClientRect(),d=$("#cv [download]").getBoundingClientRect();width.push(s.clientWidth);
+ok(r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&d.height&&d.bottom<=r.bottom&&s.parentNode.clientHeight>60,"the resume window does not fit");press($("[data-size]"));await wait(500)}
+ok(b.closest(".open")?width[0]>width[1]:width[0]<width[1],"the resume has the wrong size");
 press($("#cv .shut"));await wait(200);ok(!cv.matches(":popover-open"),"the resume window does not close")}
 press($("[popovertarget=lang]"));await wait(400);const all=[...lang.querySelectorAll("a")].filter(a=>a.checkVisibility());
 ok(all.length==4&&all.every(a=>a.getBoundingClientRect().right<=innerWidth),"the language menu does not show");
-for(const a of all){const t=await(await fetch(a.href)).text();ok(t.includes(`<html lang="${a.lang}">`)&&(document.title.includes("not found")||a.pathname.split("/").pop()==PAGE.replace("index.html","")),"wrong page for "+a.lang)}'''
+for(const a of all){const t=await(await fetch(a.href)).text();ok(t.includes(`<html lang="${a.lang}">`)&&(document.title.includes("not found")||a.pathname.split("/").pop()==PAGE.replace("index.html","")),"wrong page for "+a.lang)}
+ok(![...document.querySelectorAll('[href$=".pdf"]')].some(a=>!a.download),"a link leaves the site for the PDF");'''
 HOME='''for(const s of document.querySelectorAll("summary")){const d=s.parentNode;
 press(s);await wait(800);ok(d.open&&s.nextElementSibling.offsetHeight>50,s.id+" does not open");
 press(s);await wait(500);ok(!d.open,s.id+" does not close")}

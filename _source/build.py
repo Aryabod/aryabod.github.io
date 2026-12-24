@@ -193,16 +193,16 @@ def page(name,title,desc,body,here=''):
 <header class="bar glass">
 <a class="who" href="{"#top" if home else "./"}"><img src="assets/profile-small.webp" width="44" height="44" alt=""><span><b>Aryabod Nikpour</b><small>AI and XR engineer at MATSUKO</small></span></a>
 <nav aria-label="Sections">{nav}</nav>
-<div class="end"><!--language--><a class="btn main" href="assets/Resume.pdf" data-cv>Resume</a></div>
+<div class="end"><!--language--><a class="btn main" href="assets/Resume.pdf" download="Resume.pdf" data-cv>Resume</a></div>
 </header>
 <main>
 {body}
 </main>
-<footer><p>© Aryabod Nikpour</p><a href="assets/Resume.pdf" data-cv>Resume</a><a href="https://github.com/Aryabod" target="_blank">GitHub</a>{"" if home else '<button class="btn" popovertarget="touch">Get in touch</button>'}</footer>
+<footer><p>© Aryabod Nikpour</p><a href="assets/Resume.pdf" download="Resume.pdf" data-cv>Resume</a><a href="https://github.com/Aryabod" target="_blank">GitHub</a>{"" if home else '<button class="btn" popovertarget="touch">Get in touch</button>'}</footer>
 <nav id="lang" class="glass pop" popover aria-label="Language"><!--languages--></nav>
 <div id="cv" class="glass pop" popover role="dialog" aria-label="Resume"><div class="pop-top"><h2>Resume</h2>{SHUT.replace("touch","cv")}</div>
-<a class="sheet" href="assets/Resume.pdf" target="_blank"><img src="assets/resume.webp" width="1240" height="1754" loading="lazy" alt="The resume of Aryabod Nikpour, one page. The PDF has the same text."></a>
-<div class="acts"><a class="btn main" href="assets/Resume.pdf" download="Resume.pdf" autofocus>Download PDF</a><a class="btn" href="assets/Resume.pdf" target="_blank">Open full size</a></div></div>
+<div class="sheet" tabindex="0"><img src="assets/resume.svg" width="595" height="842" loading="lazy" alt="The resume of Aryabod Nikpour, one page. The PDF has the same text."></div>
+<div class="acts"><a class="btn main" href="assets/Resume.pdf" download="Resume.pdf" autofocus>Download PDF</a><button class="btn" data-size><span>Full size</span><span>Smaller</span></button></div></div>
 <div id="touch" class="glass pop" popover role="dialog" aria-label="Get in touch"><div class="pop-top"><h2>Get in touch</h2>{SHUT}</div>
 {WAYS}</div>
 </body>
@@ -226,7 +226,7 @@ home=f'''<header class="open">
 <img class="me" src="assets/profile.webp" width="1600" height="1600" alt="Aryabod Nikpour, smiling, at an outdoor café">
 <h1>Aryabod Nikpour</h1>
 <p>I build AI and XR apps at MATSUKO, where I’m one of the engineers behind Ori and Matsumi. I’m also a third&#8209;year computer science student.</p>
-<div class="acts"><a class="btn main" href="assets/Resume.pdf" data-cv>View resume</a><button class="btn" popovertarget="touch">Get in touch</button></div>
+<div class="acts"><a class="btn main" href="assets/Resume.pdf" download="Resume.pdf" data-cv>View resume</a><button class="btn" popovertarget="touch">Get in touch</button></div>
 </header>
 <section id="work" class="wide">
 <div class="title"><h2>My work at MATSUKO</h2><p>MATSUKO makes holograms and AI you can talk to face to face. I’m one of the engineers on the team.</p></div>
