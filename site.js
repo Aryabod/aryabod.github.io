@@ -75,6 +75,13 @@ document.addEventListener('click', (event) => {
     cv.querySelector('.sheet').scrollTop = 0;
 });
 
+// Safari on iPhone shows a PDF instead of saving it. It does save one that is not labelled as a PDF.
+if (/Version\/[\d.]+ (Mobile\/\w+ )?Safari/.test(navigator.userAgent)) cv?.querySelector('[download]').addEventListener('click', async (event) => {
+    event.preventDefault();
+    const { href, download } = event.currentTarget, pdf = await (await fetch(href)).blob();
+    Object.assign(document.createElement('a'), { download, href: URL.createObjectURL(pdf.slice(0, pdf.size, 'application/octet-stream')) }).click();
+});
+
 // While a window is open, the keyboard stays in it.
 for (const pop of document.querySelectorAll('#cv, #touch')) pop.addEventListener('beforetoggle', (event) => {
     for (const e of document.querySelectorAll('.bar, main, footer')) e.inert = event.newState === 'open';
@@ -83,5 +90,7 @@ for (const pop of document.querySelectorAll('#cv, #touch')) pop.addEventListener
 // Another language opens at the section you are in.
 document.getElementById('lang')?.addEventListener('click', (event) => {
     const link = event.target.closest('a'), here = links.find((a) => a.hasAttribute('aria-current'));
-    if (link && here) link.hash = here.hash;
+    if (!link) return;
+    link.hash = here ? here.hash : '';
+    event.currentTarget.hidePopover();
 });

@@ -15,10 +15,10 @@
 = Lycée Français de Vienne
 = Python
 
-AI and XR engineer at MATSUKO
-fr Ingénieur IA et XR chez MATSUKO
-de KI- und XR-Entwickler bei MATSUKO
-es Ingeniero de IA y XR en MATSUKO
+R&D engineer at MATSUKO
+fr Ingénieur R&D chez MATSUKO
+de F&E-Entwickler bei MATSUKO
+es Ingeniero de I+D en MATSUKO
 
 Sections
 fr Rubriques
@@ -80,11 +80,6 @@ fr Réduire
 de Verkleinern
 es Reducir
 
-The resume of Aryabod Nikpour, one page. The PDF has the same text.
-fr Le CV d’Aryabod Nikpour, une page. Le PDF contient le même texte.
-de Der Lebenslauf von Aryabod Nikpour, eine Seite. Das PDF enthält denselben Text.
-es El CV de Aryabod Nikpour, una página. El PDF contiene el mismo texto.
-
 Get in touch
 fr Me contacter
 de Kontakt
@@ -145,10 +140,10 @@ fr L’assistante IA de MATSUKO dans des boutiques Orange
 de MATSUKOs KI-Assistentin in Orange-Shops
 es La asistente de IA de MATSUKO en tiendas Orange
 
-I helped take her from prototype to real stores, working across the app, the AI and day-to-day reliability.
-fr J’ai contribué à la faire passer du prototype à une utilisation réelle en boutique, en travaillant sur l’application, l’IA et la fiabilité au quotidien.
-de Ich habe geholfen, sie vom Prototyp in echte Shops zu bringen, und an der App, der KI und der Zuverlässigkeit im Alltag gearbeitet.
-es Ayudé a llevarla del prototipo a tiendas reales, trabajando en la aplicación, la IA y la fiabilidad del día a día.
+I helped take Ori from prototype to real stores, working across the app, the AI and day-to-day reliability.
+fr J’ai contribué à faire passer Ori du prototype à une utilisation réelle en boutique, en travaillant sur l’application, l’IA et la fiabilité au quotidien.
+de Ich habe geholfen, Ori vom Prototyp in echte Shops zu bringen, und an der App, der KI und der Zuverlässigkeit im Alltag gearbeitet.
+es Ayudé a llevar a Ori del prototipo a tiendas reales, trabajando en la aplicación, la IA y la fiabilidad del día a día.
 
 Ori smiling from her display in an Orange store, with a tablet in front of her
 fr Ori sourit sur son écran dans une boutique Orange, une tablette devant elle
@@ -165,10 +160,10 @@ fr L’IA de MATSUKO avec laquelle on parle face à face
 de MATSUKOs KI für Gespräche von Angesicht zu Angesicht
 es La IA de MATSUKO con la que puedes hablar cara a cara
 
-I help develop the app and the AI behind it, and make talking to her feel more natural.
-fr Je participe au développement de l’application et de l’IA qui la fait fonctionner, et je contribue à rendre les échanges avec elle plus naturels.
-de Ich entwickle die App und die KI dahinter mit und trage dazu bei, dass sich Gespräche mit ihr natürlicher anfühlen.
-es Ayudo a desarrollar la aplicación y la IA que hay detrás, y a que hablar con ella resulte más natural.
+I help develop Matsumi’s app and the AI behind it, and make talking to her feel more natural.
+fr Je participe au développement de l’application Matsumi et de l’IA qui la fait fonctionner, et je contribue à rendre les échanges avec elle plus naturels.
+de Ich entwickle die App von Matsumi und die KI dahinter mit und trage dazu bei, dass sich Gespräche mit ihr natürlicher anfühlen.
+es Ayudo a desarrollar la aplicación de Matsumi y la IA que hay detrás, y a que hablar con ella resulte más natural.
 
 Someone standing in front of a display that shows Matsumi
 fr Une personne debout devant un écran qui affiche Matsumi
@@ -220,10 +215,15 @@ fr Ce que je fais
 de Was ich mache
 es Lo que hago
 
-Helped bring a realistic, AI-driven virtual assistant from prototype to public deployment in retail.
-fr J’ai contribué à faire passer une assistante virtuelle réaliste, pilotée par l’IA, du prototype au déploiement public en magasin.
-de Ich habe geholfen, eine realistische, KI-gesteuerte virtuelle Assistentin vom Prototyp in den öffentlichen Einsatz im Einzelhandel zu bringen.
-es Ayudé a llevar una asistente virtual realista, basada en IA, del prototipo al uso público en tiendas.
+Helped bring <1>Ori</1>, MATSUKO’s AI assistant in Orange stores, from prototype to public launch.
+fr J’ai contribué à faire passer <1>Ori</1>, l’assistante IA de MATSUKO dans des boutiques Orange, du prototype au lancement public.
+de Ich habe geholfen, <1>Ori</1>, MATSUKOs KI-Assistentin in Orange-Shops, vom Prototyp bis zum öffentlichen Start zu bringen.
+es Ayudé a llevar a <1>Ori</1>, la asistente de IA de MATSUKO en tiendas Orange, del prototipo al lanzamiento público.
+
+Help develop <1>Matsumi</1>, MATSUKO’s AI you can talk to face to face, across the app and the AI behind it.
+fr Je participe au développement de <1>Matsumi</1>, l’IA de MATSUKO avec laquelle on parle face à face, de l’application à l’IA qui la fait fonctionner.
+de Ich entwickle <1>Matsumi</1> mit, MATSUKOs KI für Gespräche von Angesicht zu Angesicht, sowohl die App als auch die KI dahinter.
+es Ayudo a desarrollar <1>Matsumi</1>, la IA de MATSUKO con la que puedes hablar cara a cara, tanto la aplicación como la IA que hay detrás.
 
 Build immersive applications for Apple Vision Pro, Meta Quest, and other headsets.
 fr Je développe des applications immersives pour l’Apple Vision Pro, le Meta Quest et d’autres casques.
@@ -498,7 +498,7 @@ es Ingeniero de software de I+D
 Made by
 fr Créée par
 de Entwickelt von
-es Creado por
+es Creada por
 
 <1>MATSUKO</1>, for Orange Slovensko
 fr <1>MATSUKO</1>, pour Orange Slovensko
@@ -570,10 +570,10 @@ fr Ori sur un écran, à côté de téléphones et d’un téléviseur dans une 
 de Ori auf einem Display neben Handys und einem Fernseher in einem Orange-Shop
 es Ori en una pantalla junto a teléfonos y un televisor en una tienda Orange
 
-Ori in an Orange store. Photo: MATSUKO.
-fr Ori dans une boutique Orange. Photo : MATSUKO.
-de Ori in einem Orange-Shop. Foto: MATSUKO.
-es Ori en una tienda Orange. Foto: MATSUKO.
+Ori in an Orange store. Photo: Orange Slovensko.
+fr Ori dans une boutique Orange. Photo : Orange Slovensko.
+de Ori in einem Orange-Shop. Foto: Orange Slovensko.
+es Ori en una tienda Orange. Foto: Orange Slovensko.
 
 Status
 fr Statut
@@ -637,7 +637,7 @@ es Matsumi. Imagen: MATSUKO.
 
 Wardrobe app
 fr Application garde-robe
-de Kleiderschrank-App
+de Kleider&shy;schrank-App
 es Aplicación de armario virtual
 
 2026, JavaScript and AI
@@ -750,14 +750,14 @@ fr Crédits
 de Quellen
 es Créditos
 
-Item scoring and clothing data are adapted from the open-source <1>Wardrowbe</1> project. The clothes in these screenshots are sample drawings.
-fr La notation des vêtements et les données associées sont adaptées du projet open source <1>Wardrowbe</1>. Les vêtements de ces captures d’écran sont des dessins d’exemple.
-de Die Bewertung der Kleidungsstücke und die Kleidungsdaten sind aus dem Open-Source-Projekt <1>Wardrowbe</1> übernommen und angepasst. Die Kleidungsstücke in diesen Screenshots sind Beispielzeichnungen.
-es La puntuación de las prendas y los datos de ropa están adaptados del proyecto de código abierto <1>Wardrowbe</1>. La ropa de estas capturas son dibujos de ejemplo.
+Item scoring, outfit rules, clothing data and parts of the AI prompts are adapted from the open-source <1>Wardrowbe</1> project. The clothes in these screenshots are sample drawings.
+fr La notation des vêtements, les règles d’association des tenues, les données sur les vêtements et une partie des instructions données à l’IA sont adaptées du projet open source <1>Wardrowbe</1>. Les vêtements de ces captures d’écran sont des dessins d’exemple.
+de Die Bewertung der Kleidungsstücke, die Outfit-Regeln, die Kleidungsdaten und Teile der KI-Prompts sind aus dem Open-Source-Projekt <1>Wardrowbe</1> übernommen und angepasst. Die Kleidungsstücke in diesen Screenshots sind Beispielzeichnungen.
+es La puntuación de las prendas, las reglas para combinar conjuntos, los datos de ropa y parte de las instrucciones para la IA están adaptados del proyecto de código abierto <1>Wardrowbe</1>. La ropa de estas capturas son dibujos de ejemplo.
 
 Airbnb-style SQL database
 fr Base de données SQL façon Airbnb
-de SQL‑Datenbank nach Airbnb-Vorbild
+de SQL-Datenbank nach Airbnb-Vorbild
 es Base de datos SQL al estilo de Airbnb
 
 2026, SQL and SQLite
@@ -911,7 +911,7 @@ de Auf GitHub ansehen
 es Ver en GitHub
 
 What it does
-fr Ce qu’elle fait
+fr Fonctionnalités
 de Funktionen
 es Qué hace
 
@@ -930,20 +930,20 @@ fr Cocher les tâches, et afficher ou masquer celles qui sont terminées.
 de Aufgaben abhaken und erledigte ein- oder ausblenden.
 es Permite marcar tareas como hechas y mostrar u ocultar las terminadas.
 
-Works on phones, tablets and desktops.
-fr Fonctionne sur téléphone, tablette et ordinateur.
-de Funktioniert auf Handy, Tablet und Computer.
-es Funciona en móviles, tabletas y ordenadores.
+A layout that adapts to phones, tablets and desktops.
+fr Une mise en page adaptée au téléphone, à la tablette et à l’ordinateur.
+de Ein Layout, das sich an Handy, Tablet und Computer anpasst.
+es Un diseño que se adapta a móviles, tabletas y ordenadores.
 
 How it’s built
 fr Comment c’est fait
 de Wie sie gebaut ist
-es Cómo está hecho
+es Cómo se hizo
 
-The interface is a React app styled with Tailwind CSS. It talks to an Express.js server, which stores accounts and tasks in a JSON file. That is enough for a course project and easy for anyone to run. The repository has setup steps and written test cases.
-fr L’interface est une application React mise en forme avec Tailwind CSS. Elle communique avec un serveur Express.js, qui enregistre les comptes et les tâches dans un fichier JSON. C’est suffisant pour un projet de cours et facile à lancer pour tout le monde. Le dépôt contient les étapes d’installation et des cas de test rédigés.
-de Die Oberfläche ist eine React-App, gestaltet mit Tailwind CSS. Sie kommuniziert mit einem Express.js-Server, der Konten und Aufgaben in einer JSON-Datei speichert. Das reicht für ein Kursprojekt und lässt sich von allen leicht starten. Das Repository enthält eine Anleitung zur Einrichtung und ausformulierte Testfälle.
-es La interfaz es una aplicación React con estilos de Tailwind CSS. Se comunica con un servidor Express.js, que guarda las cuentas y las tareas en un archivo JSON. Es suficiente para un proyecto de clase y cualquiera puede ejecutarlo fácilmente. El repositorio incluye los pasos de instalación y casos de prueba documentados.
+The interface is a React app styled with Tailwind CSS. It talks to an Express.js server, which stores accounts and tasks in a JSON file. That is enough for a course project. The repository has setup steps and written test cases.
+fr L’interface est une application React mise en forme avec Tailwind CSS. Elle communique avec un serveur Express.js, qui enregistre les comptes et les tâches dans un fichier JSON. C’est suffisant pour un projet de cours. Le dépôt contient les étapes d’installation et des cas de test rédigés.
+de Die Oberfläche ist eine React-App, gestaltet mit Tailwind CSS. Sie kommuniziert mit einem Express.js-Server, der Konten und Aufgaben in einer JSON-Datei speichert. Das reicht für ein Kursprojekt. Das Repository enthält eine Anleitung zur Einrichtung und ausformulierte Testfälle.
+es La interfaz es una aplicación React con estilos de Tailwind CSS. Se comunica con un servidor Express.js, que guarda las cuentas y las tareas en un archivo JSON. Es suficiente para un proyecto de clase. El repositorio incluye los pasos de instalación y casos de prueba documentados.
 
 Portfolio website
 fr Site portfolio
@@ -966,7 +966,7 @@ de Die Startseite dieser Website
 es La página de inicio de este sitio
 
 Started
-fr Début
+fr Commencé en
 de Begonnen
 es Desde
 
@@ -997,7 +997,7 @@ es GitHub Pages lo aloja gratis y lo actualiza cada vez que subo un cambio.
 
 Electronic layer calculator
 fr Calculateur de couches électroniques
-de Elektronenschalen-Rechner
+de Elektronen&shy;schalen-Rechner
 es Calculadora de capas electrónicas
 
 2020, Python

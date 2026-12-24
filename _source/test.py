@@ -1,24 +1,28 @@
-# Uses every page in every language like a visitor would. It builds the pages first: python3 _source/test.py (needs a Mac with Chrome)
-import glob, http.server, json, os, queue, subprocess, sys, tempfile, threading
+# Uses every page in every language like a visitor would. It builds the pages first: python3 _source/test.py (needs a Mac with Chrome and pdftotext)
+import glob, http.server, json, os, queue, re, subprocess, sys, tempfile, threading
+from html import unescape
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-subprocess.run([sys.executable,"_source/build.py"],check=True)
+if subprocess.run([sys.executable,"_source/build.py"]).returncode: sys.exit(1)
+words=lambda t:sorted(re.findall(r"\w+",t))
+if words(unescape(re.sub("<[^>]*>"," ",open("_source/resume.html").read().split("<body>")[1])))!=words(subprocess.run(["pdftotext","assets/Resume.pdf","-"],capture_output=True,text=True,check=True).stdout): sys.exit("The PDF differs from resume.html: run python3 _source/resume.py")
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ALL='''ok(getComputedStyle(document.documentElement).scrollBehavior=="auto","arriving at a section scrolls instead of jumping");
+document.body.style.overflowWrap="normal";const off=()=>[...document.querySelectorAll(".bar,main,footer")].every(e=>e.inert)&&getComputedStyle(document.documentElement).overflow=="hidden";
 const touch=$("#touch"),cv=$("#cv"),lang=$("#lang"),bar=$(".bar").getBoundingClientRect(),title=$("h1").getBoundingClientRect(),first=($(".up")||$("h1")).getBoundingClientRect();
 ok(first.top>=bar.bottom&&title.bottom<=innerHeight,"the title is not on the first screen");
 ok(!wide(document.documentElement),"the page scrolls sideways");
+for(const e of document.querySelectorAll(".tile h3,.tile .go"))ok(e.getBoundingClientRect().right<=e.closest(".tile").getBoundingClientRect().right,"a card cuts off: "+e.textContent.trim());
 for(const e of document.querySelectorAll(".bar,.bar .btn,.bar nav,h1,h2,h3,.btn"))ok(!e.checkVisibility()||!wide(e),"text does not fit: "+(e.className||e.tagName)+" "+e.textContent.trim().slice(0,30));
 const parts=[...document.querySelectorAll(".who,.bar nav a,.end .btn")].map(e=>e.getBoundingClientRect()).filter(r=>r.width);
 ok(!parts.some((a,i)=>parts.some((b,j)=>i<j&&a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)),"the top bar overlaps itself");
 press($("[popovertarget=touch]:not(.shut)"));await wait(500);
 ok(touch.matches(":popover-open")&&[...touch.querySelectorAll("a")].filter(a=>a.checkVisibility()).length==2,"Get in touch does not show email and LinkedIn");
-ok($("main").inert,"the keyboard can leave the contact window");
+ok(off()&&touch.autofocus,"the page behind the contact window still works");
 press($("#touch .shut"));await wait(300);ok(!touch.matches(":popover-open"),"the contact window does not close");ok(!$("main").inert,"the page stays off after a window closes");
-for(const b of document.querySelectorAll("[data-cv]")){press(b);await wait(500);const s=$(".sheet img");
-for(let i=0;i<30&&!s.naturalWidth;i++)await wait(100);
-ok(cv.matches(":popover-open")&&s.naturalWidth>500&&s.checkVisibility(),"the resume does not show");ok($("main").inert,"the keyboard can leave the resume window");
+for(const b of document.querySelectorAll("[data-cv]")){press(b);await wait(500);const s=$(".sheet"),text=s.shadowRoot.querySelector(".page");
+ok(cv.matches(":popover-open")&&text.innerText.includes("Work Experience")&&text.offsetHeight>500&&!wide(s),"the resume does not show");ok(off()&&s.autofocus,"the page behind the resume window still works");
 const width=[];for(const size of [1,2]){const r=cv.getBoundingClientRect(),d=$("#cv [download]").getBoundingClientRect();width.push(s.clientWidth);
-ok(r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&d.height&&d.bottom<=r.bottom&&s.parentNode.clientHeight>60,"the resume window does not fit");press($("[data-size]"));await wait(500)}
+ok(r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&d.height&&d.bottom<=r.bottom&&s.clientHeight>60,"the resume window does not fit");press($("[data-size]"));await wait(500)}
 ok(b.closest(".open")?width[0]>width[1]:width[0]<width[1],"the resume has the wrong size");
 press($("#cv .shut"));await wait(200);ok(!cv.matches(":popover-open"),"the resume window does not close")}
 press($("[popovertarget=lang]"));await wait(400);const all=[...lang.querySelectorAll("a")].filter(a=>a.checkVisibility());
@@ -30,7 +34,11 @@ HOME='''for(const s of document.querySelectorAll("summary")){const d=s.parentNod
 press(s);await wait(800);ok(d.open&&s.nextElementSibling.offsetHeight>50,s.id+" does not open");
 press(s);await wait(500);ok(!d.open,s.id+" does not close")}
 $("#experience").scrollIntoView({behavior:"instant"});press($("#matsuko"));await wait(250);press($('.bar a[href="#about"]'));await wait(2500);
-ok(Math.abs($("#about").getBoundingClientRect().top)<300,"the menu does not work while a dropdown opens");'''
+ok(Math.abs($("#about").getBoundingClientRect().top)<300,"the menu does not work while a dropdown opens");
+ok($(".bar [aria-current]")?.hash=="#about","the bar does not mark the section");
+press($("[popovertarget=lang]"));const fr=$("#lang a[lang=fr]");fr.addEventListener("click",e=>e.preventDefault(),{once:true});fr.click();
+ok(fr.hash=="#about"&&!lang.matches(":popover-open"),"another language does not open at the same section");
+location.hash="#dell";await wait(300);ok($("#dell").parentNode.open,"a link to a job does not open it");'''
 OLD='ok(![...document.querySelectorAll(".pop,[popovertarget]")].some(e=>e.checkVisibility()),"the windows show in browsers without popover");ok($("[data-cv]").getAttribute("href").endsWith("Resume.pdf"),"no way to the resume");'
 visits,sizes={},{}
 def visit(page,name,steps,size,html):
