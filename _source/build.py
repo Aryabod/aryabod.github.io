@@ -1,6 +1,6 @@
 # Writes every page of the site. Edit the text here, then run: python3 _source/build.py
 # The look is in style.css and the behaviour in site.js; edit those directly.
-import os, re
+import glob, os, re, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def photo(f,w,h,alt): return f'<img class="pic" loading="lazy" src="assets/{f}.webp" width="{w}" height="{h}" alt="{alt}">'
 PHONES='''<div class="phones">
@@ -12,14 +12,14 @@ SIZE={"todo.webp":(1200,675),"portfolio.webp":(1600,1025)}
 def shot(f,alt): return f'<img class="shot" src="assets/{f}" width="{SIZE[f][0]}" height="{SIZE[f][1]}" loading="lazy" alt="{alt}">'
 TODO=shot("todo.webp","ToDo app showing a task list"); PORT=shot("portfolio.webp","The home page of this website"); CALC='<img class="diagram" src="assets/shells.svg" width="580" height="300" loading="lazy" alt="Drawing of an aluminium atom with 2, 8 and 3 electrons in its shells">'
 
-# slug, name, colour, size, meta, card text, media
-W=[("ori","My part in Ori","night","half","MATSUKO’s AI assistant in Orange stores","I helped take her from prototype to real stores, working across the app, the AI and day-to-day reliability.",photo("ori-kiosk",901,1281,"Ori smiling from her display in an Orange store, with a tablet in front of her")),
-("matsumi","My part in Matsumi","mist","half","MATSUKO’s AI you can talk to face to face","I help develop the app and the AI behind it, and make talking to her feel more natural.",photo("matsumi-portrait",1080,1368,"Matsumi, a photorealistic AI character with purple and red hair"))]
-P=[("wardrobe","Wardrobe app","sun","wide","2026, JavaScript and AI","Suggests a daily outfit from my own clothes and the weather, and tracks laundry and ironing.",PHONES),
-("airbnb-database","Airbnb-style SQL database","blue","large","2026, SQL and SQLite","A 21-table relational database for a booking platform, with sample data and analytical queries.",ERD),
-("todo","ToDo app","mint","","2025, React and Express.js","A full-stack task manager with user accounts.",TODO),
-("portfolio","Portfolio website","coral","","2024, HTML and CSS","This site, built by hand with no frameworks.",PORT),
-("layer-calculator","Electronic layer calculator","ink","large","2020, Python","Gives the electron configuration of the first 20 elements, to help chemistry students.",CALC)]
+# slug, name, meta, card text, media
+W=[("ori","My part in Ori","MATSUKO’s AI assistant in Orange stores","I helped take her from prototype to real stores, working across the app, the AI and day-to-day reliability.",photo("ori-kiosk",901,1281,"Ori smiling from her display in an Orange store, with a tablet in front of her")),
+("matsumi","My part in Matsumi","MATSUKO’s AI you can talk to face to face","I help develop the app and the AI behind it, and make talking to her feel more natural.",photo("matsumi-portrait",1080,1368,"Matsumi, a photorealistic AI character with purple and red hair"))]
+P=[("wardrobe","Wardrobe app","2026, JavaScript and AI","Suggests a daily outfit from my own clothes and the weather, and tracks laundry and ironing.",PHONES),
+("airbnb-database","Airbnb-style SQL database","2026, SQL and SQLite","A 21-table relational database for a booking platform, with sample data and analytical queries.",ERD),
+("todo","ToDo app","2025, React and Express.js","A full-stack task manager with user accounts.",TODO),
+("portfolio","Portfolio website","2024, HTML and CSS","This site, in plain HTML and CSS with no frameworks.",PORT),
+("layer-calculator","Electronic layer calculator","2020, Python","Gives the electron configuration of the first 20 elements, to help chemistry students.",CALC)]
 nl="\n"
 J=[("matsuko","MATSUKO","matsuko.jpg","Software R&amp;D Engineer, full&#8209;time","Sep 2025 to present","Košice, Slovakia, hybrid","On the team behind the AI assistants Ori and Matsumi, and apps for XR headsets."),
 ("lenovo","Lenovo","lenovo_logo.jpg","Customer Care Executive, full&#8209;time","Nov 2023 to Jun 2024","Bratislava, Slovakia, hybrid","High-priority customer escalations. Recognised for resolving the most in a quarter."),
@@ -57,7 +57,7 @@ detail("matsumi",W,
 ("About Matsumi",'''<p>Matsumi is a team effort, and a MATSUKO product announced in June 2026. She looks at you, listens and answers out loud, in real-time 3D. She can help you plan a day, practise a language or rehearse a difficult call, and she always says she’s an AI.</p>
                     <p>Companies can give her their own face, voice and knowledge. <a href="#ori">Ori</a>, the assistant in Orange stores, is built on her.</p>'''),
 ("Meet her",ul(ext("https://www.matsumi.ai/","Try the free beta at matsumi.ai"),ext("https://www.einpresswire.com/article/919785449","Read the launch announcement")))],
-hero=photo("matsumi-display",1600,900,"Someone standing in front of a display that shows Matsumi")+'<p class="caption muted">Matsumi on a display. Image: MATSUKO.</p>')
+hero=photo("matsumi-portrait",1080,1368,"Matsumi, a photorealistic AI character with purple and red hair")+'<p class="caption muted">Matsumi. Image: MATSUKO.</p>')
 detail("wardrobe",P,
 [("Year","2026"),("Type","Personal project"),("Built with","JavaScript, with AI for tagging and suggestions"),("Status","For my own use, not a public product")],
 [("How it works",work(("Add clothes with a photo","AI fills in the type, colour, warmth, formality and season. I can change any of it."),
@@ -76,8 +76,8 @@ detail("todo",P,
 [("What it does",ul("Sign up, log in and log out, with clear messages when something is wrong.","Add, edit and delete tasks.","Tick tasks off, and show or hide the finished ones.","Works on phones, tablets and desktops.")),
 ("How it’s built","<p>The interface is a React app styled with Tailwind CSS. It talks to an Express.js server, which stores accounts and tasks in a JSON file. That is enough for a course project and easy for anyone to run. The repository has setup steps and written test cases.</p>")])
 detail("portfolio",P,
-[("Started","2024"),("Type","Personal project"),("Built with","HTML, CSS and a few lines of JavaScript"),("Code",ext("https://github.com/Aryabod/aryabod.github.io","View on GitHub"))],
-[("How it’s built",ul("Plain HTML and one stylesheet. There’s nothing to install or compile.","No trackers and no outside fonts or scripts, so pages load quickly.")),
+[("Started","2024"),("Type","Personal project"),("Built with","HTML, CSS, a little JavaScript and Python"),("Code",ext("https://github.com/Aryabod/aryabod.github.io","View on GitHub"))],
+[("How it’s built",ul("Plain HTML and one stylesheet. A small Python script writes the pages, so shared parts like the top bar live in one place.","No trackers and no outside fonts or scripts, so pages load quickly.")),
 ("Where it runs","<p>GitHub Pages hosts it for free and updates it whenever I push a change.</p>")])
 detail("layer-calculator",P,
 [("Year","2020"),("Type",'Personal project, while at <a href="#efib">school</a>'),("Built with","Python")],
@@ -109,7 +109,7 @@ ARROW='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 
 STILL={'ori':'<img class="scene" src="assets/ori-kiosk.webp" width="901" height="1281" alt="Ori smiling from her display in an Orange store, with a tablet in front of her">',
  'matsumi':'<img class="scene" src="assets/matsumi-display.webp" width="1600" height="900" alt="Someone standing in front of a display that shows Matsumi">'}
 def media(slug,lazy=''):
-    m=re.sub(r' ?loading="lazy"','',STILL.get(slug,w[slug][6])).replace('<img ',f'<img {lazy}')
+    m=re.sub(r' ?loading="lazy"','',STILL.get(slug,w[slug][4])).replace('<img ',f'<img {lazy}')
     return m.replace('<img ',f'<img style="view-transition-name: pic-{slug}" ',1)
 
 def links(html,home):
@@ -150,14 +150,14 @@ def page(name,title,desc,body,here=''):
 </head>
 <body id="top">
 <header class="bar glass">
-<a class="who" href="{"#top" if home else "./"}"><img src="assets/profile.webp" width="44" height="44" alt=""><span><b>Aryabod Nikpour</b><small>AI and XR engineer at MATSUKO</small></span></a>
+<a class="who" href="{"#top" if home else "./"}"><img src="assets/profile-small.webp" width="44" height="44" alt=""><span><b>Aryabod Nikpour</b><small>AI and XR engineer at MATSUKO</small></span></a>
 <nav aria-label="Sections">{nav}</nav>
 <a class="btn main" href="assets/Resume.pdf" download="Resume.pdf">Resume</a>
 </header>
 <main>
 {body}
 </main>
-<footer><p>© 2026 Aryabod Nikpour</p><a href="assets/Resume.pdf" download="Resume.pdf">Resume</a><a href="https://github.com/Aryabod" target="_blank">GitHub</a></footer>
+<footer><p>© 2026 Aryabod Nikpour</p><a href="assets/Resume.pdf" download="Resume.pdf">Resume</a><a href="https://github.com/Aryabod" target="_blank">GitHub</a>{"" if home else '<button class="btn" popovertarget="touch">Get in touch</button>'}</footer>
 <div id="touch" class="glass" popover role="dialog" aria-label="Get in touch"><div class="touch-top"><h2>Get in touch</h2><button class="shut" popovertarget="touch" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
 {WAYS}</div>
 </body>
@@ -166,11 +166,10 @@ def page(name,title,desc,body,here=''):
 
 def more(slug,head='h4'):
     d=D[slug].replace('<div class="more">','<div class="more"><div class="in glass">',1)+'</div>'
-    if slug=='matsumi': d=d.replace('<img class="pic" loading="lazy" src="assets/matsumi-display.webp" width="1600" height="900" alt="Someone standing in front of a display that shows Matsumi"><p class="caption muted">Matsumi on a display. Image: MATSUKO.</p>','<img class="pic" loading="lazy" src="assets/matsumi-portrait.webp" width="1080" height="1368" alt="Matsumi, a photorealistic AI character with purple and red hair"><p class="caption muted">Matsumi. Image: MATSUKO.</p>')
     return re.sub(r'<div>\s*</div>','',d).replace('<h4>',f'<{head}>').replace('</h4>',f'</{head}>')
 PROJECTS,LAZY=[p[0] for p in P],'loading="lazy" '
 def tile(slug,cls=''):
-    _,name,_,_,meta,txt,_=w[slug]
+    _,name,meta,txt,_=w[slug]
     return f'''<a class="tile {cls} t-{slug}" id="{slug}" href="{slug}.html"><div class="pic">{media(slug,LAZY if slug in PROJECTS else "")}</div><div class="words"><div><h3>{name}</h3><p>{meta}</p></div><span class="go">{ARROW}</span></div></a>'''
 def job(e): return f'''<details class="row">
 <summary id="{e[0]}"><img class="logo" src="assets/{e[2]}" width="64" height="64" alt="" loading="lazy"><div><h3>{e[1]}</h3><p>{e[3]}</p><p class="muted">{e[4]}</p></div><span class="sign"><i></i><span class="c">Close</span></span></summary>
@@ -204,7 +203,7 @@ home=f'''<header class="open">
 page('index','Aryabod Nikpour | Portfolio','Aryabod Nikpour builds AI and XR apps at MATSUKO, on the team behind Ori and Matsumi, and studies computer science.',home)
 
 for i,slug in enumerate(ORDER):
-    _,name,_,_,meta,txt,_=w[slug]; work=slug in('ori','matsumi'); up=('work','MATSUKO') if work else ('projects','Projects')
+    _,name,meta,txt,_=w[slug]; work=slug in('ori','matsumi'); up=('work','MATSUKO') if work else ('projects','Projects')
     nxt=ORDER[(i+1)%len(ORDER)]
     kind=slug[:3] if work else 'ward' if slug=='wardrobe' else 'flat'
     m=media(slug); m=f'<div class="box">{m}</div>' if kind=='flat' else m
@@ -233,3 +232,9 @@ for old in ("projects","experience","education","about"):
 <body><p><a href="./#{old}">This page has moved</a></p></body>
 </html>
 ''')
+
+# A missing file, or a capital letter that differs, would be a broken picture or link on GitHub.
+text="".join(open(f).read() for f in glob.glob("*.html")+["style.css"])
+used=set(re.findall(r'assets/[\w./-]+\.\w+|(?<=href=")[\w-]+\.\w+',text))
+missing=sorted(used-set(glob.glob("**/*",recursive=True)))
+if missing: sys.exit("These files are used but do not exist: "+", ".join(missing))

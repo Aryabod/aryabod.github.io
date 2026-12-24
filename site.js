@@ -1,7 +1,7 @@
 // Dropdowns: the details grow open under their title while the page glides to them.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let glide = 0;
-for (const stop of ['wheel', 'touchstart', 'keydown']) addEventListener(stop, () => cancelAnimationFrame(glide), { passive: true });
+for (const stop of ['wheel', 'pointerdown', 'keydown']) addEventListener(stop, () => cancelAnimationFrame(glide), { passive: true });
 
 document.addEventListener('click', (event) => {
     const summary = event.target.closest('summary');

@@ -145,7 +145,10 @@ summary:hover .sign i { background: rgb(255 255 255 / .34); }
 #touch { position: fixed; inset: 0; margin: auto; width: min(440px, 100% - 32px); height: fit-content; border: 0; border-radius: 40px; padding: 28px; color: inherit; background: rgb(34 34 37 / .92); } #touch::backdrop { background: rgb(0 0 0 / .6); }
 #touch h2 { font-size: 2rem; } .touch-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; } #touch .ways a { background: rgb(255 255 255 / .09); } #touch .ways a:hover { background: rgb(255 255 255 / .18); }
 .shut { width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgb(255 255 255 / .14); cursor: pointer; } .shut:hover { background: rgb(255 255 255 / .28); }
-footer { display: flex; flex-wrap: wrap; gap: 6px 28px; padding: 26px var(--edge) 40px; border-top: 1px solid #2a2a2d; font-size: .9375rem; color: var(--muted); } footer p { margin-right: auto; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 26px var(--edge) 40px; border-top: 1px solid #2a2a2d; font-size: .9375rem; color: var(--muted); } footer p { margin-right: auto; } footer .btn { color: var(--text); }
+
+/* Browsers without popover would show the contact window all the time */
+@supports not selector(:popover-open) { #touch, [popovertarget] { display: none; } }
 
 @media (max-width: 960px) {
     .who small { display: none; } .bar nav a { padding: 0 11px; }
