@@ -1,6 +1,7 @@
-# Writes every page of the site. Edit the text here, then run: python3 _source/build.py
+# Writes every page of the site, in four languages. Edit the English text here and the others in translations.txt,
+# then run: python3 _source/build.py
 # The look is in style.css and the behaviour in site.js; edit those directly.
-import glob, os, re, sys
+import glob, html, os, re, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def photo(f,w,h,alt): return f'<img class="pic" loading="lazy" src="assets/{f}.webp" width="{w}" height="{h}" alt="{alt}">'
 PHONES='''<div class="phones">
@@ -121,10 +122,52 @@ WAYS=f'''<div class="ways">
 <a href="mailto:{MAIL}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/></svg><span><b>Email</b>{MAIL}</span></a>
 <a href="{LI}" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5.500M8 7.600v.1M12 16.500V11M12 13.500c0-3.300 4.500-3.300 4.500 0v3"/></svg><span><b>LinkedIn</b>aryabod-nikpour</span></a>
 </div>'''
+SHUT='<button class="shut" popovertarget="touch" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>'
+LANGS={'en':'English','fr':'Français','de':'Deutsch','es':'Español'}
+SITE,WORDS,used_words,problems='https://aryabod.github.io/',{},set(),set()
+for block in open('_source/translations.txt').read().split('\n\n'):
+    lines=[l for l in block.split('\n') if l and l[0]!='#']
+    for l in lines:
+        if l[0]=='=': WORDS[l[2:]]=dict.fromkeys(LANGS,l[2:])
+    if lines and lines[0][0]!='=':
+        WORDS[lines[0]]={l[:2]:l[3:] for l in lines[1:]}
+        for l in lines[1:]: # the same links and numbers as in English
+            if sorted(re.findall(r'</?\d>|\d+',l[3:]))!=sorted(re.findall(r'</?\d>|\d+',lines[0])): problems.add(f'numbers or links differ: {l}')
+LINK=r'(<a\b[^>]*>)([^<]*)(</a>)'
+def say(text,lang):
+    if not re.search(r'[^\W\d_]{2}',re.sub('<[^>]*>','',text)): return text
+    if ' | ' in text: return ' | '.join(say(t,lang) for t in text.split(' | '))
+    if not re.search(r'\w',re.sub(LINK,'',text)) and '<a' in text: return re.sub(LINK,lambda m:m[1]+say(m[2],lang)+m[3],text)
+    opened=[]
+    def number(m): opened.append(m[1]); return f'<{len(opened)}>{m[2]}</{len(opened)}>'
+    key=' '.join(html.unescape(re.sub(LINK,number,text)).replace('\u2011','-').split()); used_words.add(key)
+    if lang not in WORDS.get(key,{}): problems.add(f'no {lang} translation: {key}'); return text
+    t=WORDS[key][lang]
+    if lang=='fr': t=re.sub(' ([:;?!])','\u00a0\\1',t)
+    t=html.escape(t)
+    for i,a in enumerate(opened,1): t=t.replace(f'&lt;{i}&gt;',a).replace(f'&lt;/{i}&gt;','</a>')
+    return t
+def translate(page,lang):
+    def part(m):
+        if m[1]: return say(m[1],lang)
+        shown=r'(content=")([^"]*)' if re.search('name="description"|og:title|og:description',m[0]) else r'((?:alt|aria-label)=")([^"]+)'
+        return re.sub(shown,lambda a:a[1]+say(a[2],lang),m[0])
+    return re.sub(r'((?:[^<]|<a\b[^>]*>[^<]*</a>)+)|<[^>]*>',part,page)
+def write(name,english):
+    file='' if name in('index','404') else name+'.html'
+    at={l:('' if l=='en' else l+'/')+file for l in LANGS}
+    others=''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE+at[l]}">\n' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="{SITE+at["en"]}">\n'
+    for l in LANGS if name!='404' else ['en']:
+        up='' if l=='en' else '../'
+        t=english if l=='en' else translate(english,l).replace('<html lang="en">',f'<html lang="{l}">').replace(f'"{SITE+at["en"]}"',f'"{SITE+at[l]}"')
+        t=re.sub(r'(src|href)="(assets/|style\.css|site\.js)',rf'\1="{up}\2',t).replace('<meta property="og:title"',others+'<meta property="og:title"')
+        t=t.replace('<!--language-->',f'<button class="btn" popovertarget="lang" aria-label="{WORDS["Language"].get(l,"Language")}: {LANGS[l]}">{l.upper()}</button>')
+        t=t.replace('<!--languages-->',''.join(f'<a href="{up+at[k] or "./"}" lang="{k}" hreflang="{k}"{" aria-current=true" if k==l else ""}>{LANGS[k]}</a>' for k in LANGS))
+        os.makedirs(l if up else '.',exist_ok=True); open((l+'/' if up else '')+name+'.html','w').write(t)
 def page(name,title,desc,body,here=''):
-    home=name=='index'; url='https://aryabod.github.io/'+('' if home else name+'.html')
+    home=name=='index'; url=SITE+('' if home else name+'.html')
     nav=''.join(f'<a href="#{i}"{' aria-current="true"' if i==here else ""}>{t}</a>' for i,t in [('work','Work'),('experience','Experience'),('education','Education'),('projects','Projects'),('about','About')])
-    open(name+'.html','w').write(links(f'''<!DOCTYPE html>
+    write(name,links(f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -149,13 +192,17 @@ def page(name,title,desc,body,here=''):
 <header class="bar glass">
 <a class="who" href="{"#top" if home else "./"}"><img src="assets/profile-small.webp" width="44" height="44" alt=""><span><b>Aryabod Nikpour</b><small>AI and XR engineer at MATSUKO</small></span></a>
 <nav aria-label="Sections">{nav}</nav>
-<a class="btn main" href="assets/Resume.pdf" download="Resume.pdf">Resume</a>
+<div class="end"><!--language--><a class="btn main" href="assets/Resume.pdf" data-cv>Resume</a></div>
 </header>
 <main>
 {body}
 </main>
-<footer><p>© Aryabod Nikpour</p><a href="assets/Resume.pdf" download="Resume.pdf">Resume</a><a href="https://github.com/Aryabod" target="_blank">GitHub</a>{"" if home else '<button class="btn" popovertarget="touch">Get in touch</button>'}</footer>
-<div id="touch" class="glass" popover role="dialog" aria-label="Get in touch"><div class="touch-top"><h2>Get in touch</h2><button class="shut" popovertarget="touch" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+<footer><p>© Aryabod Nikpour</p><a href="assets/Resume.pdf" data-cv>Resume</a><a href="https://github.com/Aryabod" target="_blank">GitHub</a>{"" if home else '<button class="btn" popovertarget="touch">Get in touch</button>'}</footer>
+<nav id="lang" class="glass pop" popover aria-label="Language"><!--languages--></nav>
+<div id="cv" class="glass pop" popover role="dialog" aria-label="Resume"><div class="pop-top"><h2>Resume</h2>{SHUT.replace("touch","cv")}</div>
+<a class="sheet" href="assets/Resume.pdf" target="_blank"><img src="assets/resume.webp" width="1240" height="1754" loading="lazy" alt="The resume of Aryabod Nikpour, one page. The PDF has the same text."></a>
+<div class="acts"><a class="btn main" href="assets/Resume.pdf" download="Resume.pdf" autofocus>Download PDF</a><a class="btn" href="assets/Resume.pdf" target="_blank">Open full size</a></div></div>
+<div id="touch" class="glass pop" popover role="dialog" aria-label="Get in touch"><div class="pop-top"><h2>Get in touch</h2>{SHUT}</div>
 {WAYS}</div>
 </body>
 </html>
@@ -178,7 +225,7 @@ home=f'''<header class="open">
 <img class="me" src="assets/profile.webp" width="1600" height="1600" alt="Aryabod Nikpour, smiling, at an outdoor café">
 <h1>Aryabod Nikpour</h1>
 <p>I build AI and XR apps at MATSUKO, where I’m one of the engineers behind Ori and Matsumi. I’m also a third&#8209;year computer science student.</p>
-<div class="acts"><a class="btn main" href="assets/Resume.pdf" download="Resume.pdf">Download resume</a><button class="btn" popovertarget="touch">Get in touch</button></div>
+<div class="acts"><a class="btn main" href="assets/Resume.pdf" data-cv>View resume</a><button class="btn" popovertarget="touch">Get in touch</button></div>
 </header>
 <section id="work" class="wide">
 <div class="title"><h2>My work at MATSUKO</h2><p>MATSUKO makes holograms and AI you can talk to face to face. I’m one of the engineers on the team.</p></div>
@@ -231,8 +278,10 @@ for old in ("projects","experience","education","about"):
 ''')
 
 # A missing file or section, or a capital letter that differs, would be a broken picture or link on GitHub.
-text="".join(open(f).read() for f in glob.glob("*.html")+["style.css"])
+text="".join(open(f).read() for f in glob.glob("*.html")+glob.glob("??/*.html")+["style.css"])
 used=set(re.findall(r'assets/[\w./-]+\.\w+|(?<=href=")[\w-]+\.\w+',text))
 sections=set(re.findall(r' id="([\w-]+)"',open("index.html").read()))
 missing=sorted(used-set(glob.glob("**/*",recursive=True)))+["#"+a for a in sorted(set(re.findall(r'href="[./]*#([\w-]+)"',text))-sections)]
+problems|={f"no longer used: {k}" for k in set(WORDS)-used_words}
+if problems: sys.exit("Fix these in _source/translations.txt:\n"+"\n".join(sorted(problems)))
 if missing: sys.exit("These files or sections are used but do not exist: "+", ".join(missing))

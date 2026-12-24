@@ -7,6 +7,11 @@
 <meta name="description" content="This site, in plain HTML and CSS with no frameworks.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://aryabod.github.io/portfolio.html">
+<link rel="alternate" hreflang="en" href="https://aryabod.github.io/portfolio.html">
+<link rel="alternate" hreflang="fr" href="https://aryabod.github.io/fr/portfolio.html">
+<link rel="alternate" hreflang="de" href="https://aryabod.github.io/de/portfolio.html">
+<link rel="alternate" hreflang="es" href="https://aryabod.github.io/es/portfolio.html">
+<link rel="alternate" hreflang="x-default" href="https://aryabod.github.io/portfolio.html">
 <meta property="og:title" content="Portfolio website | Aryabod Nikpour">
 <meta property="og:description" content="This site, in plain HTML and CSS with no frameworks.">
 <meta property="og:type" content="website">
@@ -23,7 +28,7 @@
 <header class="bar glass">
 <a class="who" href="./"><img src="assets/profile-small.webp" width="44" height="44" alt=""><span><b>Aryabod Nikpour</b><small>AI and XR engineer at MATSUKO</small></span></a>
 <nav aria-label="Sections"><a href="./#work">Work</a><a href="./#experience">Experience</a><a href="./#education">Education</a><a href="./#projects" aria-current="true">Projects</a><a href="./#about">About</a></nav>
-<a class="btn main" href="assets/Resume.pdf" download="Resume.pdf">Resume</a>
+<div class="end"><button class="btn" popovertarget="lang" aria-label="Language: English">EN</button><a class="btn main" href="assets/Resume.pdf" data-cv>Resume</a></div>
 </header>
 <main>
 <article class="flat">
@@ -50,8 +55,12 @@
 </article>
 <a class="next" href="layer-calculator.html"><span>Next</span><b>Electronic layer calculator</b><span class="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></a>
 </main>
-<footer><p>© Aryabod Nikpour</p><a href="assets/Resume.pdf" download="Resume.pdf">Resume</a><a href="https://github.com/Aryabod" target="_blank">GitHub</a><button class="btn" popovertarget="touch">Get in touch</button></footer>
-<div id="touch" class="glass" popover role="dialog" aria-label="Get in touch"><div class="touch-top"><h2>Get in touch</h2><button class="shut" popovertarget="touch" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+<footer><p>© Aryabod Nikpour</p><a href="assets/Resume.pdf" data-cv>Resume</a><a href="https://github.com/Aryabod" target="_blank">GitHub</a><button class="btn" popovertarget="touch">Get in touch</button></footer>
+<nav id="lang" class="glass pop" popover aria-label="Language"><a href="portfolio.html" lang="en" hreflang="en" aria-current=true>English</a><a href="fr/portfolio.html" lang="fr" hreflang="fr">Français</a><a href="de/portfolio.html" lang="de" hreflang="de">Deutsch</a><a href="es/portfolio.html" lang="es" hreflang="es">Español</a></nav>
+<div id="cv" class="glass pop" popover role="dialog" aria-label="Resume"><div class="pop-top"><h2>Resume</h2><button class="shut" popovertarget="cv" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+<a class="sheet" href="assets/Resume.pdf" target="_blank"><img src="assets/resume.webp" width="1240" height="1754" loading="lazy" alt="The resume of Aryabod Nikpour, one page. The PDF has the same text."></a>
+<div class="acts"><a class="btn main" href="assets/Resume.pdf" download="Resume.pdf" autofocus>Download PDF</a><a class="btn" href="assets/Resume.pdf" target="_blank">Open full size</a></div></div>
+<div id="touch" class="glass pop" popover role="dialog" aria-label="Get in touch"><div class="pop-top"><h2>Get in touch</h2><button class="shut" popovertarget="touch" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
 <div class="ways">
 <a href="mailto:aryabod1383@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/></svg><span><b>Email</b>aryabod1383@gmail.com</span></a>
 <a href="https://www.linkedin.com/in/aryabod-nikpour/" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5.500M8 7.600v.1M12 16.500V11M12 13.500c0-3.300 4.500-3.300 4.500 0v3"/></svg><span><b>LinkedIn</b>aryabod-nikpour</span></a>

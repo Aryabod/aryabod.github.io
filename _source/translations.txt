@@ -1,0 +1,1021 @@
+# Every text on the site: the English line as it is in build.py, then French, German and Spanish.
+# After changing an English text, change its line here too. build.py stops if a translation is missing.
+# <1>…</1> marks a link. Lines that start with = are names that stay the same in every language.
+= MATSUKO
+= Aryabod Nikpour
+= aryabod-nikpour
+= aryabod1383@gmail.com
+= LinkedIn
+= GitHub
+= © Aryabod Nikpour
+= matsuko.com
+= Lenovo
+= Dell Technologies
+= École Française Internationale de Bratislava
+= Lycée Français de Vienne
+= Python
+
+AI and XR engineer at MATSUKO
+fr Ingénieur IA et XR chez MATSUKO
+de KI- und XR-Entwickler bei MATSUKO
+es Ingeniero de IA y XR en MATSUKO
+
+Sections
+fr Rubriques
+de Bereiche
+es Secciones
+
+Language
+fr Langue
+de Sprache
+es Idioma
+
+Work
+fr Travail
+de Arbeit
+es Trabajo
+
+Experience
+fr Expérience
+de Erfahrung
+es Experiencia
+
+Education
+fr Formation
+de Ausbildung
+es Formación
+
+Projects
+fr Projets
+de Projekte
+es Proyectos
+
+About
+fr À propos
+de Über mich
+es Sobre mí
+
+Resume
+fr CV
+de Lebenslauf
+es CV
+
+View resume
+fr Voir le CV
+de Lebenslauf ansehen
+es Ver el CV
+
+Download PDF
+fr Télécharger le PDF (en anglais)
+de PDF herunterladen (Englisch)
+es Descargar PDF (en inglés)
+
+Open full size
+fr Ouvrir en grand
+de In voller Größe öffnen
+es Abrir a tamaño completo
+
+The resume of Aryabod Nikpour, one page. The PDF has the same text.
+fr Le CV d’Aryabod Nikpour, une page. Le PDF contient le même texte.
+de Der Lebenslauf von Aryabod Nikpour, eine Seite. Das PDF enthält denselben Text.
+es El CV de Aryabod Nikpour, una página. El PDF contiene el mismo texto.
+
+Get in touch
+fr Me contacter
+de Kontakt
+es Contacto
+
+Close
+fr Fermer
+de Schließen
+es Cerrar
+
+Email
+fr E-mail
+de E-Mail
+es Correo
+
+Next
+fr Suivant
+de Weiter
+es Siguiente
+
+Portfolio
+fr Portfolio
+de Portfolio
+es Porfolio
+
+Aryabod Nikpour builds AI and XR apps at MATSUKO, on the team behind Ori and Matsumi, and studies computer science.
+fr Aryabod Nikpour développe des applications d’IA et de XR chez MATSUKO, dans l’équipe à l’origine d’Ori et de Matsumi, et étudie l’informatique.
+de Aryabod Nikpour entwickelt KI- und XR-Apps bei MATSUKO, im Team hinter Ori und Matsumi, und studiert Informatik.
+es Aryabod Nikpour desarrolla aplicaciones de IA y XR en MATSUKO, en el equipo que está detrás de Ori y Matsumi, y estudia informática.
+
+Aryabod Nikpour, smiling, at an outdoor café
+fr Aryabod Nikpour, sourire aux lèvres, à la terrasse d’un café
+de Aryabod Nikpour lächelt in einem Straßencafé
+es Aryabod Nikpour sonríe en la terraza de un café
+
+I build AI and XR apps at MATSUKO, where I’m one of the engineers behind Ori and Matsumi. I’m also a third-year computer science student.
+fr Je développe des applications d’IA et de XR chez MATSUKO, où je suis l’un des ingénieurs à l’origine d’Ori et de Matsumi. Je suis aussi étudiant en troisième année d’informatique.
+de Ich entwickle KI- und XR-Apps bei MATSUKO und bin einer der Entwickler hinter Ori und Matsumi. Außerdem studiere ich Informatik im dritten Jahr.
+es Desarrollo aplicaciones de IA y XR en MATSUKO, donde soy uno de los ingenieros que están detrás de Ori y Matsumi. También soy estudiante de tercer curso de informática.
+
+My work at MATSUKO
+fr Mon travail chez MATSUKO
+de Meine Arbeit bei MATSUKO
+es Mi trabajo en MATSUKO
+
+MATSUKO makes holograms and AI you can talk to face to face. I’m one of the engineers on the team.
+fr MATSUKO crée des hologrammes et des IA avec lesquelles on peut parler face à face. Je suis l’un des ingénieurs de l’équipe.
+de MATSUKO entwickelt Hologramme und KI, mit der man von Angesicht zu Angesicht sprechen kann. Ich bin einer der Entwickler im Team.
+es MATSUKO crea hologramas e IA con la que puedes hablar cara a cara. Soy uno de los ingenieros del equipo.
+
+My part in Ori
+fr Mon rôle dans Ori
+de Mein Beitrag zu Ori
+es Mi aportación a Ori
+
+MATSUKO’s AI assistant in Orange stores
+fr L’assistante IA de MATSUKO dans des boutiques Orange
+de MATSUKOs KI-Assistentin in Orange-Shops
+es La asistente de IA de MATSUKO en tiendas Orange
+
+I helped take her from prototype to real stores, working across the app, the AI and day-to-day reliability.
+fr J’ai contribué à la faire passer du prototype à une utilisation réelle en boutique, en travaillant sur l’application, l’IA et la fiabilité au quotidien.
+de Ich habe geholfen, sie vom Prototyp in echte Shops zu bringen, und an der App, der KI und der Zuverlässigkeit im Alltag gearbeitet.
+es Ayudé a llevarla del prototipo a tiendas reales, trabajando en la aplicación, la IA y la fiabilidad del día a día.
+
+Ori smiling from her display in an Orange store, with a tablet in front of her
+fr Ori sourit sur son écran dans une boutique Orange, une tablette devant elle
+de Ori lächelt von ihrem Display in einem Orange-Shop, vor ihr steht ein Tablet
+es Ori sonríe desde su pantalla en una tienda Orange, con una tableta delante
+
+My part in Matsumi
+fr Mon rôle dans Matsumi
+de Mein Beitrag zu Matsumi
+es Mi aportación a Matsumi
+
+MATSUKO’s AI you can talk to face to face
+fr L’IA de MATSUKO avec laquelle on parle face à face
+de MATSUKOs KI für Gespräche von Angesicht zu Angesicht
+es La IA de MATSUKO con la que puedes hablar cara a cara
+
+I help develop the app and the AI behind it, and make talking to her feel more natural.
+fr Je participe au développement de l’application et de l’IA qui la fait fonctionner, et je contribue à rendre les échanges avec elle plus naturels.
+de Ich entwickle die App und die KI dahinter mit und trage dazu bei, dass sich Gespräche mit ihr natürlicher anfühlen.
+es Ayudo a desarrollar la aplicación y la IA que hay detrás, y a que hablar con ella resulte más natural.
+
+Someone standing in front of a display that shows Matsumi
+fr Une personne debout devant un écran qui affiche Matsumi
+de Eine Person steht vor einem Display, das Matsumi zeigt
+es Una persona de pie frente a una pantalla que muestra a Matsumi
+
+Software R&D Engineer, full-time
+fr Ingénieur logiciel R&D, temps plein
+de Softwareentwickler F&E, Vollzeit
+es Ingeniero de software de I+D, jornada completa
+
+Sep 2025 to present
+fr Depuis sept. 2025
+de Seit Sept. 2025
+es Desde sept. de 2025
+
+Košice, Slovakia, hybrid
+fr Košice, Slovaquie, hybride
+de Košice, Slowakei, hybrid
+es Košice, Eslovaquia, híbrido
+
+Bratislava, Slovakia, hybrid
+fr Bratislava, Slovaquie, hybride
+de Bratislava, Slowakei, hybrid
+es Bratislava, Eslovaquia, híbrido
+
+Bratislava, Slovakia
+fr Bratislava, Slovaquie
+de Bratislava, Slowakei
+es Bratislava, Eslovaquia
+
+Vienna, Austria
+fr Vienne, Autriche
+de Wien, Österreich
+es Viena, Austria
+
+Where
+fr Lieu
+de Ort
+es Lugar
+
+Website
+fr Site web
+de Website
+es Sitio web
+
+What I do
+fr Ce que je fais
+de Was ich mache
+es Lo que hago
+
+Helped bring a realistic, AI-driven virtual assistant from prototype to public deployment in retail.
+fr J’ai contribué à faire passer une assistante virtuelle réaliste, pilotée par l’IA, du prototype au déploiement public en magasin.
+de Ich habe geholfen, eine realistische, KI-gesteuerte virtuelle Assistentin vom Prototyp in den öffentlichen Einsatz im Einzelhandel zu bringen.
+es Ayudé a llevar una asistente virtual realista, basada en IA, del prototipo al uso público en tiendas.
+
+Build immersive applications for Apple Vision Pro, Meta Quest, and other headsets.
+fr Je développe des applications immersives pour l’Apple Vision Pro, le Meta Quest et d’autres casques.
+de Ich entwickle immersive Anwendungen für Apple Vision Pro, Meta Quest und andere Headsets.
+es Desarrollo aplicaciones inmersivas para Apple Vision Pro, Meta Quest y otros visores.
+
+Research and prototype ways to make holographic communication faster and easier to scale.
+fr J’explore et je prototype des moyens de rendre la communication holographique plus rapide et plus facile à déployer à grande échelle.
+de Ich erforsche und erprobe mit Prototypen, wie holografische Kommunikation schneller wird und sich leichter skalieren lässt.
+es Investigo y creo prototipos para que la comunicación holográfica sea más rápida y más fácil de escalar.
+
+Turn early research ideas into working prototypes.
+fr Je transforme des idées de recherche encore à leurs débuts en prototypes fonctionnels.
+de Ich mache aus frühen Forschungsideen funktionierende Prototypen.
+es Convierto ideas iniciales de investigación en prototipos que funcionan.
+
+Improve internal tools and the main codebase.
+fr J’améliore les outils internes et la base de code principale.
+de Ich verbessere interne Werkzeuge und die zentrale Codebasis.
+es Mejoro las herramientas internas y el código principal.
+
+Test and debug experimental builds, to find out what’s possible and keep the product stable.
+fr Je teste et débogue des versions expérimentales, pour découvrir ce qui est possible et garder le produit stable.
+de Ich teste und debugge experimentelle Versionen, um herauszufinden, was möglich ist, und das Produkt stabil zu halten.
+es Pruebo y depuro versiones experimentales, para descubrir qué es posible y mantener estable el producto.
+
+Out in the world
+fr Sur le terrain
+de Unterwegs
+es Fuera de la oficina
+
+I’ve represented the company at international tech events, including MWC Barcelona and Laval Virtual.
+fr J’ai représenté l’entreprise lors d’événements technologiques internationaux, dont le MWC Barcelona et Laval Virtual.
+de Ich habe das Unternehmen auf internationalen Technologieveranstaltungen vertreten, darunter der MWC Barcelona und die Laval Virtual.
+es He representado a la empresa en eventos tecnológicos internacionales, como el MWC Barcelona y Laval Virtual.
+
+Customer Care Executive, full-time
+fr Chargé de clientèle, temps plein
+de Kundenbetreuer, Vollzeit
+es Agente de atención al cliente, jornada completa
+
+Nov 2023 to Jun 2024
+fr Nov. 2023 à juin 2024
+de Nov. 2023 bis Juni 2024
+es Nov. de 2023 a jun. de 2024
+
+What I did
+fr Ce que j’ai fait
+de Was ich gemacht habe
+es Lo que hice
+
+Resolved high-priority customer escalations by finding the root cause and fixing it.
+fr J’ai résolu des dossiers clients escaladés et prioritaires, en trouvant la cause du problème et en la corrigeant.
+de Ich habe dringende Kundeneskalationen gelöst, indem ich die eigentliche Ursache gefunden und behoben habe.
+es Resolví incidencias de clientes escaladas y de alta prioridad, encontrando la causa raíz y corrigiéndola.
+
+Worked with technical support, product development and sales to solve complex problems.
+fr J’ai travaillé avec le support technique, le développement produit et le service commercial pour résoudre des problèmes complexes.
+de Ich habe mit dem technischen Support, der Produktentwicklung und dem Vertrieb komplexe Probleme gelöst.
+es Trabajé con soporte técnico, desarrollo de producto y ventas para resolver problemas complejos.
+
+Kept customers informed throughout, with honest expectations and clear, timely updates.
+fr J’ai tenu les clients informés du début à la fin, en étant honnête sur ce qu’ils pouvaient attendre et en leur donnant des informations claires en temps utile.
+de Ich habe die Kundschaft durchgehend informiert: ehrlich darüber, was sie erwarten konnte, und mit klaren, zeitnahen Rückmeldungen.
+es Mantuve informados a los clientes en todo momento, con información clara y puntual y siendo sincero sobre lo que podían esperar.
+
+Recognition
+fr Distinction
+de Anerkennung
+es Reconocimiento
+
+Lenovo officially recognised me for resolving the highest number of customer escalations in a quarter.
+fr Lenovo m’a officiellement distingué pour avoir résolu le plus grand nombre de dossiers clients escaladés en un trimestre.
+de Lenovo hat offiziell gewürdigt, dass ich in einem Quartal die meisten Kundeneskalationen gelöst habe.
+es Lenovo me dio un reconocimiento oficial por resolver el mayor número de incidencias escaladas de clientes en un trimestre.
+
+EMEA Premier Helpdesk, internship
+fr EMEA Premier Helpdesk, stage
+de EMEA Premier Helpdesk, Praktikum
+es EMEA Premier Helpdesk, prácticas
+
+May 2022 to Jun 2023
+fr Mai 2022 à juin 2023
+de Mai 2022 bis Juni 2023
+es Mayo de 2022 a jun. de 2023
+
+Tested software, and documented and reported the bugs I found.
+fr J’ai testé des logiciels, puis documenté et signalé les bugs trouvés.
+de Ich habe Software getestet und die gefundenen Fehler dokumentiert und gemeldet.
+es Probé software, y documenté y notifiqué los errores que encontré.
+
+Helped develop internal web applications that made the team more efficient.
+fr J’ai participé au développement d’applications web internes qui ont rendu l’équipe plus efficace.
+de Ich habe interne Webanwendungen mitentwickelt, die das Team effizienter gemacht haben.
+es Ayudé a desarrollar aplicaciones web internas que hicieron más eficiente al equipo.
+
+Organised and managed data so the team could find and use it.
+fr J’ai organisé et géré des données pour que l’équipe puisse les trouver et les utiliser.
+de Ich habe Daten so geordnet und verwaltet, dass das Team sie finden und nutzen konnte.
+es Organicé y gestioné datos para que el equipo pudiera encontrarlos y usarlos.
+
+Did simple data analysis to support team projects.
+fr J’ai réalisé des analyses de données simples pour appuyer les projets de l’équipe.
+de Ich habe einfache Datenanalysen für Teamprojekte durchgeführt.
+es Hice análisis de datos sencillos para apoyar los proyectos del equipo.
+
+IU International University of Applied Sciences
+fr IU International University of Applied Sciences
+de IU Internationale Hochschule
+es IU International University of Applied Sciences
+
+B.Sc. Computer Science, Information Technology
+fr B.Sc. (licence) en informatique, technologies de l’information
+de B.Sc. Informatik, Informationstechnologie
+es B.Sc. (grado) en Informática, Tecnologías de la Información
+
+Sep 2024 to Jun 2027 (expected)
+fr Sept. 2024 à juin 2027 (prévu)
+de Sept. 2024 bis Juni 2027 (voraussichtlich)
+es Sept. de 2024 a jun. de 2027 (previsto)
+
+Results
+fr Résultats
+de Ergebnisse
+es Resultados
+
+First-year weighted average: 1.95
+fr Moyenne pondérée de première année : 1,95
+de Gewichteter Durchschnitt im ersten Jahr: 1,95
+es Media ponderada del primer año: 1,95
+
+Second-year weighted average: 2.1
+fr Moyenne pondérée de deuxième année : 2,1
+de Gewichteter Durchschnitt im zweiten Jahr: 2,1
+es Media ponderada del segundo año: 2,1
+
+German grades run from 1.0, the best, to 4.0, a pass.
+fr Les notes allemandes vont de 1,0 (la meilleure) à 4,0 (tout juste suffisante).
+de Deutsche Noten reichen von 1,0 (beste Note) bis 4,0 (gerade bestanden).
+es Las notas alemanas van de 1,0, la mejor, a 4,0, el aprobado.
+
+What I’m learning
+fr Ce que j’apprends
+de Was ich lerne
+es Lo que estoy aprendiendo
+
+Programming, algorithms, databases and web development, mostly through hands-on course projects. Two of them are on this site: an <1>Airbnb-style SQL database</1> and a <2>ToDo app</2>.
+fr La programmation, les algorithmes, les bases de données et le développement web, surtout à travers les projets pratiques de mes cours. Deux d’entre eux sont sur ce site : une <1>base de données SQL façon Airbnb</1> et une <2>application ToDo</2>.
+de Programmierung, Algorithmen, Datenbanken und Webentwicklung, meist in praktischen Kursprojekten. Zwei davon sind auf dieser Website: eine <1>SQL-Datenbank nach Airbnb-Vorbild</1> und eine <2>ToDo-App</2>.
+es Programación, algoritmos, bases de datos y desarrollo web, sobre todo con proyectos prácticos de las asignaturas. Dos de ellos están en este sitio: una <1>base de datos SQL al estilo de Airbnb</1> y una <2>aplicación ToDo</2>.
+
+French Baccalaureate, highest honours
+fr Baccalauréat français, mention très bien
+de Französisches Baccalauréat mit höchster Auszeichnung
+es Bachillerato francés, máxima mención
+
+Sep 2017 to Jun 2023
+fr Sept. 2017 à juin 2023
+de Sept. 2017 bis Juni 2023
+es Sept. de 2017 a jun. de 2023
+
+French Baccalaureate with a 17.17 average, highest honours.
+fr Baccalauréat français avec 17,17 de moyenne, mention très bien.
+de Französisches Baccalauréat mit höchster Auszeichnung und einem Durchschnitt von 17,17.
+es Bachillerato francés con una media de 17,17 y la máxima mención.
+
+Cambridge B2 First (FCE) with Grade A and a score of 181, which is CEFR level C1.
+fr Cambridge B2 First (FCE) avec la note A et un score de 181, soit le niveau C1 du CECRL.
+de Cambridge B2 First (FCE) mit Note A und 181 Punkten, das entspricht dem GER-Niveau C1.
+es Cambridge B2 First (FCE) con nota A y 181 puntos, lo que equivale al nivel C1 del MCER.
+
+French grades run up to 20. Highest honours start at 16.
+fr Les notes françaises vont jusqu’à 20. La mention très bien commence à 16.
+de Französische Noten reichen bis 20. Die höchste Auszeichnung gibt es ab 16.
+es Las notas francesas llegan hasta 20. La máxima mención empieza en 16.
+
+What I took from it
+fr Ce que j’en retiens
+de Was ich mitgenommen habe
+es Lo que me llevo
+
+Studying in an international school made switching between languages and cultures normal for me.
+fr Étudier dans une école internationale m’a appris à passer naturellement d’une langue et d’une culture à l’autre.
+de Durch die internationale Schule ist der Wechsel zwischen Sprachen und Kulturen für mich normal geworden.
+es Estudiar en un colegio internacional hizo que cambiar de idioma y de cultura fuera algo normal para mí.
+
+French middle school
+fr Collège français
+de Collège (französische Sekundarstufe I)
+es Secundaria francesa
+
+Jan 2015 to Jul 2017
+fr Janv. 2015 à juill. 2017
+de Jan. 2015 bis Juli 2017
+es Ene. de 2015 a jul. de 2017
+
+It was my first multicultural school, and where I built the foundations of my German.
+fr C’était ma première école multiculturelle, et c’est là que j’ai acquis les bases de mon allemand.
+de Es war meine erste multikulturelle Schule, und dort habe ich den Grundstein für mein Deutsch gelegt.
+es Fue mi primer colegio multicultural, y allí senté las bases de mi alemán.
+
+Things I built myself, for university or for fun. I work with Python, C# and Unity, Swift, JavaScript, SQL, HTML and CSS.
+fr Des projets que j’ai réalisés moi-même, pour l’université ou pour le plaisir. Je travaille avec Python, C# et Unity, Swift, JavaScript, SQL, HTML et CSS.
+de Dinge, die ich selbst gebaut habe, fürs Studium oder zum Spaß. Ich arbeite mit Python, C# und Unity, Swift, JavaScript, SQL, HTML und CSS.
+es Cosas que he creado por mi cuenta, para la universidad o por diversión. Trabajo con Python, C# y Unity, Swift, JavaScript, SQL, HTML y CSS.
+
+I grew up in Iran, Austria and Slovakia, went to French schools, and speak six languages.
+fr J’ai grandi en Iran, en Autriche et en Slovaquie, j’ai fréquenté des écoles françaises et je parle six langues.
+de Ich bin im Iran, in Österreich und in der Slowakei aufgewachsen, habe französische Schulen besucht und spreche sechs Sprachen.
+es Crecí en Irán, Austria y Eslovaquia, fui a colegios franceses y hablo seis idiomas.
+
+I want to go deeper into software engineering and applied AI, and keep building technology that people actually use.
+fr Je veux approfondir le génie logiciel et l’IA appliquée, et continuer à créer des technologies que les gens utilisent vraiment.
+de Ich möchte tiefer in Softwareentwicklung und angewandte KI einsteigen und weiter Technik bauen, die Menschen wirklich nutzen.
+es Quiero profundizar en la ingeniería de software y la IA aplicada, y seguir creando tecnología que la gente use de verdad.
+
+Native or bilingual
+fr Langue maternelle ou bilingue
+de Muttersprache oder zweisprachig
+es Nativo o bilingüe
+
+Professional
+fr Niveau professionnel
+de Fließend
+es Nivel profesional
+
+Limited working
+fr Niveau professionnel limité
+de Gute Kenntnisse
+es Nivel profesional limitado
+
+English
+fr Anglais
+de Englisch
+es Inglés
+
+French
+fr Français
+de Französisch
+es Francés
+
+Persian
+fr Persan
+de Persisch
+es Persa
+
+German
+fr Allemand
+de Deutsch
+es Alemán
+
+Slovak
+fr Slovaque
+de Slowakisch
+es Eslovaco
+
+Spanish
+fr Espagnol
+de Spanisch
+es Español
+
+My role
+fr Mon rôle
+de Meine Rolle
+es Mi función
+
+Software R&D engineer
+fr Ingénieur logiciel R&D
+de Softwareentwickler F&E
+es Ingeniero de software de I+D
+
+Made by
+fr Créée par
+de Entwickelt von
+es Creado por
+
+<1>MATSUKO</1>, for Orange Slovensko
+fr <1>MATSUKO</1>, pour Orange Slovensko
+de <1>MATSUKO</1>, für Orange Slovensko
+es <1>MATSUKO</1>, para Orange Slovensko
+
+Live since
+fr En service depuis
+de Im Einsatz seit
+es En uso desde
+
+September 2026, six-month pilot
+fr Septembre 2026, projet pilote de six mois
+de September 2026, sechsmonatiges Pilotprojekt
+es Septiembre de 2026, prueba piloto de seis meses
+
+My contribution
+fr Ma contribution
+de Mein Beitrag
+es Mi aportación
+
+I helped bring Ori from prototype to public launch. I work across the whole product: the app customers see, the AI behind the conversation, and keeping it all reliable in a busy store.
+fr J’ai contribué à faire passer Ori du prototype au lancement public. Je travaille sur tout le produit : l’application que voient les clients, l’IA derrière la conversation et la fiabilité de l’ensemble dans une boutique très fréquentée.
+de Ich habe geholfen, Ori vom Prototyp zum öffentlichen Start zu bringen. Ich arbeite am ganzen Produkt: an der App, die die Kundschaft sieht, an der KI hinter dem Gespräch und daran, dass in einem belebten Shop alles zuverlässig läuft.
+es Ayudé a llevar a Ori del prototipo al lanzamiento público. Trabajo en todo el producto: la aplicación que ven los clientes, la IA que hay detrás de la conversación y que todo funcione de forma fiable en una tienda con mucho movimiento.
+
+Since the launch, I’ve kept improving her with the team, based on how people really use her.
+fr Depuis le lancement, je continue à l’améliorer avec l’équipe, en partant de la façon dont les gens l’utilisent vraiment.
+de Seit dem Start verbessere ich sie mit dem Team weiter, ausgehend davon, wie die Menschen sie wirklich nutzen.
+es Desde el lanzamiento sigo mejorándola con el equipo, a partir de cómo la usa realmente la gente.
+
+About Ori
+fr À propos d’Ori
+de Über Ori
+es Sobre Ori
+
+Ori is a team effort, and a MATSUKO product built on <1>Matsumi</1>. She greets customers in three Orange stores, appears in 3D without glasses, and answers everyday questions.
+fr Ori est le fruit d’un travail d’équipe. C’est un produit de MATSUKO, développé à partir de <1>Matsumi</1>. Elle accueille les clients dans trois boutiques Orange, apparaît en 3D sans lunettes et répond aux questions courantes.
+de Ori ist Teamarbeit und ein Produkt von MATSUKO, das auf <1>Matsumi</1> aufbaut. Sie begrüßt die Kundschaft in drei Orange-Shops, ist ohne 3D-Brille dreidimensional zu sehen und beantwortet alltägliche Fragen.
+es Ori es un trabajo de equipo y un producto de MATSUKO creado a partir de <1>Matsumi</1>. Recibe a los clientes en tres tiendas Orange, aparece en 3D sin gafas y responde a preguntas cotidianas.
+
+MATSUKO reports that 6 in 10 conversations needed no sales assistant, and that customers rate her 4.1 out of 5 (December 2026).
+fr Selon MATSUKO, 6 conversations sur 10 n’ont pas nécessité l’aide d’un vendeur, et les clients lui donnent la note de 4,1 sur 5 (décembre 2026).
+de Laut MATSUKO kamen 6 von 10 Gesprächen ohne Verkaufspersonal aus, und die Kundschaft bewertet Ori mit 4,1 von 5 (Dezember 2026).
+es Según MATSUKO, 6 de cada 10 conversaciones no requirieron la ayuda de un vendedor, y los clientes le dan una nota de 4,1 sobre 5 (diciembre de 2026).
+
+See her
+fr La voir
+de Ori ansehen
+es Verla en acción
+
+<1>Watch TouchIT.sk try Ori in the store</1>, in Slovak
+fr <1>Regarder TouchIT.sk tester Ori en boutique</1>, en slovaque
+de <1>Video: TouchIT.sk testet Ori im Shop</1>, auf Slowakisch
+es <1>Ver cómo TouchIT.sk prueba a Ori en la tienda</1>, en eslovaco
+
+Read MATSUKO’s case study
+fr Lire l’étude de cas de MATSUKO
+de MATSUKOs Fallstudie lesen
+es Leer el caso práctico de MATSUKO
+
+<1>Read Orange’s announcement</1>, in Slovak
+fr <1>Lire l’annonce d’Orange</1>, en slovaque
+de <1>Ankündigung von Orange lesen</1>, auf Slowakisch
+es <1>Leer el anuncio de Orange</1>, en eslovaco
+
+Ori on a display beside phones and a TV in an Orange store
+fr Ori sur un écran, à côté de téléphones et d’un téléviseur dans une boutique Orange
+de Ori auf einem Display neben Handys und einem Fernseher in einem Orange-Shop
+es Ori en una pantalla junto a teléfonos y un televisor en una tienda Orange
+
+Ori in an Orange store. Photo: MATSUKO.
+fr Ori dans une boutique Orange. Photo : MATSUKO.
+de Ori in einem Orange-Shop. Foto: MATSUKO.
+es Ori en una tienda Orange. Foto: MATSUKO.
+
+Status
+fr Statut
+de Status
+es Estado
+
+Free beta on iPhone, iPad and Mac
+fr Bêta gratuite sur iPhone, iPad et Mac
+de Kostenlose Beta für iPhone, iPad und Mac
+es Beta gratuita en iPhone, iPad y Mac
+
+I help develop Matsumi across the app and the AI behind it. My focus is on making a conversation with her feel natural, and on making her useful in different places and on different devices.
+fr Je participe au développement de Matsumi, de l’application à l’IA qui la fait fonctionner. Je cherche surtout à rendre les conversations avec elle naturelles, et à faire en sorte qu’elle soit utile dans différents lieux et sur différents appareils.
+de Ich entwickle Matsumi mit, sowohl die App als auch die KI dahinter. Mir geht es vor allem darum, dass sich ein Gespräch mit ihr natürlich anfühlt und dass sie an verschiedenen Orten und auf verschiedenen Geräten nützlich ist.
+es Ayudo a desarrollar Matsumi, tanto la aplicación como la IA que hay detrás. Me centro en que conversar con ella resulte natural y en que sea útil en distintos lugares y dispositivos.
+
+It’s research and product work at once: trying ideas quickly, testing them, and turning the good ones into something people can use.
+fr C’est à la fois de la recherche et du développement produit : essayer vite des idées, les tester et transformer les bonnes en quelque chose que les gens peuvent utiliser.
+de Es ist Forschung und Produktarbeit zugleich: Ideen schnell ausprobieren, sie testen und aus den guten etwas machen, das Menschen nutzen können.
+es Es investigación y trabajo de producto a la vez: explorar ideas con rapidez, ponerlas a prueba y convertir las buenas en algo que la gente pueda usar.
+
+About Matsumi
+fr À propos de Matsumi
+de Über Matsumi
+es Sobre Matsumi
+
+Matsumi is a team effort, and a MATSUKO product announced in June 2026. She looks at you, listens and answers out loud, in real-time 3D. She can help you plan a day, practise a language or rehearse a difficult call, and she always says she’s an AI.
+fr Matsumi est le fruit d’un travail d’équipe. C’est un produit de MATSUKO, annoncé en juin 2026. Elle vous regarde, vous écoute et vous répond à voix haute, en 3D et en temps réel. Elle peut vous aider à planifier une journée, à pratiquer une langue ou à vous entraîner avant un appel difficile, et elle dit toujours qu’elle est une IA.
+de Matsumi ist Teamarbeit und ein Produkt von MATSUKO, das im Juni 2026 angekündigt wurde. Sie sieht dich an, hört zu und antwortet mit ihrer Stimme, in Echtzeit-3D. Sie kann dir helfen, einen Tag zu planen, eine Sprache zu üben oder ein schwieriges Telefonat zu proben, und sie sagt immer, dass sie eine KI ist.
+es Matsumi es un trabajo de equipo y un producto de MATSUKO anunciado en junio de 2026. Te mira, te escucha y te responde en voz alta, en 3D y en tiempo real. Puede ayudarte a planificar un día, practicar un idioma o ensayar una llamada difícil, y siempre dice que es una IA.
+
+Companies can give her their own face, voice and knowledge. <1>Ori</1>, the assistant in Orange stores, is built on her.
+fr Les entreprises peuvent lui donner leur propre visage, leur voix et leurs connaissances. <1>Ori</1>, l’assistante présente dans des boutiques Orange, est développée à partir de Matsumi.
+de Unternehmen können ihr ein eigenes Gesicht, eine eigene Stimme und eigenes Wissen geben. <1>Ori</1>, die Assistentin in Orange-Shops, baut auf ihr auf.
+es Las empresas pueden darle su propia cara, su voz y sus conocimientos. <1>Ori</1>, la asistente que atiende en tiendas Orange, está creada a partir de ella.
+
+Meet her
+fr La rencontrer
+de Matsumi kennenlernen
+es Conócela
+
+Try the free beta at matsumi.ai
+fr Essayer la bêta gratuite sur matsumi.ai
+de Kostenlose Beta auf matsumi.ai ausprobieren
+es Probar la beta gratuita en matsumi.ai
+
+Read the launch announcement
+fr Lire l’annonce du lancement
+de Ankündigung zum Start lesen
+es Leer el anuncio del lanzamiento
+
+Matsumi, a photorealistic AI character with purple and red hair
+fr Matsumi, un personnage IA photoréaliste aux cheveux violets et rouges
+de Matsumi, eine fotorealistische KI-Figur mit lila und roten Haaren
+es Matsumi, un personaje de IA fotorrealista con el pelo morado y rojo
+
+Matsumi. Image: MATSUKO.
+fr Matsumi. Image : MATSUKO.
+de Matsumi. Bild: MATSUKO.
+es Matsumi. Imagen: MATSUKO.
+
+Wardrobe app
+fr Application garde-robe
+de Kleiderschrank-App
+es Aplicación de armario virtual
+
+2026, JavaScript and AI
+fr 2026, JavaScript et IA
+de 2026, JavaScript und KI
+es 2026, JavaScript e IA
+
+Suggests a daily outfit from my own clothes and the weather, and tracks laundry and ironing.
+fr Propose une tenue chaque jour selon mes vêtements et la météo, et suit la lessive et le repassage.
+de Schlägt jeden Tag ein Outfit aus meinen eigenen Sachen passend zum Wetter vor und behält Wäsche und Bügeln im Blick.
+es Propone un conjunto cada día con mi propia ropa y según el tiempo, y lleva la cuenta de la colada y la plancha.
+
+Wardrobe app suggesting an outfit for a cold day: coat, sweater, jeans, scarf and shoes
+fr L’application propose une tenue pour une journée froide : manteau, pull, jean, écharpe et chaussures
+de Die App schlägt ein Outfit für einen kalten Tag vor: Mantel, Pullover, Jeans, Schal und Schuhe
+es La aplicación propone un conjunto para un día frío: abrigo, jersey, vaqueros, bufanda y zapatos
+
+Wardrobe app showing a grid of T-shirts with their wear counts
+fr L’application affiche une grille de t-shirts avec le nombre de fois où ils ont été portés
+de Die App zeigt ein Raster mit T-Shirts und wie oft sie getragen wurden
+es La aplicación muestra una cuadrícula de camisetas con las veces que se han usado
+
+Year
+fr Année
+de Jahr
+es Año
+
+Type
+fr Type
+de Art
+es Tipo
+
+Personal project
+fr Projet personnel
+de Persönliches Projekt
+es Proyecto personal
+
+Built with
+fr Réalisé avec
+de Umgesetzt mit
+es Hecho con
+
+JavaScript, with AI for tagging and suggestions
+fr JavaScript, avec de l’IA pour l’étiquetage et les suggestions
+de JavaScript, mit KI für Verschlagwortung und Vorschläge
+es JavaScript, con IA para etiquetar y sugerir
+
+For my own use, not a public product
+fr Pour mon usage personnel, non destinée au public
+de Für mich selbst, kein öffentliches Produkt
+es Para mi propio uso, no es un producto público
+
+How it works
+fr Comment ça marche
+de So funktioniert es
+es Cómo funciona
+
+Add clothes with a photo
+fr Ajouter des vêtements avec une photo
+de Kleidung per Foto hinzufügen
+es Añadir ropa con una foto
+
+AI fills in the type, colour, warmth, formality and season. I can change any of it.
+fr L’IA renseigne le type, la couleur, la chaleur, le niveau de formalité et la saison. Je peux tout modifier.
+de Die KI trägt Art, Farbe, Wärme, Stil und Jahreszeit ein. Ich kann alles ändern.
+es La IA rellena el tipo, el color, cuánto abriga, la formalidad y la temporada. Puedo cambiar cualquier dato.
+
+Get an outfit
+fr Obtenir une tenue
+de Ein Outfit bekommen
+es Pedir un conjunto
+
+It looks at the weather, the occasion and what’s clean. If I don’t like it, I ask for another.
+fr L’application tient compte de la météo, de l’occasion et de ce qui est propre. Si la tenue ne me plaît pas, j’en demande une autre.
+de Sie berücksichtigt das Wetter, den Anlass und was gerade sauber ist. Gefällt mir das Outfit nicht, frage ich nach einem anderen.
+es Tiene en cuenta el tiempo, la ocasión y lo que está limpio. Si no me gusta, pido otro.
+
+Keep up with laundry
+fr Suivre la lessive
+de Die Wäsche im Blick behalten
+es Llevar la colada al día
+
+Every type of clothing has a wear limit. A T-shirt goes to the wash after one day, jeans after four.
+fr Chaque type de vêtement a une limite d’utilisation. Un t-shirt part au lavage après un jour, un jean après quatre.
+de Für jede Art von Kleidung ist festgelegt, wie oft ich sie vor dem Waschen trage. Ein T-Shirt kommt nach einem Tag in die Wäsche, Jeans nach vier.
+es Cada tipo de prenda tiene un límite de usos. Una camiseta va a la lavadora tras un día; unos vaqueros, tras cuatro.
+
+Iron once a week
+fr Repasser une fois par semaine
+de Einmal pro Woche bügeln
+es Planchar una vez por semana
+
+Washed items that need ironing collect in one list for Saturday.
+fr Les vêtements lavés à repasser sont regroupés dans une liste pour le samedi.
+de Gewaschene Sachen, die gebügelt werden müssen, sammeln sich in einer Liste für Samstag.
+es Las prendas lavadas que hay que planchar se reúnen en una lista para el sábado.
+
+Spot the gaps
+fr Repérer les manques
+de Lücken erkennen
+es Ver lo que falta
+
+It suggests what’s missing from my wardrobe, within a budget I set.
+fr L’application suggère ce qui manque à ma garde-robe, dans la limite du budget que je fixe.
+de Sie schlägt vor, was in meinem Kleiderschrank fehlt, innerhalb eines Budgets, das ich festlege.
+es Sugiere lo que falta en mi armario, dentro del presupuesto que yo fijo.
+
+Credits
+fr Crédits
+de Quellen
+es Créditos
+
+Item scoring and clothing data are adapted from the open-source <1>Wardrowbe</1> project. The clothes in these screenshots are sample drawings.
+fr La notation des vêtements et les données associées sont adaptées du projet open source <1>Wardrowbe</1>. Les vêtements de ces captures d’écran sont des dessins d’exemple.
+de Die Bewertung der Kleidungsstücke und die Kleidungsdaten sind aus dem Open-Source-Projekt <1>Wardrowbe</1> übernommen und angepasst. Die Kleidungsstücke in diesen Screenshots sind Beispielzeichnungen.
+es La puntuación de las prendas y los datos de ropa están adaptados del proyecto de código abierto <1>Wardrowbe</1>. La ropa de estas capturas son dibujos de ejemplo.
+
+Airbnb-style SQL database
+fr Base de données SQL façon Airbnb
+de SQL‑Datenbank nach Airbnb-Vorbild
+es Base de datos SQL al estilo de Airbnb
+
+2026, SQL and SQLite
+fr 2026, SQL et SQLite
+de 2026, SQL und SQLite
+es 2026, SQL y SQLite
+
+SQL and SQLite
+fr SQL et SQLite
+de SQL und SQLite
+es SQL y SQLite
+
+A 21-table relational database for a booking platform, with sample data and analytical queries.
+fr Une base de données relationnelle de 21 tables pour une plateforme de réservation, avec des données d’exemple et des requêtes d’analyse.
+de Eine relationale Datenbank mit 21 Tabellen für eine Buchungsplattform, mit Beispieldaten und analytischen Abfragen.
+es Una base de datos relacional de 21 tablas para una plataforma de reservas, con datos de ejemplo y consultas analíticas.
+
+Diagram of five of the database tables: users, properties, bookings, payments and reviews
+fr Schéma de cinq des tables de la base de données : utilisateurs, logements, réservations, paiements et avis
+de Diagramm von fünf der Datenbanktabellen: Nutzer, Unterkünfte, Buchungen, Zahlungen und Bewertungen
+es Diagrama de cinco de las tablas de la base de datos: usuarios, alojamientos, reservas, pagos y reseñas
+
+University project at <1>IU</1>
+fr Projet universitaire à l’<1>IU</1>
+de Studienprojekt an der <1>IU</1>
+es Proyecto universitario en la <1>IU</1>
+
+Course
+fr Cours
+de Kurs
+es Asignatura
+
+Build a Data Mart with SQL
+fr Créer un data mart avec SQL
+de Einen Data Mart mit SQL erstellen
+es Crear un data mart con SQL
+
+Code
+fr Code
+de Code
+es Código
+
+Download the SQL file
+fr Télécharger le fichier SQL
+de SQL-Datei herunterladen
+es Descargar el archivo SQL
+
+What it models
+fr Ce qu’elle modélise
+de Was sie abbildet
+es Qué modela
+
+Everything a booking platform needs to keep track of: guests and hosts, homes and their amenities, bookings, payments, payouts to hosts, reviews and messages.
+fr Tout ce qu’une plateforme de réservation doit suivre : les voyageurs et les hôtes, les logements et leurs équipements, les réservations, les paiements, les versements aux hôtes, les avis et les messages.
+de Alles, was eine Buchungsplattform im Blick behalten muss: Gäste und Gastgeber, Unterkünfte und ihre Ausstattung, Buchungen, Zahlungen, Auszahlungen an Gastgeber, Bewertungen und Nachrichten.
+es Todo lo que una plataforma de reservas necesita controlar: huéspedes y anfitriones, alojamientos y sus servicios, reservas, pagos, abonos a los anfitriones, reseñas y mensajes.
+
+How it’s designed
+fr Comment elle est conçue
+de Wie sie aufgebaut ist
+es Cómo está diseñada
+
+21 normalised tables, so each fact is stored once.
+fr 21 tables normalisées, pour que chaque information ne soit enregistrée qu’une seule fois.
+de 21 normalisierte Tabellen, damit jede Information nur einmal gespeichert wird.
+es 21 tablas normalizadas, para que cada dato se guarde una sola vez.
+
+Junction tables for things that go many ways, such as homes and amenities.
+fr Des tables de jonction pour les relations plusieurs à plusieurs, comme entre les logements et les équipements.
+de Verknüpfungstabellen für mehrfache Beziehungen, etwa zwischen Unterkünften und Ausstattung.
+es Tablas de unión para relaciones de muchos a muchos, como la de alojamientos y servicios.
+
+A recursive link in the users table that records who referred whom.
+fr Un lien récursif dans la table des utilisateurs, qui indique qui a parrainé qui.
+de Eine rekursive Verknüpfung in der Nutzertabelle, die festhält, wer wen geworben hat.
+es Una relación recursiva en la tabla de usuarios que registra quién invitó a quién.
+
+Constraints that reject bad data. A review, for example, has to belong to a booking.
+fr Des contraintes qui rejettent les données incorrectes. Un avis, par exemple, doit être lié à une réservation.
+de Regeln (Constraints), die fehlerhafte Daten ablehnen. Eine Bewertung muss zum Beispiel zu einer Buchung gehören.
+es Restricciones que rechazan datos incorrectos. Una reseña, por ejemplo, tiene que pertenecer a una reserva.
+
+More than 450 rows of sample data that fit together, so the queries return real results.
+fr Plus de 450 lignes de données d’exemple cohérentes entre elles, pour que les requêtes renvoient de vrais résultats.
+de Mehr als 450 Zeilen Beispieldaten, die zusammenpassen, damit die Abfragen echte Ergebnisse liefern.
+es Más de 450 filas de datos de ejemplo que encajan entre sí, para que las consultas devuelvan resultados reales.
+
+What it can answer
+fr Ce à quoi elle peut répondre
+de Was sie beantworten kann
+es Qué puede responder
+
+The file ends with 10 queries. Some of the questions they answer:
+fr Le fichier se termine par 10 requêtes. Voici quelques-unes des questions auxquelles elles répondent :
+de Die Datei endet mit 10 Abfragen. Einige der Fragen, die sie beantworten:
+es El archivo termina con 10 consultas. Algunas de las preguntas que responden:
+
+Which homes are rated highest?
+fr Quels logements sont les mieux notés ?
+de Welche Unterkünfte sind am besten bewertet?
+es ¿Qué alojamientos tienen mejor valoración?
+
+How much has each host earned, and from how many bookings?
+fr Combien chaque hôte a-t-il gagné, et avec combien de réservations ?
+de Wie viel hat jeder Gastgeber verdient, und mit wie vielen Buchungen?
+es ¿Cuánto ha ganado cada anfitrión, y con cuántas reservas?
+
+Did every host get paid 24 hours after check-in?
+fr Chaque hôte a-t-il été payé 24 heures après l’arrivée des voyageurs ?
+de Wurde jeder Gastgeber 24 Stunden nach dem Check-in bezahlt?
+es ¿Cobraron todos los anfitriones 24 horas después de la llegada del huésped?
+
+Who invited whom to the platform?
+fr Qui a invité qui sur la plateforme ?
+de Wer hat wen auf die Plattform eingeladen?
+es ¿Quién invitó a quién a la plataforma?
+
+ToDo app
+fr Application ToDo
+de ToDo-App
+es Aplicación ToDo
+
+2025, React and Express.js
+fr 2025, React et Express.js
+de 2025, React und Express.js
+es 2025, React y Express.js
+
+A full-stack task manager with user accounts.
+fr Un gestionnaire de tâches full-stack avec des comptes utilisateur.
+de Eine Full-Stack-Aufgabenverwaltung mit Benutzerkonten.
+es Un gestor de tareas full-stack con cuentas de usuario.
+
+ToDo app showing a task list
+fr L’application ToDo affiche une liste de tâches
+de Die ToDo-App zeigt eine Aufgabenliste
+es La aplicación ToDo muestra una lista de tareas
+
+Java and Web Development
+fr Java et développement web
+de Java und Webentwicklung
+es Java y desarrollo web
+
+React, Tailwind CSS, Express.js and Node.js
+fr React, Tailwind CSS, Express.js et Node.js
+de React, Tailwind CSS, Express.js und Node.js
+es React, Tailwind CSS, Express.js y Node.js
+
+View on GitHub
+fr Voir sur GitHub
+de Auf GitHub ansehen
+es Ver en GitHub
+
+What it does
+fr Ce qu’elle fait
+de Funktionen
+es Qué hace
+
+Sign up, log in and log out, with clear messages when something is wrong.
+fr Inscription, connexion et déconnexion, avec des messages clairs en cas de problème.
+de Registrieren, anmelden und abmelden, mit klaren Meldungen, wenn etwas nicht stimmt.
+es Permite registrarse, iniciar sesión y cerrarla, con mensajes claros cuando algo falla.
+
+Add, edit and delete tasks.
+fr Ajouter, modifier et supprimer des tâches.
+de Aufgaben hinzufügen, bearbeiten und löschen.
+es Permite añadir, editar y eliminar tareas.
+
+Tick tasks off, and show or hide the finished ones.
+fr Cocher les tâches, et afficher ou masquer celles qui sont terminées.
+de Aufgaben abhaken und erledigte ein- oder ausblenden.
+es Permite marcar tareas como hechas y mostrar u ocultar las terminadas.
+
+Works on phones, tablets and desktops.
+fr Fonctionne sur téléphone, tablette et ordinateur.
+de Funktioniert auf Handy, Tablet und Computer.
+es Funciona en móviles, tabletas y ordenadores.
+
+How it’s built
+fr Comment c’est fait
+de Wie sie gebaut ist
+es Cómo está hecho
+
+The interface is a React app styled with Tailwind CSS. It talks to an Express.js server, which stores accounts and tasks in a JSON file. That is enough for a course project and easy for anyone to run. The repository has setup steps and written test cases.
+fr L’interface est une application React mise en forme avec Tailwind CSS. Elle communique avec un serveur Express.js, qui enregistre les comptes et les tâches dans un fichier JSON. C’est suffisant pour un projet de cours et facile à lancer pour tout le monde. Le dépôt contient les étapes d’installation et des cas de test rédigés.
+de Die Oberfläche ist eine React-App, gestaltet mit Tailwind CSS. Sie kommuniziert mit einem Express.js-Server, der Konten und Aufgaben in einer JSON-Datei speichert. Das reicht für ein Kursprojekt und lässt sich von allen leicht starten. Das Repository enthält eine Anleitung zur Einrichtung und ausformulierte Testfälle.
+es La interfaz es una aplicación React con estilos de Tailwind CSS. Se comunica con un servidor Express.js, que guarda las cuentas y las tareas en un archivo JSON. Es suficiente para un proyecto de clase y cualquiera puede ejecutarlo fácilmente. El repositorio incluye los pasos de instalación y casos de prueba documentados.
+
+Portfolio website
+fr Site portfolio
+de Portfolio-Website
+es Porfolio web
+
+2024, HTML and CSS
+fr 2024, HTML et CSS
+de 2024, HTML und CSS
+es 2024, HTML y CSS
+
+This site, in plain HTML and CSS with no frameworks.
+fr Ce site, en HTML et CSS purs, sans framework.
+de Diese Website, in reinem HTML und CSS ohne Frameworks.
+es Este sitio, en HTML y CSS puros, sin frameworks.
+
+The home page of this website
+fr La page d’accueil de ce site
+de Die Startseite dieser Website
+es La página de inicio de este sitio
+
+Started
+fr Début
+de Begonnen
+es Desde
+
+HTML, CSS, a little JavaScript and Python
+fr HTML, CSS, un peu de JavaScript et de Python
+de HTML, CSS, etwas JavaScript und Python
+es HTML, CSS, un poco de JavaScript y Python
+
+Plain HTML and one stylesheet. A small Python script writes the pages, so shared parts like the top bar live in one place.
+fr Du HTML simple et une seule feuille de style. Un petit script Python écrit les pages : les parties communes, comme la barre du haut, sont donc à un seul endroit.
+de Reines HTML und ein einziges Stylesheet. Ein kleines Python-Skript schreibt die Seiten, sodass gemeinsame Teile wie die obere Leiste an einer Stelle liegen.
+es HTML puro y una sola hoja de estilos. Un pequeño script de Python genera las páginas, así que las partes comunes, como la barra superior, están en un solo lugar.
+
+No trackers and no outside fonts or scripts, so pages load quickly.
+fr Aucun traqueur, aucune police ni aucun script externe : les pages se chargent vite.
+de Keine Tracker und keine externen Schriften oder Skripte, daher laden die Seiten schnell.
+es Sin rastreadores ni fuentes o scripts externos, así que las páginas cargan rápido.
+
+Where it runs
+fr Où il est hébergé
+de Wo sie läuft
+es Dónde está alojado
+
+GitHub Pages hosts it for free and updates it whenever I push a change.
+fr GitHub Pages l’héberge gratuitement et le met à jour dès que j’envoie une modification.
+de GitHub Pages hostet sie kostenlos und aktualisiert sie, sobald ich eine Änderung hochlade.
+es GitHub Pages lo aloja gratis y lo actualiza cada vez que subo un cambio.
+
+Electronic layer calculator
+fr Calculateur de couches électroniques
+de Elektronenschalen-Rechner
+es Calculadora de capas electrónicas
+
+2020, Python
+fr 2020, Python
+de 2020, Python
+es 2020, Python
+
+Gives the electron configuration of the first 20 elements, to help chemistry students.
+fr Donne la configuration électronique des 20 premiers éléments, pour aider les élèves en chimie.
+de Zeigt die Elektronenkonfiguration der ersten 20 Elemente, als Lernhilfe für Chemie.
+es Da la configuración electrónica de los primeros 20 elementos, para ayudar a estudiantes de química.
+
+Drawing of an aluminium atom with 2, 8 and 3 electrons in its shells
+fr Dessin d’un atome d’aluminium avec 2, 8 et 3 électrons sur ses couches
+de Zeichnung eines Aluminiumatoms mit 2, 8 und 3 Elektronen in seinen Schalen
+es Dibujo de un átomo de aluminio con 2, 8 y 3 electrones en sus capas
+
+Personal project, while at <1>school</1>
+fr Projet personnel, pendant ma <1>scolarité</1>
+de Persönliches Projekt aus der <1>Schulzeit</1>
+es Proyecto personal, cuando iba al <1>colegio</1>
+
+You type an element’s name, symbol or atomic number, and it tells you how its electrons are arranged. It speaks French, because I was at a French school.
+fr On saisit le nom, le symbole ou le numéro atomique d’un élément, et il indique comment ses électrons sont répartis. Il parle français, car j’étais dans une école française.
+de Man gibt den Namen, das Symbol oder die Ordnungszahl eines Elements ein und erfährt, wie seine Elektronen angeordnet sind. Das Programm spricht Französisch, weil ich auf einer französischen Schule war.
+es Escribes el nombre, el símbolo o el número atómico de un elemento, y te dice cómo se distribuyen sus electrones. Habla francés, porque yo iba a un colegio francés.

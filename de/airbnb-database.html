@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL‑Datenbank nach Airbnb-Vorbild | Aryabod Nikpour</title>
+<meta name="description" content="Eine relationale Datenbank mit 21 Tabellen für eine Buchungsplattform, mit Beispieldaten und analytischen Abfragen.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://aryabod.github.io/de/airbnb-database.html">
+<link rel="alternate" hreflang="en" href="https://aryabod.github.io/airbnb-database.html">
+<link rel="alternate" hreflang="fr" href="https://aryabod.github.io/fr/airbnb-database.html">
+<link rel="alternate" hreflang="de" href="https://aryabod.github.io/de/airbnb-database.html">
+<link rel="alternate" hreflang="es" href="https://aryabod.github.io/es/airbnb-database.html">
+<link rel="alternate" hreflang="x-default" href="https://aryabod.github.io/airbnb-database.html">
+<meta property="og:title" content="SQL‑Datenbank nach Airbnb-Vorbild | Aryabod Nikpour">
+<meta property="og:description" content="Eine relationale Datenbank mit 21 Tabellen für eine Buchungsplattform, mit Beispieldaten und analytischen Abfragen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aryabod.github.io/de/airbnb-database.html">
+<meta property="og:image" content="https://aryabod.github.io/assets/share/airbnb-database.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body id="top">
+<header class="bar glass">
+<a class="who" href="./"><img src="../assets/profile-small.webp" width="44" height="44" alt=""><span><b>Aryabod Nikpour</b><small>KI- und XR-Entwickler bei MATSUKO</small></span></a>
+<nav aria-label="Bereiche"><a href="./#work">Arbeit</a><a href="./#experience">Erfahrung</a><a href="./#education">Ausbildung</a><a href="./#projects" aria-current="true">Projekte</a><a href="./#about">Über mich</a></nav>
+<div class="end"><button class="btn" popovertarget="lang" aria-label="Sprache: Deutsch">DE</button><a class="btn main" href="../assets/Resume.pdf" data-cv>Lebenslauf</a></div>
+</header>
+<main>
+<article class="flat">
+<header class="chapter"><div class="box"><img style="view-transition-name: pic-airbnb-database" class="diagram" src="../assets/airbnb-erd.svg" width="700" height="330" alt="Diagramm von fünf der Datenbanktabellen: Nutzer, Unterkünfte, Buchungen, Zahlungen und Bewertungen"></div><div class="words" style="view-transition-name: words-airbnb-database"><a class="up" href="./#projects"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>Projekte</a><h1>SQL‑Datenbank nach Airbnb-Vorbild</h1><p class="meta">2026, SQL und SQLite</p><p>Eine relationale Datenbank mit 21 Tabellen für eine Buchungsplattform, mit Beispieldaten und analytischen Abfragen.</p></div></header>
+<div class="more"><div class="in glass">
+                        <div class="prose">
+                            <h2>Was sie abbildet</h2>
+                            <p>Alles, was eine Buchungsplattform im Blick behalten muss: Gäste und Gastgeber, Unterkünfte und ihre Ausstattung, Buchungen, Zahlungen, Auszahlungen an Gastgeber, Bewertungen und Nachrichten.</p>
+                            <h2>Wie sie aufgebaut ist</h2>
+                            <ul>
+                        <li>21 normalisierte Tabellen, damit jede Information nur einmal gespeichert wird.</li>
+                        <li>Verknüpfungstabellen für mehrfache Beziehungen, etwa zwischen Unterkünften und Ausstattung.</li>
+                        <li>Eine rekursive Verknüpfung in der Nutzertabelle, die festhält, wer wen geworben hat.</li>
+                        <li>Regeln (Constraints), die fehlerhafte Daten ablehnen. Eine Bewertung muss zum Beispiel zu einer Buchung gehören.</li>
+                        <li>Mehr als 450 Zeilen Beispieldaten, die zusammenpassen, damit die Abfragen echte Ergebnisse liefern.</li>
+                    </ul>
+                            <h2>Was sie beantworten kann</h2>
+                            <p>Die Datei endet mit 10 Abfragen. Einige der Fragen, die sie beantworten:</p>
+                    <ul>
+                        <li>Welche Unterkünfte sind am besten bewertet?</li>
+                        <li>Wie viel hat jeder Gastgeber verdient, und mit wie vielen Buchungen?</li>
+                        <li>Wurde jeder Gastgeber 24 Stunden nach dem Check-in bezahlt?</li>
+                        <li>Wer hat wen auf die Plattform eingeladen?</li>
+                    </ul>
+                        </div>
+                        <div>
+                            <dl class="facts">
+                                <div><dt>Jahr</dt><dd>2026</dd></div>
+                                <div><dt>Art</dt><dd>Studienprojekt an der <a href="./#iu">IU</a></dd></div>
+                                <div><dt>Kurs</dt><dd>Einen Data Mart mit SQL erstellen</dd></div>
+                                <div><dt>Umgesetzt mit</dt><dd>SQL und SQLite</dd></div>
+                                <div><dt>Code</dt><dd><a href="../assets/airbnb-database.sql" download="airbnb-database.sql">SQL-Datei herunterladen</a></dd></div>
+                            </dl>
+                        </div>
+                    </div></div>
+</article>
+<a class="next" href="todo.html"><span>Weiter</span><b>ToDo-App</b><span class="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></a>
+</main>
+<footer><p>© Aryabod Nikpour</p><a href="../assets/Resume.pdf" data-cv>Lebenslauf</a><a href="https://github.com/Aryabod" target="_blank">GitHub</a><button class="btn" popovertarget="touch">Kontakt</button></footer>
+<nav id="lang" class="glass pop" popover aria-label="Sprache"><a href="../airbnb-database.html" lang="en" hreflang="en">English</a><a href="../fr/airbnb-database.html" lang="fr" hreflang="fr">Français</a><a href="../de/airbnb-database.html" lang="de" hreflang="de" aria-current=true>Deutsch</a><a href="../es/airbnb-database.html" lang="es" hreflang="es">Español</a></nav>
+<div id="cv" class="glass pop" popover role="dialog" aria-label="Lebenslauf"><div class="pop-top"><h2>Lebenslauf</h2><button class="shut" popovertarget="cv" popovertargetaction="hide" aria-label="Schließen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+<a class="sheet" href="../assets/Resume.pdf" target="_blank"><img src="../assets/resume.webp" width="1240" height="1754" loading="lazy" alt="Der Lebenslauf von Aryabod Nikpour, eine Seite. Das PDF enthält denselben Text."></a>
+<div class="acts"><a class="btn main" href="../assets/Resume.pdf" download="Resume.pdf" autofocus>PDF herunterladen (Englisch)</a><a class="btn" href="../assets/Resume.pdf" target="_blank">In voller Größe öffnen</a></div></div>
+<div id="touch" class="glass pop" popover role="dialog" aria-label="Kontakt"><div class="pop-top"><h2>Kontakt</h2><button class="shut" popovertarget="touch" popovertargetaction="hide" aria-label="Schließen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+<div class="ways">
+<a href="mailto:aryabod1383@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/></svg><span><b>E-Mail</b>aryabod1383@gmail.com</span></a>
+<a href="https://www.linkedin.com/in/aryabod-nikpour/" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5.500M8 7.600v.1M12 16.500V11M12 13.500c0-3.300 4.500-3.300 4.500 0v3"/></svg><span><b>LinkedIn</b>aryabod-nikpour</span></a>
+</div></div>
+</body>
+</html>

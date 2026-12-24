@@ -55,3 +55,17 @@ const mark = () => {
     for (const a of links) a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
 };
 for (const e of ['scroll', 'resize', 'load']) if (links.length) addEventListener(e, mark, { passive: true });
+
+// The resume opens in a window. Without this, or in an older browser, the link opens the PDF.
+const cv = document.getElementById('cv');
+document.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-cv]') || !cv?.showPopover || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    cv.showPopover();
+});
+
+// Another language opens at the section you are in.
+document.getElementById('lang')?.addEventListener('click', (event) => {
+    const link = event.target.closest('a'), here = links.find((a) => a.hasAttribute('aria-current'));
+    if (link && here) link.hash = here.hash;
+});

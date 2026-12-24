@@ -1,46 +1,69 @@
-# Uses the pages like a visitor would. Run after build.py: python3 _source/test.py (needs a Mac with Chrome)
-import concurrent.futures, glob, http.server, os, queue, subprocess, sys, tempfile, threading
+# Uses every page in every language like a visitor would. Run after build.py: python3 _source/test.py (needs a Mac with Chrome)
+import glob, http.server, json, os, queue, subprocess, sys, tempfile, threading
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-CONTACT='''const touch=$("#touch");press($("[popovertarget]:not(.shut)"));await wait(500);
+ALL='''const touch=$("#touch"),cv=$("#cv"),lang=$("#lang"),bar=$(".bar").getBoundingClientRect(),title=$("h1").getBoundingClientRect(),first=($(".up")||$("h1")).getBoundingClientRect();
+ok(first.top>=bar.bottom&&title.bottom<=innerHeight,"the title is not on the first screen");
+ok(!wide(document.documentElement),"the page scrolls sideways");
+for(const e of document.querySelectorAll(".bar,.bar .btn,.bar nav,h1,h2,h3,.btn"))ok(!e.checkVisibility()||!wide(e),"text does not fit: "+(e.className||e.tagName)+" "+e.textContent.trim().slice(0,30));
+const parts=[...document.querySelectorAll(".who,.bar nav a,.end .btn")].map(e=>e.getBoundingClientRect()).filter(r=>r.width);
+ok(!parts.some((a,i)=>parts.some((b,j)=>i<j&&a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)),"the top bar overlaps itself");
+press($("[popovertarget=touch]:not(.shut)"));await wait(500);
 ok(touch.matches(":popover-open")&&[...touch.querySelectorAll("a")].filter(a=>a.checkVisibility()).length==2,"Get in touch does not show email and LinkedIn");
-press($(".shut"));await wait(300);ok(!touch.matches(":popover-open"),"the contact window does not close");
-const wide=()=>document.documentElement.scrollWidth>innerWidth;for(let i=0;i<20&&wide();i++)await wait(100); // the window may still be settling
-ok(!wide(),"the page scrolls sideways");'''
+press($("#touch .shut"));await wait(300);ok(!touch.matches(":popover-open"),"the contact window does not close");
+for(const b of document.querySelectorAll("[data-cv]")){press(b);await wait(500);const s=$(".sheet img"),r=cv.getBoundingClientRect(),d=$("#cv [download]").getBoundingClientRect();
+for(let i=0;i<30&&!s.naturalWidth;i++)await wait(100);
+ok(cv.matches(":popover-open")&&s.naturalWidth>1000&&s.checkVisibility(),"the resume does not show");
+ok(r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&d.height&&d.bottom<=r.bottom&&s.parentNode.clientHeight>60,"the resume window does not fit");
+press($("#cv .shut"));await wait(200);ok(!cv.matches(":popover-open"),"the resume window does not close")}
+press($("[popovertarget=lang]"));await wait(400);const all=[...lang.querySelectorAll("a")].filter(a=>a.checkVisibility());
+ok(all.length==4&&all.every(a=>a.getBoundingClientRect().right<=innerWidth),"the language menu does not show");
+for(const a of all){const t=await(await fetch(a.href)).text();ok(t.includes(`<html lang="${a.lang}">`)&&(document.title.includes("not found")||a.pathname.split("/").pop()==PAGE.replace("index.html","")),"wrong page for "+a.lang)}'''
 HOME='''for(const s of document.querySelectorAll("summary")){const d=s.parentNode;
 press(s);await wait(800);ok(d.open&&s.nextElementSibling.offsetHeight>50,s.id+" does not open");
 press(s);await wait(500);ok(!d.open,s.id+" does not close")}
 $("#experience").scrollIntoView({behavior:"instant"});press($("#matsuko"));await wait(250);press($('.bar a[href="#about"]'));await wait(2500);
 ok(Math.abs($("#about").getBoundingClientRect().top)<300,"the menu does not work while a dropdown opens");'''
-OLD='ok(![...document.querySelectorAll("#touch,[popovertarget]")].some(e=>e.checkVisibility()),"the contact window shows in browsers without popover");'
-visits,results={},{}
-for page in glob.glob("*.html"):
+OLD='ok(![...document.querySelectorAll(".pop,[popovertarget]")].some(e=>e.checkVisibility()),"the windows show in browsers without popover");ok($("[data-cv]").getAttribute("href").endsWith("Resume.pdf"),"no way to the resume");'
+visits,sizes={},{}
+def visit(page,name,steps,size,html):
+    path=f"/{os.path.dirname(page)}/{len(visits)}.test".replace("//","/"); sizes[path]=size
+    visits[path]=(f"{page}, {name}",html.replace("</body>",'''<script>addEventListener("load",async()=>{
+const bad=[],$=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),ok=(good,what)=>good||bad.push(what),wide=e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth;
+const press=e=>{e.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}));e.click()},PAGE="'''+os.path.basename(page)+'''";
+try{await wait(200);'''+steps+'''}catch(e){bad.push(String(e))}
+parent.postMessage([location.pathname,bad.join("; ")])})</script></body>'''))
+for page in glob.glob("*.html")+glob.glob("??/*.html"):
     html=open(page).read()
     if 'id="touch"' not in html: continue # only forwards to the home page
-    old=html.replace(" popover "," ").replace("</head>","<style>"+open("style.css").read().replace("selector(:popover-open)","selector(:unknown)").replace("url(assets","url(/assets")+"</style></head>")
-    for name,steps,size,source in [("laptop",(HOME if page=="index.html" else "")+CONTACT,"1280,800",html),("phone",CONTACT,"500,844",html),("old browser",OLD,"1280,800",old)]:
-        path=f"/{len(visits)}.test"; results[path]=queue.Queue()
-        visits[path]=(f"{page}, {name}",size,source.replace("</body>",'''<script>addEventListener("load",async()=>{
-const bad=[],$=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms)),ok=(good,what)=>good||bad.push(what);
-const press=e=>{e.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}));e.click()};
-try{'''+steps+'''}catch(e){bad.push(String(e))}
-fetch(location.pathname,{method:"POST",body:bad.join("; ")})})</script></body>'''))
+    visit(page,"laptop",ALL+(HOME if page.endswith("index.html") else ""),[1280,800],html)
+    visit(page,"phone",ALL,[390,844],html)
+    visit(page,"small phone",ALL,[360,640],html)
+    visit(page,"phone sideways",ALL,[844,390],html)
+    visit(page,"small phone sideways",ALL,[667,331],html)
+    if "/" not in page: visit(page,"old browser",OLD,[1280,800],html.replace(" popover "," ").replace("</head>","<style>"+open("style.css").read().replace("selector(:popover-open)","selector(:unknown)").replace("url(assets","url(/assets")+"</style></head>"))
+# One browser window opens the pages in frames, a few at a time.
+RUN='''<script>const todo=Object.entries(%s),done={};let left=todo.length;
+const next=()=>{const t=todo.shift();if(!t)return;const f=document.createElement("iframe");f.style="border:0;position:absolute;left:0;top:0;width:"+t[1][0]+"px;height:"+t[1][1]+"px";f.src=t[0];document.body.append(f);
+const stop=setTimeout(()=>end("the test did not finish"),25000),end=r=>{clearTimeout(stop);removeEventListener("message",hear);done[t[0]]=r;f.remove();--left?next():fetch("/done",{method:"POST",body:JSON.stringify(done)})},hear=e=>e.data[0]==t[0]&&end(e.data[1]);addEventListener("message",hear)};
+onload=()=>{for(let i=0;i<14;i++)next()}</script><body>'''%json.dumps(sizes)
+results=queue.Queue()
 class Server(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x): pass
     def do_GET(self):
-        if self.path not in visits: return super().do_GET()
-        self.send_response(200); self.send_header("Content-Type","text/html"); self.end_headers(); self.wfile.write(visits[self.path][2].encode())
+        page=RUN if self.path=="/run" else visits.get(self.path,(0,0))[1]
+        if not page: return super().do_GET()
+        self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(page.encode())
     def do_POST(self):
-        results[self.path].put(self.rfile.read(int(self.headers["Content-Length"])).decode()); self.send_response(204); self.end_headers()
+        results.put(json.loads(self.rfile.read(int(self.headers["Content-Length"])))); self.send_response(204); self.end_headers()
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Server)
-server.handle_error=lambda *x: None # Chrome closes while a picture is still loading; a page that fails is reported below
+server.handle_error=lambda *x: None # Chrome drops a picture when its page closes; a page that fails is reported below
 threading.Thread(target=server.serve_forever,daemon=True).start()
-def visit(path):
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        chrome=subprocess.Popen([CHROME,"--headless","--remote-debugging-port=0","--user-data-dir="+profile,"--window-size="+visits[path][1],f"http://127.0.0.1:{server.server_port}{path}"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-        try: return path,results[path].get(timeout=45)
-        except queue.Empty: return path,"the test did not finish"
-        finally: chrome.terminate(); chrome.wait()
-with concurrent.futures.ThreadPoolExecutor(4) as pool: failed=[f"{visits[p][0]}: {r}" for p,r in pool.map(visit,visits) if r]
-if failed: sys.exit("\n".join(failed))
+with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+    chrome=subprocess.Popen([CHROME,"--headless","--remote-debugging-port=0","--user-data-dir="+profile,"--window-size=1400,1000",f"http://127.0.0.1:{server.server_port}/run"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    try: done=results.get(timeout=240)
+    except queue.Empty: sys.exit("Chrome did not finish")
+    finally: chrome.terminate(); chrome.wait()
+failed=[f"{visits[p][0]}: {r}" for p,r in done.items() if r]
+if failed: sys.exit("\n".join(sorted(failed))+f"\n{len(failed)} of {len(visits)} visits failed")
 print(f"All {len(visits)} visits work")
