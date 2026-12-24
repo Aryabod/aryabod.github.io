@@ -208,7 +208,7 @@ for i,slug in enumerate(ORDER):
     kind=slug[:3] if work else 'ward' if slug=='wardrobe' else 'flat'
     m=media(slug); m=f'<div class="box">{m}</div>' if kind=='flat' else m
     page(slug,f'{name} | Aryabod Nikpour',txt,f'''<article class="{kind}">
-<header class="chapter">{m}<div class="words"><a class="up" href="#{up[0]}">{ARROW}{up[1]}</a><h1>{name.replace('-','&#8209;')}</h1><p class="meta">{meta}</p><p>{txt}</p></div></header>
+<header class="chapter">{m}<div class="words" style="view-transition-name: words-{slug}"><a class="up" href="#{up[0]}">{ARROW}{up[1]}</a><h1>{name.replace('-','&#8209;')}</h1><p class="meta">{meta}</p><p>{txt}</p></div></header>
 {more(slug,'h2')}
 </article>
 <a class="next" href="{nxt}.html"><span>Next</span><b>{w[nxt][1]}</b><span class="go">{ARROW}</span></a>''',up[0])

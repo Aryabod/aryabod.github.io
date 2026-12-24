@@ -76,13 +76,15 @@ summary:hover .sign i { background: rgb(255 255 255 / .34); }
 .chapter { position: relative; isolation: isolate; overflow: clip; display: flex; align-items: flex-end; height: min(100svh, 940px); min-height: 640px; padding: 0 var(--edge) 72px; }
 .scene { position: absolute; z-index: -1; top: 0; max-width: none; height: 100%; object-fit: cover; }
 :is(.ori, .mat) .chapter::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--shade, none), linear-gradient(#000, transparent 15%, transparent 74%, #000); }
+/* Named, like the words, so the growing picture does not cover them while a page opens */
+.ori .chapter::after { view-transition-name: shade-ori; } .mat .chapter::after { view-transition-name: shade-mat; } .ward .chapter::after { view-transition-name: shade-ward; }
 .chapter h1 { font-size: clamp(44px, 6.2vw, 92px); }
 .chapter p { margin-top: 14px; max-width: 25em; color: var(--soft); text-wrap: pretty; }
 .chapter .meta { margin-top: 20px; color: #fff; font-weight: 600; }
 .up { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-bottom: 10px; font-weight: 600; text-decoration: none; } .up:hover { text-decoration: underline; } .up svg { rotate: 180deg; }
 .chapter .words { max-width: 520px; }
 .ori .chapter { justify-content: flex-end; }
-.ori .scene { left: 0; width: 74%; object-position: 50% 14%; -webkit-mask: linear-gradient(90deg, #000 40%, rgb(0 0 0 / .82) 54%, rgb(0 0 0 / .4) 73%, rgb(0 0 0 / .12) 88%, transparent); mask: linear-gradient(90deg, #000 40%, rgb(0 0 0 / .82) 54%, rgb(0 0 0 / .4) 73%, rgb(0 0 0 / .12) 88%, transparent); }
+.ori .scene { left: 0; width: 74%; object-position: 50% 28%; -webkit-mask: linear-gradient(90deg, #000 40%, rgb(0 0 0 / .82) 54%, rgb(0 0 0 / .4) 73%, rgb(0 0 0 / .12) 88%, transparent); mask: linear-gradient(90deg, #000 40%, rgb(0 0 0 / .82) 54%, rgb(0 0 0 / .4) 73%, rgb(0 0 0 / .12) 88%, transparent); }
 .ori .words { width: 41%; }
 .mat .scene { left: 0; width: 100%; object-position: 70% 40%; }
 .mat { --shade: linear-gradient(90deg, rgb(0 0 0 / .84) 12%, rgb(0 0 0 / .6) 34%, transparent 60%); }
@@ -191,6 +193,7 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; pa
     html { scroll-behavior: smooth; }
     @view-transition { navigation: auto; }
     ::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+    ::view-transition-group(bar) { z-index: 1; }
     #touch:popover-open { animation: rise .32s var(--ease); } @keyframes rise { from { opacity: 0; translate: 0 18px; scale: .97; } }
     @supports (animation-timeline: view()) {
         .scene { animation: near linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; transform-origin: 50% 40%; }
