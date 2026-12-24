@@ -1,6 +1,6 @@
-# Takes the pictures that show the site itself: assets/share/ and assets/portfolio.webp.
-# Run after changing the text at the top of a page: python3 _source/pictures.py (needs a Mac with Chrome, and cwebp)
-import os, subprocess
+# Takes the pictures that show the site itself (assets/share/ and assets/portfolio.webp) and prints assets/Resume.pdf.
+# Run after changing the text at the top of a page, or resume.html: python3 _source/pictures.py (needs a Mac with Chrome, and cwebp)
+import os, re, subprocess, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 # The top of each page, without buttons, sized for a 1200 x 630 preview.
@@ -23,3 +23,6 @@ for page in sorted(os.listdir(".")):
         shot(page,SHARE,"1200,630",1)
         subprocess.run(["sips","-s","format","jpeg","-s","formatOptions","84","_shot.png","--out","assets/share/"+page[:-5]+".jpg"],check=True,capture_output=True)
 os.remove("_shot.png")
+subprocess.run([CHROME,"--headless","--no-pdf-header-footer","--print-to-pdf=assets/Resume.pdf","file://"+os.path.abspath("_source/resume.html")],check=True,capture_output=True)
+pages=len(re.findall(rb"/Type\s*/Page\b",open("assets/Resume.pdf","rb").read()))
+if pages!=1: sys.exit(f"The resume is {pages} pages long, it should be 1")

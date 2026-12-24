@@ -189,6 +189,15 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; pa
     .who small { display: none; } .bar nav a { padding: 0 5px; font-size: .75rem; }
     .open { height: 800px; } .open p { font-size: 1rem; } .btn { padding: 0 16px; font-size: .9375rem; } .row h3 { font-size: 1.25rem; }
 }
+/* A phone held sideways: the title fits on the first screen, and on the home page it sits beside the face */
+@media (max-height: 500px) and (orientation: landscape) {
+    .open { height: 100svh; min-height: 330px; align-items: flex-start; text-align: left; padding: 0 var(--edge) 24px; }
+    .me { top: 30px; left: auto; right: 0; height: 100%; translate: none; } .open h1 { font-size: 44px; } .open p { max-width: 24em; margin-top: 10px; font-size: 1rem; } .acts { margin-top: 16px; }
+    .chapter { height: 100svh; min-height: 390px; padding-bottom: 20px; }
+}
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 761px) { .flat .chapter { height: 390px; min-height: 0; padding: 90px var(--edge) 20px; } .box { top: 96px; bottom: 20px; } }
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 760px) { .chapter { height: 480px; } .box { height: 130px; } }
+@media (forced-colors: active) { .sign i::before, .sign i::after { forced-color-adjust: none; background: CanvasText !important; } }
 @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
     @view-transition { navigation: auto; }

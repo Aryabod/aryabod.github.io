@@ -13,25 +13,24 @@ def shot(f,alt): return f'<img class="shot" src="assets/{f}" width="{SIZE[f][0]}
 TODO=shot("todo.webp","ToDo app showing a task list"); PORT=shot("portfolio.webp","The home page of this website"); CALC='<img class="diagram" src="assets/shells.svg" width="580" height="300" loading="lazy" alt="Drawing of an aluminium atom with 2, 8 and 3 electrons in its shells">'
 
 # slug, name, meta, card text, media
-W=[("ori","My part in Ori","MATSUKO’s AI assistant in Orange stores","I helped take her from prototype to real stores, working across the app, the AI and day-to-day reliability.",photo("ori-kiosk",901,1281,"Ori smiling from her display in an Orange store, with a tablet in front of her")),
-("matsumi","My part in Matsumi","MATSUKO’s AI you can talk to face to face","I help develop the app and the AI behind it, and make talking to her feel more natural.",photo("matsumi-portrait",1080,1368,"Matsumi, a photorealistic AI character with purple and red hair"))]
+W=[("ori","My part in Ori","MATSUKO’s AI assistant in Orange stores","I helped take her from prototype to real stores, working across the app, the AI and day-to-day reliability.",'<img class="scene" src="assets/ori-kiosk.webp" width="901" height="1281" alt="Ori smiling from her display in an Orange store, with a tablet in front of her">'),
+("matsumi","My part in Matsumi","MATSUKO’s AI you can talk to face to face","I help develop the app and the AI behind it, and make talking to her feel more natural.",'<img class="scene" src="assets/matsumi-display.webp" width="1600" height="900" alt="Someone standing in front of a display that shows Matsumi">')]
 P=[("wardrobe","Wardrobe app","2026, JavaScript and AI","Suggests a daily outfit from my own clothes and the weather, and tracks laundry and ironing.",PHONES),
 ("airbnb-database","Airbnb-style SQL database","2026, SQL and SQLite","A 21-table relational database for a booking platform, with sample data and analytical queries.",ERD),
 ("todo","ToDo app","2025, React and Express.js","A full-stack task manager with user accounts.",TODO),
 ("portfolio","Portfolio website","2024, HTML and CSS","This site, in plain HTML and CSS with no frameworks.",PORT),
 ("layer-calculator","Electronic layer calculator","2020, Python","Gives the electron configuration of the first 20 elements, to help chemistry students.",CALC)]
-nl="\n"
-J=[("matsuko","MATSUKO","matsuko.jpg","Software R&amp;D Engineer, full&#8209;time","Sep 2025 to present","Košice, Slovakia, hybrid","On the team behind the AI assistants Ori and Matsumi, and apps for XR headsets."),
-("lenovo","Lenovo","lenovo_logo.jpg","Customer Care Executive, full&#8209;time","Nov 2023 to Jun 2024","Bratislava, Slovakia, hybrid","High-priority customer escalations. Recognised for resolving the most in a quarter."),
-("dell","Dell Technologies","delltechnologies_logo.jpg","EMEA Premier Helpdesk, internship","May 2022 to Jun 2023","Bratislava, Slovakia, hybrid","Bug testing, internal web applications and data analysis for the helpdesk team.")]
-S=[("iu","IU International University of Applied Sciences","IU.jpg","B.Sc. Computer Science, Information Technology","Sep 2024 to Jun 2027 (expected)","","Third-year student. Weighted averages of 1.95 in the first year and 2.1 in the second."),
-("efib","École Française Internationale de Bratislava","efib.jpg","French Baccalaureate, highest honours","Sep 2017 to Jun 2023","Bratislava, Slovakia","Graduated with a 17.17 average, and earned the Cambridge B2 First with Grade A."),
-("lfv","Lycée Français de Vienne","LFV.jpg","French middle school","Jan 2015 to Jul 2017","Vienna, Austria","Two and a half years in Vienna, where I learned the basics of German.")]
+J=[("matsuko","MATSUKO","matsuko.jpg","Software R&amp;D Engineer, full&#8209;time","Sep 2025 to present","Košice, Slovakia, hybrid"),
+("lenovo","Lenovo","lenovo_logo.jpg","Customer Care Executive, full&#8209;time","Nov 2023 to Jun 2024","Bratislava, Slovakia, hybrid"),
+("dell","Dell Technologies","delltechnologies_logo.jpg","EMEA Premier Helpdesk, internship","May 2022 to Jun 2023","Bratislava, Slovakia, hybrid")]
+S=[("iu","IU International University of Applied Sciences","IU.jpg","B.Sc. Computer Science, Information Technology","Sep 2024 to Jun 2027 (expected)",""),
+("efib","École Française Internationale de Bratislava","efib.jpg","French Baccalaureate, highest honours","Sep 2017 to Jun 2023","Bratislava, Slovakia"),
+("lfv","Lycée Français de Vienne","LFV.jpg","French middle school","Jan 2015 to Jul 2017","Vienna, Austria")]
 def ul(*x): return "<ul>"+"".join(f"\n                        <li>{i}</li>" for i in x)+"\n                    </ul>"
 def work(*x): return '<dl class="work">'+"".join(f"\n                        <dt>{a}</dt><dd>{b}</dd>" for a,b in x)+"\n                    </dl>"
 def ext(u,t): return f'<a href="{u}" target="_blank">{t}</a>'
 D={}
-def detail(slug,group,facts,body,hero=""):
+def detail(slug,facts,body,hero=""):
     f="".join(f"\n                                <div><dt>{k}</dt><dd>{v}</dd></div>" for k,v in facts)
     b="".join(f"\n                            <h4>{h}</h4>\n                            {c}" for h,c in body)
     D[slug]=f'''<div class="more">
@@ -42,7 +41,7 @@ def detail(slug,group,facts,body,hero=""):
                         </div>
                     </div>'''
 place=lambda e:[("Where",e[5])] if e[5] else []
-detail("ori",W,
+detail("ori",
 [("My role","Software R&amp;D engineer"),("Made by",'<a href="#matsuko">MATSUKO</a>, for Orange Slovensko'),("Live since","September 2026, six-month pilot")],
 [("My contribution",'''<p>I helped bring Ori from prototype to public launch. I work across the whole product: the app customers see, the AI behind the conversation, and keeping it all reliable in a busy store.</p>
                     <p>Since the launch, I’ve kept improving her with the team, based on how people really use her.</p>'''),
@@ -50,7 +49,7 @@ detail("ori",W,
                     <p>MATSUKO reports that 6 in 10 conversations needed no sales assistant, and that customers rate her 4.1 out of 5 (December 2026).</p>'''),
 ("See her",ul(ext("https://www.youtube.com/watch?v=YFfo4srs7uI&amp;t=38s","Watch TouchIT.sk try Ori in the store")+", in Slovak",ext("https://www.matsuko.com/ori/","Read MATSUKO’s case study"),ext("https://www.orange.sk/orange-slovensko/novinky-tlacove-spravy/clanok/orange-na-vlne-inovacii-do-predajni-prichadza-ai-avatarka-ori","Read Orange’s announcement")+", in Slovak"))],
 hero=photo("ori-store",1600,1067,"Ori on a display beside phones and a TV in an Orange store")+'<p class="caption muted">Ori in an Orange store. Photo: MATSUKO.</p>')
-detail("matsumi",W,
+detail("matsumi",
 [("My role","Software R&amp;D engineer"),("Made by",'<a href="#matsuko">MATSUKO</a>'),("Status","Free beta on iPhone, iPad and Mac")],
 [("My contribution",'''<p>I help develop Matsumi across the app and the AI behind it. My focus is on making a conversation with her feel natural, and on making her useful in different places and on different devices.</p>
                     <p>It’s research and product work at once: trying ideas quickly, testing them, and turning the good ones into something people can use.</p>'''),
@@ -58,7 +57,7 @@ detail("matsumi",W,
                     <p>Companies can give her their own face, voice and knowledge. <a href="#ori">Ori</a>, the assistant in Orange stores, is built on her.</p>'''),
 ("Meet her",ul(ext("https://www.matsumi.ai/","Try the free beta at matsumi.ai"),ext("https://www.einpresswire.com/article/919785449","Read the launch announcement")))],
 hero=photo("matsumi-portrait",1080,1368,"Matsumi, a photorealistic AI character with purple and red hair")+'<p class="caption muted">Matsumi. Image: MATSUKO.</p>')
-detail("wardrobe",P,
+detail("wardrobe",
 [("Year","2026"),("Type","Personal project"),("Built with","JavaScript, with AI for tagging and suggestions"),("Status","For my own use, not a public product")],
 [("How it works",work(("Add clothes with a photo","AI fills in the type, colour, warmth, formality and season. I can change any of it."),
 ("Get an outfit","It looks at the weather, the occasion and what’s clean. If I don’t like it, I ask for another."),
@@ -66,50 +65,48 @@ detail("wardrobe",P,
 ("Iron once a week","Washed items that need ironing collect in one list for Saturday."),
 ("Spot the gaps","It suggests what’s missing from my wardrobe, within a budget I set."))),
 ("Credits",f'<p>Item scoring and clothing data are adapted from the open-source {ext("https://github.com/Anyesh/wardrowbe","Wardrowbe")} project. The clothes in these screenshots are sample drawings.</p>')])
-detail("airbnb-database",P,
+detail("airbnb-database",
 [("Year","2026"),("Type",'University project at <a href="#iu">IU</a>'),("Course","Build a Data Mart with SQL"),("Built with","SQL and SQLite"),("Code",'<a href="assets/airbnb-database.sql" download="airbnb-database.sql">Download the SQL file</a>')],
 [("What it models","<p>Everything a booking platform needs to keep track of: guests and hosts, homes and their amenities, bookings, payments, payouts to hosts, reviews and messages.</p>"),
 ("How it’s designed",ul("21 normalised tables, so each fact is stored once.","Junction tables for things that go many ways, such as homes and amenities.","A recursive link in the users table that records who referred whom.","Constraints that reject bad data. A review, for example, has to belong to a booking.","More than 450 rows of sample data that fit together, so the queries return real results.")),
 ("What it can answer","<p>The file ends with 10 queries. Some of the questions they answer:</p>\n                    "+ul("Which homes are rated highest?","How much has each host earned, and from how many bookings?","Did every host get paid 24 hours after check-in?","Who invited whom to the platform?"))])
-detail("todo",P,
+detail("todo",
 [("Year","2025"),("Type",'University project at <a href="#iu">IU</a>'),("Course","Java and Web Development"),("Built with","React, Tailwind CSS, Express.js and Node.js"),("Code",ext("https://github.com/Aryabod/ToDo---DLBCSPJWD01","View on GitHub"))],
 [("What it does",ul("Sign up, log in and log out, with clear messages when something is wrong.","Add, edit and delete tasks.","Tick tasks off, and show or hide the finished ones.","Works on phones, tablets and desktops.")),
 ("How it’s built","<p>The interface is a React app styled with Tailwind CSS. It talks to an Express.js server, which stores accounts and tasks in a JSON file. That is enough for a course project and easy for anyone to run. The repository has setup steps and written test cases.</p>")])
-detail("portfolio",P,
+detail("portfolio",
 [("Started","2024"),("Type","Personal project"),("Built with","HTML, CSS, a little JavaScript and Python"),("Code",ext("https://github.com/Aryabod/aryabod.github.io","View on GitHub"))],
 [("How it’s built",ul("Plain HTML and one stylesheet. A small Python script writes the pages, so shared parts like the top bar live in one place.","No trackers and no outside fonts or scripts, so pages load quickly.")),
 ("Where it runs","<p>GitHub Pages hosts it for free and updates it whenever I push a change.</p>")])
-detail("layer-calculator",P,
+detail("layer-calculator",
 [("Year","2020"),("Type",'Personal project, while at <a href="#efib">school</a>'),("Built with","Python")],
 [("What it does","<p>You type an element’s name, symbol or atomic number, and it tells you how its electrons are arranged. It speaks French, because I was at a French school.</p>")])
-detail("matsuko",J,
+detail("matsuko",
 place(J[0])+[("Website",ext("https://www.matsuko.com/","matsuko.com"))],
 [("What I do",ul("Helped bring a realistic, AI-driven virtual assistant from prototype to public deployment in retail.","Build immersive applications for Apple Vision Pro, Meta Quest, and other headsets.","Research and prototype ways to make holographic communication faster and easier to scale.","Turn early research ideas into working prototypes.","Improve internal tools and the main codebase.","Test and debug experimental builds, to find out what’s possible and keep the product stable.")),
 ("Out in the world","<p>I’ve represented the company at international tech events, including MWC Barcelona and Laval Virtual.</p>")])
-detail("lenovo",J,
+detail("lenovo",
 place(J[1]),
 [("What I did",ul("Resolved high-priority customer escalations by finding the root cause and fixing it.","Worked with technical support, product development and sales to solve complex problems.","Kept customers informed throughout, with honest expectations and clear, timely updates.")),
 ("Recognition","<p>Lenovo officially recognised me for resolving the highest number of customer escalations in a quarter.</p>")])
-detail("dell",J,
+detail("dell",
 place(J[2]),
 [("What I did",ul("Tested software, and documented and reported the bugs I found.","Helped develop internal web applications that made the team more efficient.","Organised and managed data so the team could find and use it.","Did simple data analysis to support team projects."))])
-detail("iu",S,
+detail("iu",
 place(S[0]),
 [("Results",ul("First-year weighted average: 1.95","Second-year weighted average: 2.1")+'\n                    <p class="muted">German grades run from 1.0, the best, to 4.0, a pass.</p>'),
 ("What I’m learning","<p>Programming, algorithms, databases and web development, mostly through hands-on course projects. Two of them are on this site: an <a href='#airbnb-database'>Airbnb-style SQL database</a> and a <a href='#todo'>ToDo app</a>.</p>")])
-detail("efib",S,
+detail("efib",
 place(S[1]),
 [("Results",ul("French Baccalaureate with a 17.17 average, highest honours.","Cambridge B2 First (FCE) with Grade A and a score of 181, which is CEFR level C1.")+'\n                    <p class="muted">French grades run up to 20. Highest honours start at 16.</p>'),
 ("What I took from it","<p>Studying in an international school made switching between languages and cultures normal for me.</p>")])
-detail("lfv",S,
+detail("lfv",
 place(S[2]),
 [("What I took from it","<p>It was my first multicultural school, and where I built the foundations of my German.</p>")])
 w=dict((p[0],p) for p in W+P); ORDER=[p[0] for p in W+P]
 ARROW='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>'
-STILL={'ori':'<img class="scene" src="assets/ori-kiosk.webp" width="901" height="1281" alt="Ori smiling from her display in an Orange store, with a tablet in front of her">',
- 'matsumi':'<img class="scene" src="assets/matsumi-display.webp" width="1600" height="900" alt="Someone standing in front of a display that shows Matsumi">'}
 def media(slug,lazy=''):
-    m=re.sub(r' ?loading="lazy"','',STILL.get(slug,w[slug][4])).replace('<img ',f'<img {lazy}')
+    m=re.sub(r' ?loading="lazy"','',w[slug][4]).replace('<img ',f'<img {lazy}')
     return m.replace('<img ',f'<img style="view-transition-name: pic-{slug}" ',1)
 
 def links(html,home):
@@ -157,7 +154,7 @@ def page(name,title,desc,body,here=''):
 <main>
 {body}
 </main>
-<footer><p>© 2026 Aryabod Nikpour</p><a href="assets/Resume.pdf" download="Resume.pdf">Resume</a><a href="https://github.com/Aryabod" target="_blank">GitHub</a>{"" if home else '<button class="btn" popovertarget="touch">Get in touch</button>'}</footer>
+<footer><p>© Aryabod Nikpour</p><a href="assets/Resume.pdf" download="Resume.pdf">Resume</a><a href="https://github.com/Aryabod" target="_blank">GitHub</a>{"" if home else '<button class="btn" popovertarget="touch">Get in touch</button>'}</footer>
 <div id="touch" class="glass" popover role="dialog" aria-label="Get in touch"><div class="touch-top"><h2>Get in touch</h2><button class="shut" popovertarget="touch" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
 {WAYS}</div>
 </body>
@@ -233,8 +230,9 @@ for old in ("projects","experience","education","about"):
 </html>
 ''')
 
-# A missing file, or a capital letter that differs, would be a broken picture or link on GitHub.
+# A missing file or section, or a capital letter that differs, would be a broken picture or link on GitHub.
 text="".join(open(f).read() for f in glob.glob("*.html")+["style.css"])
 used=set(re.findall(r'assets/[\w./-]+\.\w+|(?<=href=")[\w-]+\.\w+',text))
-missing=sorted(used-set(glob.glob("**/*",recursive=True)))
-if missing: sys.exit("These files are used but do not exist: "+", ".join(missing))
+sections=set(re.findall(r' id="([\w-]+)"',open("index.html").read()))
+missing=sorted(used-set(glob.glob("**/*",recursive=True)))+["#"+a for a in sorted(set(re.findall(r'href="[./]*#([\w-]+)"',text))-sections)]
+if missing: sys.exit("These files or sections are used but do not exist: "+", ".join(missing))
