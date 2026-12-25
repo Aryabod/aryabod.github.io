@@ -105,7 +105,10 @@ summary:hover .sign i { background: rgb(255 255 255 / .34); }
 .in :is(p, ul) + :is(p, ul) { margin-top: 12px; }
 .in ul { padding-left: 1.1em; } .in li + li { margin-top: 8px; } .in li::marker { color: var(--muted); }
 .in :is(p, li, dd):not(.muted) { color: #e4e4e8; } .in .muted, .in dt { color: #bcbcc2; }
-.in .pic { width: 100%; border-radius: 22px; } .in .caption { font-size: .875rem; margin: 10px 0 24px; }
+.in .pic { display: block; width: 100%; height: auto; border-radius: 22px; }
+.talk { position: relative; } .talk [hidden] { display: none; } .talk button { position: absolute; bottom: 10px; background: rgb(20 20 22 / .72); } .talk .btn { left: 10px; min-height: 44px; } .talk .shut { right: 10px; }
+.talk i { width: 12px; height: 14px; border: solid; border-width: 0 4px; } .talk [aria-pressed="true"] i { width: 0; border-width: 7px 0 7px 12px; border-color: transparent currentcolor; margin-left: 3px; }
+ .in .caption { font-size: .875rem; margin: 10px 0 24px; }
 .facts div { padding: 13px 0; border-top: 1px solid rgb(255 255 255 / .16); } .facts div:first-child { border: 0; padding-top: 0; }
 .facts dt { font-size: .875rem; } .facts dd { font-weight: 500; }
 .in .work dt { color: #fff; font-weight: 600; margin-top: 16px; } .in .work dt:first-child { margin-top: 0; }
@@ -220,6 +223,6 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; pa
 @media (prefers-reduced-transparency: reduce) { .glass { background: #1f1f22; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media print {
     :root { color-scheme: light; } *, ::before, ::after { color: #000 !important; background: none !important; box-shadow: none !important; }
-    .bar, .wall, .scene, .me, .acts, .next, .chapter .phones, .sign { display: none !important; }
+    .bar, .wall, .scene, .me, .acts, .next, .chapter .phones, .sign, .talk button { display: none !important; }
     .open, .chapter.chapter { height: auto; min-height: 0; padding: 0 0 24px; } .room, .more { padding: 0; } .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

@@ -28,6 +28,8 @@ press($("#cv .shut"));await wait(200);ok(!cv.matches(":popover-open"),"the resum
 press($("[popovertarget=lang]"));await wait(400);const all=[...lang.querySelectorAll("a")].filter(a=>a.checkVisibility());
 ok(all.length==4&&all.every(a=>a.getBoundingClientRect().right<=innerWidth),"the language menu does not show");
 for(const a of all){const t=await(await fetch(a.href)).text();ok(t.includes(`<html lang="${a.lang}">`)&&(document.title.includes("not found")||a.pathname.split("/").pop()==PAGE.replace("index.html","")),"wrong page for "+a.lang)}
+const v=$("video");if(v){ok(v.muted&&v.loop&&!v.controls&&v.src.includes("loop"),"the video is not short and silent at first");press($(".talk .btn"));
+ok(!v.muted&&!v.loop&&v.controls&&v.src.includes("talk")&&![...document.querySelectorAll(".talk button")].some(e=>e.checkVisibility()),"Hear her does not start the conversation")}
 ok([...document.querySelectorAll("main *")].every(e=>getComputedStyle(e).viewTransitionName=="none"),"a picture can leave its card while the page changes");
 ok(![...document.querySelectorAll('[href$=".pdf"]')].some(a=>!a.download),"a link leaves the site for the PDF");'''
 HOME='''for(const s of document.querySelectorAll("summary")){const d=s.parentNode;

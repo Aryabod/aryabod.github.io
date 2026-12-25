@@ -92,3 +92,24 @@ document.getElementById('lang')?.addEventListener('click', (event) => {
     link.hash = here ? here.hash : '';
     event.currentTarget.hidePopover();
 });
+
+// Matsumi's video plays short and silent while you can see it. "Hear her" starts the whole conversation, with the browser's own controls.
+const video = document.querySelector('video');
+if (video) {
+    const whole = video.src, [hear, pause] = video.parentNode.querySelectorAll('button');
+    const play = () => video.play().catch(() => {}); // a phone that saves power may refuse
+    let still = calm.matches;
+    hear.hidden = pause.hidden = video.controls = false;
+    Object.assign(video, { src: video.dataset.loop, loop: true, muted: true });
+    const seen = new IntersectionObserver(([{ isIntersecting }]) => isIntersecting && !still ? play() : video.pause());
+    seen.observe(video);
+    video.onplay = video.onpause = () => pause.setAttribute('aria-pressed', video.paused);
+    pause.onclick = () => (still = !video.paused) ? video.pause() : play();
+    hear.onclick = () => {
+        seen.disconnect();
+        hear.hidden = pause.hidden = true;
+        Object.assign(video, { src: whole, loop: false, muted: false, controls: true });
+        video.focus();
+        play();
+    };
+}

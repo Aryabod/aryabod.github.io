@@ -1,7 +1,7 @@
 # Writes every page of the site, in four languages. Edit the English text here and the others in translations.txt,
 # then run: python3 _source/build.py
 # The look is in style.css and the behaviour in site.js; edit those directly.
-import glob, html, os, re, sys, zlib
+import glob, html, json, os, re, sys, zlib
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def photo(f,w,h,alt): return f'<img class="pic" loading="lazy" src="assets/{f}.webp" width="{w}" height="{h}" alt="{alt}">'
 PHONES='''<div class="phones">
@@ -57,14 +57,16 @@ detail("matsumi",
 ("About Matsumi",'''<p>Matsumi is a team effort, and a MATSUKO product announced in June 2026. She looks at you, listens and answers out loud, in real-time 3D. She can help you plan a day, practise a language or rehearse a difficult call, and she always says she’s an AI.</p>
                     <p>Companies can give her their own face, voice and knowledge. <a href="#ori">Ori</a>, the assistant in Orange stores, is built on her.</p>'''),
 ("Meet her",ul(ext("https://www.matsumi.ai/","Try the free beta at matsumi.ai"),ext("https://www.einpresswire.com/article/919785449","Read the launch announcement")))],
-hero=photo("matsumi-portrait",1080,1368,"Matsumi, a photorealistic AI character with purple and red hair")+'<p class="caption muted">Matsumi. Image: MATSUKO.</p>')
+hero='''<div class="talk"><video class="pic" src="assets/matsumi-talk.mp4" data-loop="assets/matsumi-loop.mp4" poster="assets/matsumi-talk.webp" width="768" height="960" controls playsinline preload="none" aria-label="Someone asks Matsumi on a phone what to see and what to wear, and she answers"></video><button class="btn" hidden>Hear her</button><button class="shut" aria-label="Pause" aria-pressed="true" hidden><i></i></button></div>
+                            <p class="caption muted">A real conversation, shortened, with English captions. Video: MATSUKO.</p>''')
 detail("wardrobe",
 [("Year","2026"),("Type","Personal project"),("Built with","JavaScript, with AI for tagging and suggestions"),("Status","For my own use, not a public product"),("Code",ext("https://github.com/Aryabod/wardrobe-app","View on GitHub"))],
 [("How it works",work(("Add clothes with a photo","AI fills in the type, colour, warmth, formality and season. I can change any of it."),
 ("Get an outfit","It looks at the weather, the occasion and what’s clean. If I don’t like it, I ask for another."),
-("Keep up with laundry","Every type of clothing has a wear limit. A T-shirt goes to the wash after one day, jeans after four."),
-("Iron once a week","Washed items that need ironing collect in one list for Saturday."),
-("Spot the gaps","It suggests what’s missing from my wardrobe, within a budget I set."))),
+("Keep up with laundry","Every type of clothing has a wear limit. A T-shirt goes to the wash after one day, jeans after four."))),
+("Why it’s built this way",work(("Rules first, then AI","Fixed rules leave out what doesn’t suit the weather, the occasion or the style. The AI then combines the rest. If it can’t be reached, the rules pick an outfit on their own."),
+("Backgrounds removed on the device","A small model cuts the clothes out of my photos right in the browser, so no extra service is needed. The price is a 19 MB download the first time."),
+("Tests that judge outfits","The tests look at whole outfits, not only at single functions: nothing may be wrong for the weather, too casual or out of style."))),
 ("Credits",f'<p>Item scoring, outfit rules, clothing data and parts of the AI prompts are adapted from the open-source {ext("https://github.com/Anyesh/wardrowbe","Wardrowbe")} project. The clothes in these screenshots are example photos.</p>')])
 detail("airbnb-database",
 [("Year","2026"),("Type",'University project at <a href="#iu">IU</a>'),("Course","Build a Data Mart with SQL"),("Built with","SQL and SQLite"),("Code",'<a href="assets/airbnb-database.sql" download="airbnb-database.sql">Download the SQL file</a>')],
@@ -164,7 +166,7 @@ def write(name,english):
     for l in LANGS if name!='404' else ['en']:
         up='' if l=='en' else '../'
         t=english if l=='en' else translate(english,l).replace('<html lang="en">',f'<html lang="{l}">').replace(f'"{SITE+at["en"]}"',f'"{SITE+at[l]}"')
-        t=re.sub(r'(src|href)="(assets/|style\.css|site\.js)',rf'\1="{up}\2',t).replace('<meta property="og:title"',others+'<meta property="og:title"')
+        t=re.sub(r'(src|href|poster|loop)="(assets/|style\.css|site\.js)',rf'\1="{up}\2',t).replace('<meta property="og:title"',others+'<meta property="og:title"')
         t=t.replace('<!--language-->',f'<button class="btn" popovertarget="lang" aria-label="{l.upper()}, {WORDS["Language"].get(l,"Language")}: {LANGS[l]}">{l.upper()}</button>')
         t=t.replace('<!--languages-->',''.join(f'<a href="{up+at[k] or "./"}" lang="{k}" hreflang="{k}"{" aria-current=true" if k==l else ""}>{LANGS[k]}</a>' for k in LANGS))
         head,rest=t.split('</head>'); OUT[(l+'/' if up else '')+name+'.html']=head.replace('\u00ad','')+'</head>'+rest.replace('<!--resume-->',RESUME)
@@ -178,7 +180,7 @@ def page(name,title,desc,body,here=''):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#000000">{chr(10)+'<meta name="google-site-verification" content="jwSI63thI7-e3JwHc_v53l-4q7UpgzfW2eRO87Ny73I">' if home else ''}
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -240,7 +242,7 @@ home=f'''<header class="open">
 {window("Education","education",S)}
 </div>
 <section id="projects" class="wide">
-<div class="title"><h2>Projects</h2><p>Things I built myself, for university or for fun. I work with Python, C# and Unity, Swift, JavaScript, SQL, HTML and CSS.</p></div>
+<div class="title"><h2>Projects</h2><p>Things I built myself, for university or for fun. I use Python, JavaScript, SQL, HTML and CSS here, and C#, Unity and Swift at work.</p></div>
 <div class="shelf">{"".join(tile(p[0]) for p in P)}</div>
 </section>
 <section id="about" class="wide about">
@@ -248,7 +250,7 @@ home=f'''<header class="open">
 <dl><div><dt>Native or bilingual</dt><dd>English</dd><dd>French</dd><dd>Persian</dd></div><div><dt>Professional</dt><dd>German</dd></div><div><dt>Limited working</dt><dd>Slovak</dd><dd>Spanish</dd></div></dl>
 </section>
 <section id="contact" class="wide contact"><h2>Get in touch</h2>{WAYS}</section>'''
-page('index','Aryabod Nikpour | Portfolio','Aryabod Nikpour builds AI and XR apps at MATSUKO, on the team behind Ori and Matsumi, and studies computer science.',home)
+page('index','Aryabod Nikpour | R&amp;D engineer at MATSUKO','Aryabod Nikpour builds AI and XR apps at MATSUKO, on the team behind Ori and Matsumi, and studies computer science.',home)
 
 for i,slug in enumerate(ORDER):
     _,name,meta,txt,_=w[slug]; work=slug in('ori','matsumi'); up=('work','MATSUKO') if work else ('projects','Projects')
@@ -267,13 +269,21 @@ lost=re.sub(r'(src|href)="(?!https?:|mailto:|#|/)(?:[.]/)?',r'\1="/',OUT['404.ht
 lost=re.sub(r'<link rel="canonical".*?>\n|<meta property="og:.*?>\n','',lost).replace('<meta name="theme-color"','<meta name="robots" content="noindex">\n<meta name="theme-color"')
 OUT['404.html']=lost
 
+# Tells search engines who the site is about, and which pages it has.
+WHO={"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Aryabod Nikpour","jobTitle":"Software R&D Engineer","worksFor":{"@type":"Organization","name":"MATSUKO","url":"https://www.matsuko.com/"},"url":SITE,"image":SITE+"assets/profile.webp","sameAs":[LI,"https://github.com/Aryabod"]}}
+for l in LANGS:
+    f=('' if l=='en' else l+'/')+'index.html'
+    OUT[f]=OUT[f].replace('</head>','<script type="application/ld+json">'+json.dumps(WHO)+'</script>\n</head>')
+OUT["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{f.replace("index.html","")}</loc></url>\n' for f in OUT if f!="404.html")+'</urlset>\n'
+OUT["robots.txt"]=f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n"
+
 # The old addresses keep working.
 for old in ("projects","experience","education","about"):
     OUT[old+".html"]=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Aryabod Nikpour | Portfolio</title>
+    <title>Aryabod Nikpour | R&amp;D engineer at MATSUKO</title>
     <meta http-equiv="refresh" content="0; url=./#{old}">
     <link rel="canonical" href="{SITE}">
 </head>

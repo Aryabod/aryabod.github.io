@@ -90,11 +90,6 @@ fr Suivant
 de Weiter
 es Siguiente
 
-Portfolio
-fr Portfolio
-de Portfolio
-es Porfolio
-
 Aryabod Nikpour builds AI and XR apps at MATSUKO, on the team behind Ori and Matsumi, and studies computer science.
 fr Aryabod Nikpour développe des applications d’IA et de XR chez MATSUKO, dans l’équipe à l’origine d’Ori et de Matsumi, et étudie l’informatique.
 de Aryabod Nikpour entwickelt KI- und XR-Apps bei MATSUKO, im Team hinter Ori und Matsumi, und studiert Informatik.
@@ -415,10 +410,10 @@ fr C’était ma première école multiculturelle, et c’est là que j’ai acq
 de Es war meine erste multikulturelle Schule, und dort habe ich den Grundstein für mein Deutsch gelegt.
 es Fue mi primer colegio multicultural, y allí senté las bases de mi alemán.
 
-Things I built myself, for university or for fun. I work with Python, C# and Unity, Swift, JavaScript, SQL, HTML and CSS.
-fr Des projets que j’ai réalisés moi-même, pour l’université ou pour le plaisir. Je travaille avec Python, C# et Unity, Swift, JavaScript, SQL, HTML et CSS.
-de Dinge, die ich selbst gebaut habe, fürs Studium oder zum Spaß. Ich arbeite mit Python, C# und Unity, Swift, JavaScript, SQL, HTML und CSS.
-es Cosas que he creado por mi cuenta, para la universidad o por diversión. Trabajo con Python, C# y Unity, Swift, JavaScript, SQL, HTML y CSS.
+Things I built myself, for university or for fun. I use Python, JavaScript, SQL, HTML and CSS here, and C#, Unity and Swift at work.
+fr Des projets que j’ai réalisés moi-même, pour l’université ou pour le plaisir. J’y utilise Python, JavaScript, SQL, HTML et CSS, et au travail aussi C#, Unity et Swift.
+de Dinge, die ich selbst gebaut habe, fürs Studium oder zum Spaß. Hier nutze ich Python, JavaScript, SQL, HTML und CSS, bei der Arbeit auch C#, Unity und Swift.
+es Cosas que he creado por mi cuenta, para la universidad o por diversión. Aquí uso Python, JavaScript, SQL, HTML y CSS, y en el trabajo también C#, Unity y Swift.
 
 I grew up in Iran, Austria and Slovakia, went to French schools, and speak six languages.
 fr J’ai grandi en Iran, en Autriche et en Slovaquie, j’ai fréquenté des écoles françaises et je parle six langues.
@@ -615,15 +610,25 @@ fr Lire l’annonce du lancement
 de Ankündigung zum Start lesen
 es Leer el anuncio del lanzamiento
 
-Matsumi, a photorealistic AI character with purple and red hair
-fr Matsumi, un personnage IA photoréaliste aux cheveux violets et rouges
-de Matsumi, eine fotorealistische KI-Figur mit lila und roten Haaren
-es Matsumi, un personaje de IA fotorrealista con el pelo morado y rojo
+Someone asks Matsumi on a phone what to see and what to wear, and she answers
+fr Quelqu’un demande à Matsumi, sur un téléphone, quoi visiter et comment s’habiller, et elle répond
+de Jemand fragt Matsumi auf einem Handy nach Sehenswürdigkeiten und passender Kleidung, und sie antwortet
+es Alguien pregunta a Matsumi en un móvil qué visitar y qué ponerse, y ella responde
 
-Matsumi. Image: MATSUKO.
-fr Matsumi. Image : MATSUKO.
-de Matsumi. Bild: MATSUKO.
-es Matsumi. Imagen: MATSUKO.
+A real conversation, shortened, with English captions. Video: MATSUKO.
+fr Une vraie conversation en anglais, raccourcie et sous-titrée. Vidéo : MATSUKO.
+de Ein echtes Gespräch auf Englisch, gekürzt und mit Untertiteln. Video: MATSUKO.
+es Una conversación real en inglés, abreviada y con subtítulos. Vídeo: MATSUKO.
+
+Hear her
+fr Écouter
+de Anhören
+es Escuchar
+
+Pause
+fr Pause
+de Pause
+es Pausar
 
 Wardrobe app
 fr Application garde-robe
@@ -715,25 +720,40 @@ fr Chaque type de vêtement a une limite d’utilisation. Un t-shirt part au lav
 de Für jede Art von Kleidung ist festgelegt, wie oft ich sie vor dem Waschen trage. Ein T-Shirt kommt nach einem Tag in die Wäsche, Jeans nach vier.
 es Cada tipo de prenda tiene un límite de usos. Una camiseta va a la lavadora tras un día; unos vaqueros, tras cuatro.
 
-Iron once a week
-fr Repasser une fois par semaine
-de Einmal pro Woche bügeln
-es Planchar una vez por semana
+Why it’s built this way
+fr Pourquoi ces choix
+de Warum es so gebaut ist
+es Por qué está hecha así
 
-Washed items that need ironing collect in one list for Saturday.
-fr Les vêtements lavés à repasser sont regroupés dans une liste pour le samedi.
-de Gewaschene Sachen, die gebügelt werden müssen, sammeln sich in einer Liste für Samstag.
-es Las prendas lavadas que hay que planchar se reúnen en una lista para el sábado.
+Rules first, then AI
+fr Les règles d’abord, l’IA ensuite
+de Erst Regeln, dann KI
+es Primero las reglas, luego la IA
 
-Spot the gaps
-fr Repérer les manques
-de Lücken erkennen
-es Ver lo que falta
+Fixed rules leave out what doesn’t suit the weather, the occasion or the style. The AI then combines the rest. If it can’t be reached, the rules pick an outfit on their own.
+fr Des règles fixes écartent ce qui ne convient pas à la météo, à l’occasion ou au style. L’IA combine ensuite le reste. Si elle n’est pas joignable, les règles choisissent seules une tenue.
+de Feste Regeln sortieren aus, was nicht zum Wetter, zum Anlass oder zum Stil passt. Danach kombiniert die KI den Rest. Ist sie nicht erreichbar, wählen die Regeln allein ein Outfit aus.
+es Unas reglas fijas descartan lo que no encaja con el tiempo, la ocasión o el estilo. Después, la IA combina el resto. Si no está disponible, las reglas eligen un conjunto por sí solas.
 
-It suggests what’s missing from my wardrobe, within a budget I set.
-fr L’application suggère ce qui manque à ma garde-robe, dans la limite du budget que je fixe.
-de Sie schlägt vor, was in meinem Kleiderschrank fehlt, innerhalb eines Budgets, das ich festlege.
-es Sugiere lo que falta en mi armario, dentro del presupuesto que yo fijo.
+Backgrounds removed on the device
+fr Détourage sur l’appareil
+de Freistellen direkt auf dem Gerät
+es Fondos eliminados en el dispositivo
+
+A small model cuts the clothes out of my photos right in the browser, so no extra service is needed. The price is a 19 MB download the first time.
+fr Un petit modèle détoure les vêtements de mes photos directement dans le navigateur, sans service supplémentaire. En contrepartie, il faut télécharger 19 Mo la première fois.
+de Ein kleines Modell stellt die Kleidung auf meinen Fotos direkt im Browser frei, ohne zusätzlichen Dienst. Dafür müssen beim ersten Mal 19 MB geladen werden.
+es Un pequeño modelo recorta las prendas de mis fotos en el propio navegador, sin ningún servicio adicional. A cambio, la primera vez hay que descargar 19 MB.
+
+Tests that judge outfits
+fr Des tests qui jugent les tenues
+de Tests, die Outfits beurteilen
+es Pruebas que evalúan los conjuntos
+
+The tests look at whole outfits, not only at single functions: nothing may be wrong for the weather, too casual or out of style.
+fr Les tests examinent des tenues entières, pas seulement des fonctions isolées : rien ne doit être inadapté à la météo, trop décontracté ou hors style.
+de Die Tests prüfen ganze Outfits, nicht nur einzelne Funktionen: Nichts darf für das Wetter unpassend, zu lässig oder stilfremd sein.
+es Las pruebas revisan conjuntos completos, no solo funciones sueltas: nada puede ser inadecuado para el tiempo, demasiado informal o ajeno al estilo.
 
 Credits
 fr Crédits
