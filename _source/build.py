@@ -150,7 +150,7 @@ def say(text,lang):
 def translate(page,lang):
     def part(m):
         if m[1]: return say(m[1],lang)
-        shown=r'(content=")([^"]*)' if re.search('name="description"|og:title|og:description',m[0]) else r'((?:alt|aria-label)=")([^"]+)'
+        shown=r'(content=")([^"]*)' if re.search('name="description"|og:title|og:description',m[0]) else r'((?: alt| aria-label| title)=")([^"]+)'
         return re.sub(shown,lambda a:a[1]+say(a[2],lang),m[0])
     return re.sub(r'((?:[^<]|<a\b[^>]*>[^<]*</a>)+)|<[^>]*>',part,page)
 # The resume in the window is the text of resume.html, a little larger than on paper. Its style stays inside it.
@@ -197,7 +197,7 @@ def page(name,title,desc,body,here=''):
 </head>
 <body id="top">
 <header class="bar glass">
-<a class="who" href="{"#top" if home else "./"}"><img src="assets/profile-small.webp" width="44" height="44" alt=""><span><b>Aryabod Nikpour</b><small>R&amp;D engineer at MATSUKO</small></span></a>
+<a class="who" href="{"#top" if home else "./"}"><img src="assets/profile-small.webp" width="44" height="44" alt=""><span><b>Aryabod Nikpour</b><small>Software and AI engineer</small></span></a>
 <nav aria-label="Sections">{nav}</nav>
 <div class="end"><!--language--><a class="btn main" href="assets/Resume.pdf" download="Resume.pdf" data-cv>Resume</a></div>
 </header>
@@ -229,12 +229,12 @@ def window(h,id,x): return f'<section id="{id}" class="glass window"><h2>{h}</h2
 
 home=f'''<header class="open">
 <img class="me" src="assets/profile.webp" width="1600" height="1600" alt="Aryabod Nikpour, smiling, at an outdoor café">
-<h1>Aryabod Nikpour</h1>
-<p>I build AI and XR apps at MATSUKO, where I’m one of the engineers behind Ori and Matsumi. I’m also a third&#8209;year computer science student.</p>
+<h1><button class="name" title="In Persian" aria-pressed="false"><span>Aryabod Nikpour</span><img src="assets/name-persian.svg" width="508" height="200" alt=""></button></h1>
+<p>I’m a software engineer focused on AI. I work on AI you can talk to face to face, build my own apps, and study computer science.</p>
 <div class="acts"><a class="btn main" href="assets/Resume.pdf" download="Resume.pdf" data-cv>View resume</a><button class="btn" popovertarget="touch">Get in touch</button></div>
 </header>
 <section id="work" class="wide">
-<div class="title"><h2>My work at MATSUKO</h2><p>MATSUKO makes holograms and AI you can talk to face to face. I’m one of the engineers on the team.</p></div>
+<div class="title"><h2>Work</h2><p>Two AI products by MATSUKO that you can talk to face to face. I’m one of the engineers behind them.</p></div>
 <div class="pair">{tile('ori','over')}{tile('matsumi','over')}</div>
 </section>
 <div class="room"><div class="wall" aria-hidden="true"><img loading="lazy" src="assets/ori-store.webp" alt="" width="1600" height="1067"></div>
@@ -253,7 +253,7 @@ home=f'''<header class="open">
 page('index','Aryabod Nikpour | R&amp;D engineer at MATSUKO','Aryabod Nikpour builds AI and XR apps at MATSUKO, on the team behind Ori and Matsumi, and studies computer science.',home)
 
 for i,slug in enumerate(ORDER):
-    _,name,meta,txt,_=w[slug]; work=slug in('ori','matsumi'); up=('work','MATSUKO') if work else ('projects','Projects')
+    _,name,meta,txt,_=w[slug]; work=slug in('ori','matsumi'); up=('work','Work') if work else ('projects','Projects')
     nxt=ORDER[(i+1)%len(ORDER)]
     kind=slug[:3] if work else 'ward' if slug=='wardrobe' else 'flat'
     m=w[slug][4].replace(' loading="lazy"',''); m=f'<div class="box">{m}</div>' if kind=='flat' else m

@@ -100,20 +100,15 @@ fr Aryabod Nikpour, sourire aux lèvres, à la terrasse d’un café
 de Aryabod Nikpour lächelt in einem Straßencafé
 es Aryabod Nikpour sonríe en la terraza de un café
 
-I build AI and XR apps at MATSUKO, where I’m one of the engineers behind Ori and Matsumi. I’m also a third-year computer science student.
-fr Je développe des applications d’IA et de XR chez MATSUKO, où je suis l’un des ingénieurs à l’origine d’Ori et de Matsumi. Je suis aussi étudiant en troisième année d’informatique.
-de Ich entwickle KI- und XR-Apps bei MATSUKO und bin einer der Entwickler hinter Ori und Matsumi. Außerdem studiere ich Informatik im dritten Jahr.
-es Desarrollo aplicaciones de IA y XR en MATSUKO, donde soy uno de los ingenieros que están detrás de Ori y Matsumi. También soy estudiante de tercer curso de informática.
+I’m a software engineer focused on AI. I work on AI you can talk to face to face, build my own apps, and study computer science.
+fr Je suis ingénieur logiciel, spécialisé en IA. Je travaille sur des IA avec lesquelles on peut parler face à face, je crée mes propres applications et j’étudie l’informatique.
+de Ich bin Softwareentwickler mit Schwerpunkt KI. Ich arbeite an KI, mit der man von Angesicht zu Angesicht sprechen kann, baue eigene Apps und studiere Informatik.
+es Soy ingeniero de software, centrado en la IA. Trabajo en una IA con la que puedes hablar cara a cara, creo mis propias aplicaciones y estudio informática.
 
-My work at MATSUKO
-fr Mon travail chez MATSUKO
-de Meine Arbeit bei MATSUKO
-es Mi trabajo en MATSUKO
-
-MATSUKO makes holograms and AI you can talk to face to face. I’m one of the engineers on the team.
-fr MATSUKO crée des hologrammes et des IA avec lesquelles on peut parler face à face. Je suis l’un des ingénieurs de l’équipe.
-de MATSUKO entwickelt Hologramme und KI, mit der man von Angesicht zu Angesicht sprechen kann. Ich bin einer der Entwickler im Team.
-es MATSUKO crea hologramas e IA con la que puedes hablar cara a cara. Soy uno de los ingenieros del equipo.
+Two AI products by MATSUKO that you can talk to face to face. I’m one of the engineers behind them.
+fr Deux produits d’IA de MATSUKO avec lesquels on peut parler face à face. Je suis l’un des ingénieurs qui y travaillent.
+de Zwei KI-Produkte von MATSUKO, mit denen man von Angesicht zu Angesicht sprechen kann. Ich bin einer der Entwickler dahinter.
+es Dos productos de IA de MATSUKO con los que puedes hablar cara a cara. Soy uno de los ingenieros que están detrás.
 
 My part in Ori
 fr Mon rôle dans Ori
@@ -1034,3 +1029,13 @@ You type an element’s name, symbol or atomic number, and it tells you how its 
 fr On saisit le nom, le symbole ou le numéro atomique d’un élément, et il indique comment ses électrons sont répartis. Il parle français, car j’étais dans une école française.
 de Man gibt den Namen, das Symbol oder die Ordnungszahl eines Elements ein und erfährt, wie seine Elektronen angeordnet sind. Das Programm spricht Französisch, weil ich auf einer französischen Schule war.
 es Escribes el nombre, el símbolo o el número atómico de un elemento, y te dice cómo se distribuyen sus electrones. Habla francés, porque yo iba a un colegio francés.
+
+Software and AI engineer
+fr Ingénieur logiciel et IA
+de Software- und KI-Entwickler
+es Ingeniero de software e IA
+
+In Persian
+fr En persan
+de Auf Persisch
+es En persa

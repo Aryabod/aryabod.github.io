@@ -29,7 +29,8 @@ press($("[popovertarget=lang]"));await wait(400);const all=[...lang.querySelecto
 ok(all.length==4&&all.every(a=>a.getBoundingClientRect().right<=innerWidth),"the language menu does not show");
 for(const a of all){const t=await(await fetch(a.href)).text();ok(t.includes(`<html lang="${a.lang}">`)&&(document.title.includes("not found")||a.pathname.split("/").pop()==PAGE.replace("index.html","")),"wrong page for "+a.lang)}
 const v=$("video");if(v){ok(v.muted&&v.loop&&!v.controls&&v.src.includes("loop"),"the video is not short and silent at first");press($(".talk .btn"));
-ok(!v.muted&&!v.loop&&v.controls&&v.src.includes("talk")&&![...document.querySelectorAll(".talk button")].some(e=>e.checkVisibility()),"Hear her does not start the conversation")}
+ok(!v.muted&&!v.loop&&v.controls&&v.src.includes("talk")&&![...document.querySelectorAll(".talk button")].some(e=>e.checkVisibility()),"Hear her does not start the conversation");
+const lit=()=>!document.body.classList.contains("dark");v.onplay();ok(!lit(),"the lights stay on while she talks");press($("main"));ok(lit(),"the lights do not come back")}
 ok([...document.querySelectorAll("main *")].every(e=>getComputedStyle(e).viewTransitionName=="none"),"a picture can leave its card while the page changes");
 ok(![...document.querySelectorAll('[href$=".pdf"]')].some(a=>!a.download),"a link leaves the site for the PDF");'''
 HOME='''for(const s of document.querySelectorAll("summary")){const d=s.parentNode;
@@ -40,6 +41,7 @@ ok(Math.abs($("#about").getBoundingClientRect().top)<300,"the menu does not work
 ok($(".bar [aria-current]")?.hash=="#about","the bar does not mark the section");
 press($("[popovertarget=lang]"));const fr=$("#lang a[lang=fr]");fr.addEventListener("click",e=>e.preventDefault(),{once:true});fr.click();
 ok(fr.hash=="#about"&&!lang.matches(":popover-open"),"another language does not open at the same section");
+press($(".name"));await wait(1200);const fa=$(".name img");ok($(".name").getAttribute("aria-pressed")=="true"&&fa.naturalWidth&&getComputedStyle(fa).clipPath=="inset(0px)","the name does not turn into Persian");
 location.hash="#dell";await wait(300);ok($("#dell").parentNode.open,"a link to a job does not open it");'''
 OLD='ok(![...document.querySelectorAll(".pop,[popovertarget]")].some(e=>e.checkVisibility()),"the windows show in browsers without popover");ok($("[data-cv]").getAttribute("href").endsWith("Resume.pdf"),"no way to the resume");'
 visits,sizes={},{}
