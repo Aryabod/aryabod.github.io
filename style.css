@@ -144,8 +144,7 @@ summary:hover .sign i { background: rgb(255 255 255 / .34); }
 .ways span { min-width: 0; color: #bcbcc2; font-size: 1rem; } .ways b { display: block; color: #fff; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
 .pop { position: fixed; inset: 0; margin: auto; width: min(440px, 100% - 32px); height: fit-content; border: 0; border-radius: 40px; padding: 28px; color: inherit; background: rgb(34 34 37 / .92); } .pop::backdrop { background: rgb(0 0 0 / .6); }
 .pop h2 { font-size: 2rem; } .pop-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; } #touch .ways a { background: rgb(255 255 255 / .09); } #touch .ways a:hover { background: rgb(255 255 255 / .18); }
-#cv { width: min(640px, 100% - 32px); padding: 22px; } #cv:popover-open { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); } #cv .pop-top { margin: 0 6px 16px; } #cv .acts { margin-top: 16px; }
-#cv.big { width: min(900px, 100% - 32px); } #cv.big [data-size] :first-child, #cv:not(.big) [data-size] :last-child { display: none; }
+#cv { width: min(900px, 100% - 32px); padding: 22px; } #cv:popover-open { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); } #cv .pop-top { margin: 0 6px 16px; } #cv .acts { margin-top: 16px; }
 .sheet { min-height: 0; overflow: auto; overscroll-behavior: contain; border-radius: 18px; background: #fff; } #touch { outline: 0; } @media (hover: none) { .sheet { outline: 0 !important; } }
 /* The page stays where it is behind an open window */
 html:has(#cv:popover-open, #touch:popover-open) { overflow: hidden; scrollbar-gutter: stable; }
@@ -173,7 +172,7 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; pa
     .who small { display: block; } .who img { width: 40px; height: 40px; } .bar .btn { min-height: 40px; padding: 0 17px; font-size: .9375rem; } .bar [popovertarget] { padding: 0 11px; } #lang { top: 60px; }
     .open { height: min(100svh, 780px); min-height: 700px; padding: 0 20px 28px; }
     .me { top: 84px; height: 66%; translate: -47% 0; } .open h1 { font-size: min(12.2vw, 88px); }
-    #cv.big { width: 100%; max-width: none; height: 100dvh; max-height: none; border-radius: 0; padding: 14px 10px; }
+    #cv:popover-open { width: 100%; max-width: none; height: 100dvh; max-height: none; border-radius: 0; padding: 14px 10px; }
     .open p { font-size: 1.125rem; margin-top: 18px; } .acts { margin-top: 20px; }
     .wide { padding-top: 84px; } .title, .about, .contact { grid-template-columns: minmax(0, 1fr); } .title { margin-bottom: 26px; } .about { gap: 34px; } .contact { padding-bottom: 80px; }
     .pair, .shelf { gap: 14px; } .over { height: 330px; } .over .pic { bottom: 92px; } .over .pic::after { background: linear-gradient(transparent 60%, #161618); } .over .go { display: none; } .over .words.words { padding: 16px; } .over .words h3 { font-size: 1.25rem; } .over p { font-size: .9375rem; line-height: 1.35; } .tile { border-radius: 26px; }
@@ -207,7 +206,6 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; pa
 @media (max-height: 500px) and (orientation: landscape) and (max-width: 47.5em) { .open, .chapter { padding-top: 116px; } .chapter { min-height: calc(100svh + 90px); } .flat .chapter { min-height: 0; } .box { display: none; } }
 @media (forced-colors: active) { .sign i::before, .sign i::after { forced-color-adjust: none; background: CanvasText !important; } .btn, .pop, .tile, .go, .shut { border: 1px solid; } .bar [aria-current], #lang [aria-current] { outline: 2px solid; } }
 @media (prefers-reduced-motion: no-preference) {
-    #cv { transition: width .4s var(--ease); }
     @view-transition { navigation: auto; }
     /* The old page leaves at once, so the two never show through each other */
     ::view-transition-old(root) { display: none; }

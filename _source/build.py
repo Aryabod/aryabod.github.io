@@ -5,8 +5,8 @@ import glob, html, os, re, sys, zlib
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def photo(f,w,h,alt): return f'<img class="pic" loading="lazy" src="assets/{f}.webp" width="{w}" height="{h}" alt="{alt}">'
 PHONES='''<div class="phones">
-                <img loading="lazy" src="assets/wardrobe-today.webp" width="780" height="1688" alt="Wardrobe app suggesting an outfit for a cold day: coat, sweater, jeans, scarf and shoes">
-                <img loading="lazy" src="assets/wardrobe-items.webp" width="780" height="1688" alt="Wardrobe app showing a grid of T-shirts with their wear counts">
+                <img loading="lazy" src="assets/wardrobe-today.webp" width="600" height="1305" alt="Wardrobe app suggesting an outfit for a rainy day: black coat, olive sweater, dark jeans and brown boots">
+                <img loading="lazy" src="assets/wardrobe-items.webp" width="600" height="1305" alt="Wardrobe app showing a grid of shirts with their wear counts">
             </div>'''
 ERD='<img class="diagram" src="assets/airbnb-erd.svg" width="700" height="330" loading="lazy" alt="Diagram of five of the database tables: users, properties, bookings, payments and reviews">'
 SIZE={"todo.webp":(1200,675),"portfolio.webp":(1600,1025)}
@@ -65,7 +65,7 @@ detail("wardrobe",
 ("Keep up with laundry","Every type of clothing has a wear limit. A T-shirt goes to the wash after one day, jeans after four."),
 ("Iron once a week","Washed items that need ironing collect in one list for Saturday."),
 ("Spot the gaps","It suggests what’s missing from my wardrobe, within a budget I set."))),
-("Credits",f'<p>Item scoring, outfit rules, clothing data and parts of the AI prompts are adapted from the open-source {ext("https://github.com/Anyesh/wardrowbe","Wardrowbe")} project. The clothes in these screenshots are sample drawings.</p>')])
+("Credits",f'<p>Item scoring, outfit rules, clothing data and parts of the AI prompts are adapted from the open-source {ext("https://github.com/Anyesh/wardrowbe","Wardrowbe")} project. The clothes in these screenshots are example photos.</p>')])
 detail("airbnb-database",
 [("Year","2026"),("Type",'University project at <a href="#iu">IU</a>'),("Course","Build a Data Mart with SQL"),("Built with","SQL and SQLite"),("Code",'<a href="assets/airbnb-database.sql" download="airbnb-database.sql">Download the SQL file</a>')],
 [("What it models","<p>Everything a booking platform needs to keep track of: guests and hosts, homes and their amenities, bookings, payments, payouts to hosts, reviews and messages.</p>"),
@@ -206,7 +206,7 @@ def page(name,title,desc,body,here=''):
 <nav id="lang" class="glass pop" popover aria-label="Language"><!--languages--></nav>
 <div id="cv" class="glass pop" popover role="dialog" aria-label="Resume"><div class="pop-top"><h2>Resume</h2>{SHUT.replace("touch","cv")}</div>
 <div class="sheet" tabindex="0" role="region" aria-label="Resume" autofocus><!--resume--></div>
-<div class="acts"><a class="btn main" href="assets/Resume.pdf" download="Resume.pdf">Download PDF</a><button class="btn" data-size><span>Full size</span><span>Smaller</span></button></div></div>
+<div class="acts"><a class="btn main" href="assets/Resume.pdf" download="Resume.pdf">Download PDF</a></div></div>
 <div id="touch" class="glass pop" popover tabindex="-1" autofocus role="dialog" aria-label="Get in touch"><div class="pop-top"><h2>Get in touch</h2>{SHUT}</div>
 {WAYS}</div>
 </body>

@@ -21,9 +21,9 @@ ok(off()&&touch.autofocus,"the page behind the contact window still works");
 press($("#touch .shut"));await wait(300);ok(!touch.matches(":popover-open"),"the contact window does not close");ok(!$("main").inert,"the page stays off after a window closes");
 for(const b of document.querySelectorAll("[data-cv]")){press(b);await wait(500);const s=$(".sheet"),text=s.shadowRoot.querySelector(".page");
 ok(cv.matches(":popover-open")&&text.innerText.includes("Work Experience")&&text.offsetHeight>500&&!wide(s),"the resume does not show");ok(off()&&s.autofocus,"the page behind the resume window still works");
-const width=[];for(const size of [1,2]){const r=cv.getBoundingClientRect(),d=$("#cv [download]").getBoundingClientRect();width.push(s.clientWidth);
-ok(r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&d.height&&d.bottom<=r.bottom&&s.clientHeight>60,"the resume window does not fit");press($("[data-size]"));await wait(500)}
-ok(b.closest(".open")?width[0]>width[1]:width[0]<width[1],"the resume has the wrong size");
+const r=cv.getBoundingClientRect(),d=$("#cv [download]").getBoundingClientRect();
+ok(r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&d.height&&d.bottom<=r.bottom&&s.clientHeight>60,"the resume window does not fit");
+ok(r.width>=Math.min(900,innerWidth-32),"the resume is not at its big size");
 press($("#cv .shut"));await wait(200);ok(!cv.matches(":popover-open"),"the resume window does not close")}
 press($("[popovertarget=lang]"));await wait(400);const all=[...lang.querySelectorAll("a")].filter(a=>a.checkVisibility());
 ok(all.length==4&&all.every(a=>a.getBoundingClientRect().right<=innerWidth),"the language menu does not show");

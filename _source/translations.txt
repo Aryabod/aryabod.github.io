@@ -70,16 +70,6 @@ fr Télécharger le PDF (en anglais)
 de PDF herunterladen (Englisch)
 es Descargar PDF (en inglés)
 
-Full size
-fr Agrandir
-de Vergrößern
-es Ampliar
-
-Smaller
-fr Réduire
-de Verkleinern
-es Reducir
-
 Get in touch
 fr Me contacter
 de Kontakt
@@ -650,15 +640,15 @@ fr Propose une tenue chaque jour selon mes vêtements et la météo, et suit la 
 de Schlägt jeden Tag ein Outfit aus meinen eigenen Sachen passend zum Wetter vor und behält Wäsche und Bügeln im Blick.
 es Propone un conjunto cada día con mi propia ropa y según el tiempo, y lleva la cuenta de la colada y la plancha.
 
-Wardrobe app suggesting an outfit for a cold day: coat, sweater, jeans, scarf and shoes
-fr L’application propose une tenue pour une journée froide : manteau, pull, jean, écharpe et chaussures
-de Die App schlägt ein Outfit für einen kalten Tag vor: Mantel, Pullover, Jeans, Schal und Schuhe
-es La aplicación propone un conjunto para un día frío: abrigo, jersey, vaqueros, bufanda y zapatos
+Wardrobe app suggesting an outfit for a rainy day: black coat, olive sweater, dark jeans and brown boots
+fr L’application propose une tenue pour un jour de pluie : manteau noir, pull olive, jean foncé et bottines marron
+de Die App schlägt ein Outfit für einen Regentag vor: schwarzer Mantel, olivgrüner Pullover, dunkle Jeans und braune Stiefel
+es La aplicación propone un conjunto para un día de lluvia: abrigo negro, jersey verde oliva, vaqueros oscuros y botas marrones
 
-Wardrobe app showing a grid of T-shirts with their wear counts
-fr L’application affiche une grille de t-shirts avec le nombre de fois où ils ont été portés
-de Die App zeigt ein Raster mit T-Shirts und wie oft sie getragen wurden
-es La aplicación muestra una cuadrícula de camisetas con las veces que se han usado
+Wardrobe app showing a grid of shirts with their wear counts
+fr L’application affiche une grille de hauts avec le nombre de fois où ils ont été portés
+de Die App zeigt ein Raster mit Oberteilen und wie oft sie getragen wurden
+es La aplicación muestra una cuadrícula de camisas y polos con las veces que se han usado
 
 Year
 fr Année
@@ -750,10 +740,10 @@ fr Crédits
 de Quellen
 es Créditos
 
-Item scoring, outfit rules, clothing data and parts of the AI prompts are adapted from the open-source <1>Wardrowbe</1> project. The clothes in these screenshots are sample drawings.
-fr La notation des vêtements, les règles d’association des tenues, les données sur les vêtements et une partie des instructions données à l’IA sont adaptées du projet open source <1>Wardrowbe</1>. Les vêtements de ces captures d’écran sont des dessins d’exemple.
-de Die Bewertung der Kleidungsstücke, die Outfit-Regeln, die Kleidungsdaten und Teile der KI-Prompts sind aus dem Open-Source-Projekt <1>Wardrowbe</1> übernommen und angepasst. Die Kleidungsstücke in diesen Screenshots sind Beispielzeichnungen.
-es La puntuación de las prendas, las reglas para combinar conjuntos, los datos de ropa y parte de las instrucciones para la IA están adaptados del proyecto de código abierto <1>Wardrowbe</1>. La ropa de estas capturas son dibujos de ejemplo.
+Item scoring, outfit rules, clothing data and parts of the AI prompts are adapted from the open-source <1>Wardrowbe</1> project. The clothes in these screenshots are example photos.
+fr La notation des vêtements, les règles d’association des tenues, les données sur les vêtements et une partie des instructions données à l’IA sont adaptées du projet open source <1>Wardrowbe</1>. Les vêtements de ces captures d’écran sont des photos d’exemple.
+de Die Bewertung der Kleidungsstücke, die Outfit-Regeln, die Kleidungsdaten und Teile der KI-Prompts sind aus dem Open-Source-Projekt <1>Wardrowbe</1> übernommen und angepasst. Die Kleidungsstücke in diesen Screenshots sind Beispielfotos.
+es La puntuación de las prendas, las reglas para combinar conjuntos, los datos de ropa y parte de las instrucciones para la IA están adaptados del proyecto de código abierto <1>Wardrowbe</1>. Las prendas de estas capturas son fotos de ejemplo.
 
 Airbnb-style SQL database
 fr Base de données SQL façon Airbnb
