@@ -180,7 +180,7 @@ def page(name,title,desc,body,here=''):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#000000">{chr(10)+'<meta name="google-site-verification" content="jwSI63thI7-e3JwHc_v53l-4q7UpgzfW2eRO87Ny73I">' if home else ''}
+<meta name="theme-color" content="#000000">{chr(10)+'<meta name="google-site-verification" content="YUT7akRCpKq-g2eZRekepaxWyvhGePb5RpE6R5tBBKc">' if home else ''}
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
