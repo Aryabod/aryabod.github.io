@@ -96,31 +96,25 @@ document.getElementById('lang')?.addEventListener('click', (event) => {
 // His name turns into Persian and back.
 document.querySelector('.name')?.addEventListener('click', ({ currentTarget: name }) => name.setAttribute('aria-pressed', name.getAttribute('aria-pressed') === 'false'));
 
-// Matsumi's video plays short and silent while you can see it. "Hear her" starts the whole conversation, with the browser's own controls.
+// Matsumi's video plays silently while you can see it. "Hear her" starts it again with sound, in the same place.
 const video = document.querySelector('video');
 if (video) {
-    const whole = video.src, [hear, pause] = video.parentNode.querySelectorAll('button');
+    const [hear, pause] = video.parentNode.querySelectorAll('button');
     const play = () => video.play().catch(() => {}); // a phone that saves power may refuse
+    const quiet = (on) => { video.muted = video.loop = on; hear.hidden = !on; };
     let still = calm.matches;
-    hear.hidden = pause.hidden = video.controls = false;
-    Object.assign(video, { src: video.dataset.loop, loop: true, muted: true });
-    const seen = new IntersectionObserver(([{ isIntersecting }]) => isIntersecting && !still ? play() : video.pause());
-    seen.observe(video);
+    pause.hidden = video.controls = false;
+    quiet(true);
+    new IntersectionObserver(([{ isIntersecting }]) => {
+        if (!isIntersecting) { quiet(true); video.pause(); } else if (!still) play();
+    }).observe(video);
     video.onplay = video.onpause = () => pause.setAttribute('aria-pressed', video.paused);
+    video.onended = () => { quiet(true); still || play(); };
     pause.onclick = () => (still = !video.paused) ? video.pause() : play();
     hear.onclick = () => {
-        seen.disconnect();
-        hear.hidden = pause.hidden = true;
-        Object.assign(video, { src: whole, loop: false, muted: false, controls: true });
-        video.focus({ preventScroll: true });
-        video.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
-        // The lights are out while she talks. Pausing, scrolling away, Escape or pressing beside her brings them back.
-        const dark = (on) => document.body.classList.toggle('dark', on);
-        video.onplay = () => dark(true);
-        video.onpause = () => video.seeking || dark(false);
-        new IntersectionObserver(([{ isIntersecting }]) => isIntersecting || dark(false), { threshold: 0.3 }).observe(video);
-        document.addEventListener('keydown', (event) => event.key === 'Escape' && dark(false));
-        for (const e of ['pointerdown', 'focusin']) document.addEventListener(e, (event) => event.target === video || dark(false));
+        quiet(false);
+        video.currentTime = 0;
         play();
+        pause.focus({ preventScroll: true }); // the button just pressed is gone
     };
 }

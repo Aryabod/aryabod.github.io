@@ -57,7 +57,7 @@ detail("matsumi",
 ("About Matsumi",'''<p>Matsumi is a team effort, and a MATSUKO product announced in June 2026. She looks at you, listens and answers out loud, in real-time 3D. She can help you plan a day, practise a language or rehearse a difficult call, and she always says she’s an AI.</p>
                     <p>Companies can give her their own face, voice and knowledge. <a href="#ori">Ori</a>, the assistant in Orange stores, is built on her.</p>'''),
 ("Meet her",ul(ext("https://www.matsumi.ai/","Try the free beta at matsumi.ai"),ext("https://www.einpresswire.com/article/919785449","Read the launch announcement")))],
-hero='''<div class="talk"><video class="pic" src="assets/matsumi-talk.mp4" data-loop="assets/matsumi-loop.mp4" poster="assets/matsumi-talk.webp" width="768" height="960" controls playsinline preload="none" aria-label="Someone asks Matsumi on a phone what to see and what to wear, and she answers"></video><button class="btn" hidden>Hear her</button><button class="shut" aria-label="Pause" aria-pressed="true" hidden><i></i></button></div>
+hero='''<div class="talk"><video class="pic" src="assets/matsumi-loop.mp4" poster="assets/matsumi-talk.webp" width="768" height="960" controls playsinline preload="none" aria-label="Matsumi, on a phone, says what to wear in today’s weather"></video><button class="btn" hidden>Hear her</button><button class="shut" aria-label="Pause" aria-pressed="true" hidden><i></i></button></div>
                             <p class="caption muted">A real conversation, shortened, with English captions. Video: MATSUKO.</p>''')
 detail("wardrobe",
 [("Year","2026"),("Type","Personal project"),("Built with","JavaScript, with AI for tagging and suggestions"),("Status","For my own use, not a public product"),("Code",ext("https://github.com/Aryabod/wardrobe-app","View on GitHub"))],
@@ -166,7 +166,7 @@ def write(name,english):
     for l in LANGS if name!='404' else ['en']:
         up='' if l=='en' else '../'
         t=english if l=='en' else translate(english,l).replace('<html lang="en">',f'<html lang="{l}">').replace(f'"{SITE+at["en"]}"',f'"{SITE+at[l]}"')
-        t=re.sub(r'(src|href|poster|loop)="(assets/|style\.css|site\.js)',rf'\1="{up}\2',t).replace('<meta property="og:title"',others+'<meta property="og:title"')
+        t=re.sub(r'(src|href|poster)="(assets/|style\.css|site\.js)',rf'\1="{up}\2',t).replace('<meta property="og:title"',others+'<meta property="og:title"')
         t=t.replace('<!--language-->',f'<button class="btn" popovertarget="lang" aria-label="{l.upper()}, {WORDS["Language"].get(l,"Language")}: {LANGS[l]}">{l.upper()}</button>')
         t=t.replace('<!--languages-->',''.join(f'<a href="{up+at[k] or "./"}" lang="{k}" hreflang="{k}"{" aria-current=true" if k==l else ""}>{LANGS[k]}</a>' for k in LANGS))
         head,rest=t.split('</head>'); OUT[(l+'/' if up else '')+name+'.html']=head.replace('\u00ad','')+'</head>'+rest.replace('<!--resume-->',RESUME)
