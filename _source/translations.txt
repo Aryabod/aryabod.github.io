@@ -15,11 +15,6 @@
 = Lycée Français de Vienne
 = Python
 
-R&D engineer at MATSUKO
-fr Ingénieur R&D chez MATSUKO
-de F&E-Entwickler bei MATSUKO
-es Ingeniero de I+D en MATSUKO
-
 Sections
 fr Rubriques
 de Bereiche
@@ -90,10 +85,10 @@ fr Suivant
 de Weiter
 es Siguiente
 
-Aryabod Nikpour builds AI and XR apps at MATSUKO, on the team behind Ori and Matsumi, and studies computer science.
-fr Aryabod Nikpour développe des applications d’IA et de XR chez MATSUKO, dans l’équipe à l’origine d’Ori et de Matsumi, et étudie l’informatique.
-de Aryabod Nikpour entwickelt KI- und XR-Apps bei MATSUKO, im Team hinter Ori und Matsumi, und studiert Informatik.
-es Aryabod Nikpour desarrolla aplicaciones de IA y XR en MATSUKO, en el equipo que está detrás de Ori y Matsumi, y estudia informática.
+Aryabod Nikpour is a software engineer focused on AI. He works on AI you can talk to face to face, builds his own apps, and studies computer science.
+fr Aryabod Nikpour est ingénieur logiciel, spécialisé en IA. Il travaille sur des IA avec lesquelles on peut parler face à face, crée ses propres applications et étudie l’informatique.
+de Aryabod Nikpour ist Softwareentwickler mit Schwerpunkt KI. Er arbeitet an KI, mit der man von Angesicht zu Angesicht sprechen kann, baut eigene Apps und studiert Informatik.
+es Aryabod Nikpour es ingeniero de software, centrado en la IA. Trabaja en una IA con la que puedes hablar cara a cara, crea sus propias aplicaciones y estudia informática.
 
 Aryabod Nikpour, smiling, at an outdoor café
 fr Aryabod Nikpour, sourire aux lèvres, à la terrasse d’un café

@@ -184,6 +184,7 @@ def page(name,title,desc,body,here=''):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+<meta property="og:site_name" content="Aryabod Nikpour">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}assets/share/{name}.jpg">
@@ -250,7 +251,7 @@ home=f'''<header class="open">
 <dl><div><dt>Native or bilingual</dt><dd>English</dd><dd>French</dd><dd>Persian</dd></div><div><dt>Professional</dt><dd>German</dd></div><div><dt>Limited working</dt><dd>Slovak</dd><dd>Spanish</dd></div></dl>
 </section>
 <section id="contact" class="wide contact"><h2>Get in touch</h2>{WAYS}</section>'''
-page('index','Aryabod Nikpour | R&amp;D engineer at MATSUKO','Aryabod Nikpour builds AI and XR apps at MATSUKO, on the team behind Ori and Matsumi, and studies computer science.',home)
+page('index','Aryabod Nikpour | Software and AI engineer','Aryabod Nikpour is a software engineer focused on AI. He works on AI you can talk to face to face, builds his own apps, and studies computer science.',home)
 
 for i,slug in enumerate(ORDER):
     _,name,meta,txt,_=w[slug]; work=slug in('ori','matsumi'); up=('work','Work') if work else ('projects','Projects')
@@ -269,11 +270,12 @@ lost=re.sub(r'(src|href)="(?!https?:|mailto:|#|/)(?:[.]/)?',r'\1="/',OUT['404.ht
 lost=re.sub(r'<link rel="canonical".*?>\n|<meta property="og:.*?>\n','',lost).replace('<meta name="theme-color"','<meta name="robots" content="noindex">\n<meta name="theme-color"')
 OUT['404.html']=lost
 
-# Tells search engines who the site is about, and which pages it has.
+# Tells search engines who the site is about, what to call it, and which pages it has.
 WHO={"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Aryabod Nikpour","jobTitle":"Software R&D Engineer","worksFor":{"@type":"Organization","name":"MATSUKO","url":"https://www.matsuko.com/"},"url":SITE,"image":SITE+"assets/profile.webp","sameAs":[LI,"https://github.com/Aryabod"]}}
+NAME={"@context":"https://schema.org","@type":"WebSite","name":"Aryabod Nikpour","alternateName":"aryabod.github.io","url":SITE}
 for l in LANGS:
     f=('' if l=='en' else l+'/')+'index.html'
-    OUT[f]=OUT[f].replace('</head>','<script type="application/ld+json">'+json.dumps(WHO)+'</script>\n</head>')
+    OUT[f]=OUT[f].replace('</head>','<script type="application/ld+json">'+json.dumps([WHO,NAME])+'</script>\n</head>')
 OUT["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{f.replace("index.html","")}</loc></url>\n' for f in OUT if f!="404.html")+'</urlset>\n'
 OUT["robots.txt"]=f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n"
 
@@ -283,7 +285,7 @@ for old in ("projects","experience","education","about"):
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Aryabod Nikpour | R&amp;D engineer at MATSUKO</title>
+    <title>Aryabod Nikpour | Software and AI engineer</title>
     <meta http-equiv="refresh" content="0; url=./#{old}">
     <link rel="canonical" href="{SITE}">
 </head>
