@@ -247,7 +247,7 @@ home=f'''<header class="open">
 <div class="shelf">{"".join(tile(p[0]) for p in P)}</div>
 </section>
 <section id="about" class="wide about">
-<div><h2>About</h2><p>I grew up in Iran, Austria and Slovakia, went to French schools, and speak six languages. I’m also a FIDE-rated chess player.</p><p class="muted">I want to go deeper into software engineering and applied AI, and keep building technology that people actually use.</p></div>
+<div><h2>About</h2><p>I grew up in Iran, Austria and Slovakia, went to French schools, and speak six languages. I’m also a FIDE-rated chess player, in the top 1% on Chess.com.</p><p class="muted">I want to go deeper into software engineering and applied AI, and keep building technology that people actually use.</p></div>
 <dl><div><dt>Native or bilingual</dt><dd>English</dd><dd>French</dd><dd>Persian</dd></div><div><dt>Professional</dt><dd>German</dd></div><div><dt>Limited working</dt><dd>Slovak</dd><dd>Spanish</dd></div></dl>
 </section>
 <section id="contact" class="wide contact"><h2>Get in touch</h2>{WAYS}</section>'''

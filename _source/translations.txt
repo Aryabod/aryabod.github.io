@@ -405,10 +405,10 @@ fr Des projets que j’ai réalisés moi-même, pour l’université ou pour le 
 de Dinge, die ich selbst gebaut habe, fürs Studium oder zum Spaß. Hier nutze ich Python, JavaScript, SQL, HTML und CSS, bei der Arbeit auch C#, Unity und Swift.
 es Cosas que he creado por mi cuenta, para la universidad o por diversión. Aquí uso Python, JavaScript, SQL, HTML y CSS, y en el trabajo también C#, Unity y Swift.
 
-I grew up in Iran, Austria and Slovakia, went to French schools, and speak six languages. I’m also a FIDE-rated chess player.
-fr J’ai grandi en Iran, en Autriche et en Slovaquie, j’ai fréquenté des écoles françaises et je parle six langues. Je suis aussi joueur d’échecs classé FIDE.
-de Ich bin im Iran, in Österreich und in der Slowakei aufgewachsen, habe französische Schulen besucht und spreche sechs Sprachen. Außerdem bin ich Schachspieler mit FIDE-Wertung.
-es Crecí en Irán, Austria y Eslovaquia, fui a colegios franceses y hablo seis idiomas. También soy jugador de ajedrez con Elo FIDE.
+I grew up in Iran, Austria and Slovakia, went to French schools, and speak six languages. I’m also a FIDE-rated chess player, in the top 1% on Chess.com.
+fr J’ai grandi en Iran, en Autriche et en Slovaquie, j’ai fréquenté des écoles françaises et je parle six langues. Je suis aussi joueur d’échecs classé FIDE, dans le top 1 % sur Chess.com.
+de Ich bin im Iran, in Österreich und in der Slowakei aufgewachsen, habe französische Schulen besucht und spreche sechs Sprachen. Außerdem bin ich Schachspieler mit FIDE-Wertung und gehöre auf Chess.com zu den besten 1 %.
+es Crecí en Irán, Austria y Eslovaquia, fui a colegios franceses y hablo seis idiomas. También soy jugador de ajedrez con Elo FIDE, en el 1 % superior de Chess.com.
 
 I want to go deeper into software engineering and applied AI, and keep building technology that people actually use.
 fr Je veux approfondir le génie logiciel et l’IA appliquée, et continuer à créer des technologies que les gens utilisent vraiment.
