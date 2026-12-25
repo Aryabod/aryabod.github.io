@@ -97,22 +97,25 @@ document.getElementById('lang')?.addEventListener('click', (event) => {
 document.querySelector('.name')?.addEventListener('click', ({ currentTarget: name }) => name.setAttribute('aria-pressed', name.getAttribute('aria-pressed') === 'false'));
 
 // Matsumi's video plays silently while you can see it. "Hear her" starts it again with sound, in the same place.
+// The sound stays on each time it repeats, until you scroll away, leave the page or open a window over it.
 const video = document.querySelector('video');
 if (video) {
     const [hear, pause] = video.parentNode.querySelectorAll('button');
     const play = () => video.play().catch(() => {}); // a phone that saves power may refuse
-    const quiet = (on) => { video.muted = video.loop = on; hear.hidden = !on; };
-    let still = calm.matches;
+    const quiet = (on) => { video.muted = on; hear.hidden = !on; };
+    let still = calm.matches, seen = false;
+    const show = () => { if (!seen || document.hidden) { quiet(true); video.pause(); } else if (!still) play(); };
     pause.hidden = video.controls = false;
+    video.loop = true;
     quiet(true);
-    new IntersectionObserver(([{ isIntersecting }]) => {
-        if (!isIntersecting) { quiet(true); video.pause(); } else if (!still) play();
-    }).observe(video);
+    new IntersectionObserver((entries) => { seen = entries.at(-1).intersectionRatio >= 0.3; show(); }, { threshold: 0.3 }).observe(video); // a strip under the top bar does not count
+    document.addEventListener('visibilitychange', show);
+    for (const pop of document.querySelectorAll('#cv, #touch')) pop.addEventListener('beforetoggle', (event) => event.newState === 'open' && quiet(true));
     video.onplay = video.onpause = () => pause.setAttribute('aria-pressed', video.paused);
-    video.onended = () => { quiet(true); still || play(); };
     pause.onclick = () => (still = !video.paused) ? video.pause() : play();
     hear.onclick = () => {
         quiet(false);
+        still = calm.matches;
         video.currentTime = 0;
         play();
         pause.focus({ preventScroll: true }); // the button just pressed is gone

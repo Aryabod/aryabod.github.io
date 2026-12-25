@@ -29,7 +29,8 @@ press($("[popovertarget=lang]"));await wait(400);const all=[...lang.querySelecto
 ok(all.length==4&&all.every(a=>a.getBoundingClientRect().right<=innerWidth),"the language menu does not show");
 for(const a of all){const t=await(await fetch(a.href)).text();ok(t.includes(`<html lang="${a.lang}">`)&&(document.title.includes("not found")||a.pathname.split("/").pop()==PAGE.replace("index.html","")),"wrong page for "+a.lang)}
 const v=$("video");if(v){const hear=$(".talk .btn"),pause=$(".talk .shut");ok(v.muted&&v.loop&&!v.controls,"the video is not silent at first");press(hear);
-ok(!v.muted&&!v.loop&&!v.controls&&!hear.checkVisibility()&&pause.checkVisibility(),"Hear her does not turn on the sound in place");v.onended();ok(v.muted&&v.loop&&hear.checkVisibility(),"the video is not silent again after the end")}
+ok(!v.muted&&v.loop&&!v.controls&&!hear.checkVisibility()&&pause.checkVisibility(),"Hear her does not turn on the sound in place");touch.showPopover();await wait(100);ok(v.muted&&hear.checkVisibility(),"the sound goes on behind a window");touch.hidePopover();
+press(hear);Object.defineProperty(document,"hidden",{value:true,configurable:true});document.dispatchEvent(new Event("visibilitychange"));ok(v.muted&&v.paused,"the sound goes on in another tab");delete document.hidden}
 ok([...document.querySelectorAll("main *")].every(e=>getComputedStyle(e).viewTransitionName=="none"),"a picture can leave its card while the page changes");
 ok(![...document.querySelectorAll('[href$=".pdf"]')].some(a=>!a.download),"a link leaves the site for the PDF");'''
 HOME='''for(const s of document.querySelectorAll("summary")){const d=s.parentNode;
