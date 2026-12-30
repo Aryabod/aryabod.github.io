@@ -9,14 +9,15 @@ PHONES='''<div class="phones">
                 <img loading="lazy" src="assets/wardrobe-items.webp" width="600" height="1305" alt="Wardrobe app showing a grid of shirts with their wear counts">
             </div>'''
 ERD='<img class="diagram" src="assets/airbnb-erd.svg" width="700" height="330" loading="lazy" alt="Diagram of five of the database tables: users, properties, bookings, payments and reviews">'
-SIZE={"todo.webp":(1200,675),"portfolio.webp":(1600,1025)}
+SIZE={"takeback.webp":(1600,943),"todo.webp":(1200,675),"portfolio.webp":(1600,1025)}
 def shot(f,alt): return f'<img class="shot" src="assets/{f}" width="{SIZE[f][0]}" height="{SIZE[f][1]}" loading="lazy" alt="{alt}">'
-TODO=shot("todo.webp","ToDo app showing a task list"); PORT=shot("portfolio.webp","The home page of this website"); CALC='<img class="diagram" src="assets/shells.svg" width="580" height="300" loading="lazy" alt="Drawing of an aluminium atom with 2, 8 and 3 electrons in its shells">'
+TAKE=shot("takeback.webp","Takeback showing a chess position from one of my games and asking for a better move"); TODO=shot("todo.webp","ToDo app showing a task list"); PORT=shot("portfolio.webp","The home page of this website"); CALC='<img class="diagram" src="assets/shells.svg" width="580" height="300" loading="lazy" alt="Drawing of an aluminium atom with 2, 8 and 3 electrons in its shells">'
 
 # slug, name, meta, card text, media
 W=[("ori","My part in Ori","MATSUKO’s AI assistant in Orange stores","I helped take Ori from prototype to real stores, working across the app, the AI and day-to-day reliability.",'<img class="scene" loading="lazy" src="assets/ori-kiosk.webp" width="901" height="1281" alt="Ori smiling from her display in an Orange store, with a tablet in front of her">'),
 ("matsumi","My part in Matsumi","MATSUKO’s AI you can talk to face to face","I help develop Matsumi’s app and the AI behind it, and make talking to her feel more natural.",'<img class="scene" loading="lazy" src="assets/matsumi-display.webp" width="1600" height="900" alt="Someone standing in front of a display that shows Matsumi">')]
-P=[("wardrobe","Wardrobe app","2026, JavaScript and AI","Suggests a daily outfit from my own clothes and the weather, and tracks laundry and ironing.",PHONES),
+P=[("takeback","Takeback","2026, JavaScript and Stockfish","Chess training from your own games. It finds the mistakes you make most and turns them into exercises.",TAKE),
+("wardrobe","Wardrobe app","2026, JavaScript and AI","Suggests a daily outfit from my own clothes and the weather, and tracks laundry and ironing.",PHONES),
 ("airbnb-database","Airbnb-style SQL database","2026, SQL and SQLite","A 21-table relational database for a booking platform, with sample data and analytical queries.",ERD),
 ("todo","ToDo app","2025, React and Express.js","A full-stack task manager with user accounts.",TODO),
 ("portfolio","Portfolio website","2024, HTML and CSS","This site, in plain HTML and CSS with no frameworks.",PORT),
@@ -59,6 +60,17 @@ detail("matsumi",
 ("Meet her",ul(ext("https://www.matsumi.ai/","Try the free beta at matsumi.ai"),ext("https://www.einpresswire.com/article/919785449","Read the launch announcement")))],
 hero='''<div class="talk"><video class="pic" src="assets/matsumi-loop.mp4" poster="assets/matsumi-talk.webp" width="768" height="960" controls playsinline preload="none" aria-label="Matsumi, on a phone, says what to wear in today’s weather"></video><button class="btn" hidden>Hear her</button><button class="shut" aria-label="Pause" aria-pressed="true" hidden><i></i></button></div>
                             <p class="caption muted">A real conversation, shortened, with English captions. Video: MATSUKO.</p>''')
+detail("takeback",
+[("Year","2026"),("Type","Personal project"),("Built with","JavaScript, HTML and CSS"),("Status","Live and free, without an account"),("Try it",ext("https://aryabod.github.io/takeback/","Open Takeback")),("Code",ext("https://github.com/Aryabod/takeback","View on GitHub"))],
+[("How it works",work(("Type a name","A Chess.com or Lichess name is enough. Takeback reads that player’s public games."),
+("Let it check the games","Stockfish, a very strong chess engine, checks the newest 100 bullet, 100 blitz and 100 rapid games."),
+("See what costs the most","It shows the three biggest problems, each with its own exercises."),
+("Train","You replay your own mistakes, then practise similar positions, in openings, tactics, plans and trades, and endgames."))),
+("Why it’s built this way",work(("No server","Everything runs in the browser, and games and progress stay there. Checking the games takes longer that way, but nobody has to sign up."),
+("Reasons in words","It says why a move fails, for example because the piece was protecting another one. A number alone doesn’t teach much."),
+("For beginners and strong players","Five levels change how hard the positions are and how much help there is."))),
+("Credits",f'<p>Takeback uses {ext("https://github.com/nmrugg/stockfish.js","Stockfish.js")}, {ext("https://github.com/jhlywa/chess.js","chess.js")} and puzzles from {ext("https://database.lichess.org/#puzzles","Lichess")}. The chess pieces in these pictures are by Colin Burnett. The full list is on GitHub.</p>')],
+hero=photo("takeback-problems",1600,847,"Three cards with a chess board each: endings with queens, missed chances to win material, endings with rooks and minor pieces")+'<p class="caption muted">What costs me the most in my own games.</p>')
 detail("wardrobe",
 [("Year","2026"),("Type","Personal project"),("Built with","JavaScript, with AI for tagging and suggestions"),("Status","For my own use, not a public product"),("Code",ext("https://github.com/Aryabod/wardrobe-app","View on GitHub"))],
 [("How it works",work(("Add clothes with a photo","AI fills in the type, colour, warmth, formality and season. I can change any of it."),

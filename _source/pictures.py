@@ -10,6 +10,7 @@ SHARE="""<style>.bar,.up,.acts,.chapter .words p:last-child{display:none!importa
 .chapter{padding-bottom:64px!important}.chapter h1{font-size:88px!important}.chapter .meta{font-size:28px!important}
 .flat .chapter{padding:0 64px!important}.flat h1{font-size:68px!important}.flat .chapter .words{width:400px!important}
 .box{top:64px!important;bottom:64px!important;right:64px!important;width:640px!important}
+.box:has([src*="takeback"]){top:126px!important;bottom:auto!important}
 .ward .phones{top:60px!important;right:64px!important}.chapter .phones img{width:250px!important}</style>"""
 def shot(page,css,size,scale):
     html=open(page).read().replace(' loading="lazy"','').replace("</head>",css+"</head>")

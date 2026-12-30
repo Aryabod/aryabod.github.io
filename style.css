@@ -48,9 +48,9 @@ h2 { font-size: clamp(36px, 4.4vw, 60px); }
 .title p { max-width: 32em; color: var(--muted); text-wrap: pretty; }
 
 /* Cards that lead to a page of their own */
-.pair, .shelf { display: grid; gap: 24px; } .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shelf { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pair, .shelf { display: grid; gap: 24px; } .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tile { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; border-radius: 36px; background: #161618; text-decoration: none; scroll-margin-top: 110px; }
-.shelf .tile { grid-column: span 2; } .shelf .tile:nth-child(-n + 2) { grid-column: span 3; }
+.shelf .tile:nth-child(-n + 2) { grid-column: span 2; }
 .tile .pic { position: relative; overflow: clip; height: 250px; background: #1f1f22; } .shelf .tile:nth-child(-n + 2) .pic { height: 320px; }
 .tile .pic > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: scale .7s var(--ease); } .tile .pic > .diagram { object-fit: contain; object-position: center; padding: 28px; }
 .tile:hover .pic > img, .tile:hover .phones { scale: 1.035; }
@@ -63,7 +63,7 @@ svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; s
 .over { height: clamp(440px, 62svh, 560px); } .over .pic { position: absolute; inset: 0; height: auto; z-index: -1; }
 .over .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 46%, rgb(0 0 0 / .84)); }
 .over h3 { font-size: clamp(1.875rem, 3.2vw, 2.75rem); line-height: 1.04; } .over p { color: #e4e4e8; }
-.t-ori .pic > img { object-position: 50% 14%; } .t-matsumi .pic > img { object-position: 74% 40%; }
+.t-takeback .pic > img { object-position: 0 0; } .t-ori .pic > img { object-position: 50% 14%; } .t-matsumi .pic > img { object-position: 74% 40%; }
 
 /* What you press to open something */
 summary { list-style: none; cursor: pointer; } summary::-webkit-details-marker { display: none; }
@@ -97,6 +97,7 @@ summary:hover .sign i { background: rgb(255 255 255 / .34); }
 .chapter .phones img + img { margin-top: 96px; }
 .flat .chapter { height: auto; min-height: 640px; align-items: center; padding: 130px var(--edge) 60px; } .flat .chapter .words { width: 36%; } .flat h1 { font-size: clamp(40px, 4.6vw, 64px); }
 .box { position: absolute; z-index: -1; right: var(--edge); top: 130px; bottom: 60px; width: calc((100% - 2 * var(--edge)) * .58); border-radius: 36px; overflow: clip; background: #1c1c1f; } .box img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; } .box .diagram { object-fit: contain; object-position: center; padding: 40px; }
+.box:has([src*="takeback"]) { height: auto; aspect-ratio: 1600 / 943; bottom: auto; } /* its text would be cut in half */
 .next { display: flex; align-items: center; gap: 24px; margin: 24px var(--edge) 110px; padding: 34px 0; border-block: 1px solid #2a2a2d; text-decoration: none; } .next > span:first-child { color: var(--muted); } .next b { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; margin-right: auto; }
 
 /* Opened details: a glass window, with the same picture out of focus behind it */
@@ -162,11 +163,12 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; pa
 /* Browsers without popover would show the contact window all the time */
 @supports not selector(:popover-open) { .pop, [popovertarget] { display: none; } }
 
+@media (min-width: 60.0625em) { .shelf .tile:nth-child(n + 3) h3 { font-size: 1.375rem; } .shelf .tile:nth-child(n + 3) p { font-size: 1rem; } }
 @media (max-width: 68.75em) { .who small { display: none; } }
 @media (max-width: 60em) {
     .bar nav a { padding: 0 11px; }
     .window { grid-template-columns: minmax(0, 1fr); } .window h2 { padding: 28px 28px 12px; }
-    .shelf .tile.tile { grid-column: span 3; } .shelf .tile.tile:last-child { grid-column: 1 / -1; } .shelf .tile.tile .pic { height: 250px; } .tile .phones img { width: 140px; border-radius: 20px; }
+    .shelf .tile.tile { grid-column: span 2; } .shelf .tile.tile .pic { height: 250px; } .tile .phones img { width: 140px; border-radius: 20px; }
 }
 @media (min-width: 47.5625em) and (max-width: 60em) { .mat .words { max-width: 46%; } }
 @media (max-width: 53.75em) { .who span { display: none; } }

@@ -14,6 +14,7 @@
 = École Française Internationale de Bratislava
 = Lycée Français de Vienne
 = Python
+= Takeback
 
 Sections
 fr Rubriques
@@ -619,6 +620,126 @@ Pause
 fr Pause
 de Pause
 es Pausar
+
+Takeback showing a chess position from one of my games and asking for a better move
+fr Takeback affiche une position d’une de mes parties d’échecs et demande un meilleur coup
+de Takeback zeigt eine Stellung aus einer meiner Schachpartien und fragt nach einem besseren Zug
+es Takeback muestra una posición de una de mis partidas de ajedrez y pide una jugada mejor
+
+2026, JavaScript and Stockfish
+fr 2026, JavaScript et Stockfish
+de 2026, JavaScript und Stockfish
+es 2026, JavaScript y Stockfish
+
+Chess training from your own games. It finds the mistakes you make most and turns them into exercises.
+fr Un entraînement aux échecs à partir de ses propres parties. Takeback trouve les erreurs les plus fréquentes et en fait des exercices.
+de Schachtraining aus den eigenen Partien. Takeback findet die häufigsten Fehler und macht daraus Übungen.
+es Entrenamiento de ajedrez a partir de las propias partidas. Encuentra los errores más frecuentes y los convierte en ejercicios.
+
+JavaScript, HTML and CSS
+fr JavaScript, HTML et CSS
+de JavaScript, HTML und CSS
+es JavaScript, HTML y CSS
+
+Live and free, without an account
+fr En ligne et gratuit, sans compte
+de Online und kostenlos, ohne Konto
+es En línea y gratis, sin cuenta
+
+Try it
+fr Essayer
+de Ausprobieren
+es Probar
+
+Open Takeback
+fr Ouvrir Takeback
+de Takeback öffnen
+es Abrir Takeback
+
+Type a name
+fr Saisir un nom
+de Einen Namen eingeben
+es Escribir un nombre
+
+A Chess.com or Lichess name is enough. Takeback reads that player’s public games.
+fr Un nom Chess.com ou Lichess suffit. Takeback lit les parties publiques de ce joueur.
+de Ein Name von Chess.com oder Lichess genügt. Takeback liest die öffentlichen Partien dieser Person.
+es Basta con un nombre de Chess.com o Lichess. Takeback lee las partidas públicas de ese jugador.
+
+Let it check the games
+fr Laisser analyser les parties
+de Die Partien prüfen lassen
+es Dejar que analice las partidas
+
+Stockfish, a very strong chess engine, checks the newest 100 bullet, 100 blitz and 100 rapid games.
+fr Stockfish, un moteur d’échecs très puissant, analyse les 100 dernières parties bullet, les 100 dernières blitz et les 100 dernières rapides.
+de Stockfish, ein sehr starkes Schachprogramm, prüft die neuesten 100 Bullet-, 100 Blitz- und 100 Schnellschachpartien.
+es Stockfish, un motor de ajedrez muy potente, analiza las últimas 100 partidas bullet, 100 blitz y 100 rápidas.
+
+See what costs the most
+fr Voir ce qui coûte le plus
+de Sehen, was am meisten kostet
+es Ver qué cuesta más
+
+It shows the three biggest problems, each with its own exercises.
+fr Takeback montre les trois plus gros problèmes, chacun avec ses propres exercices.
+de Takeback zeigt die drei größten Probleme, jedes mit eigenen Übungen.
+es Muestra los tres problemas más grandes, cada uno con sus propios ejercicios.
+
+Train
+fr S’entraîner
+de Trainieren
+es Entrenar
+
+You replay your own mistakes, then practise similar positions, in openings, tactics, plans and trades, and endgames.
+fr On rejoue ses propres erreurs, puis on travaille des positions semblables : ouvertures, tactique, plans et échanges, finales.
+de Man spielt die eigenen Fehler noch einmal und übt dann ähnliche Stellungen: Eröffnungen, Taktik, Pläne und Abtausche, Endspiele.
+es Se repiten los propios errores y luego se practican posiciones parecidas: aperturas, táctica, planes y cambios, y finales.
+
+No server
+fr Pas de serveur
+de Kein Server
+es Sin servidor
+
+Everything runs in the browser, and games and progress stay there. Checking the games takes longer that way, but nobody has to sign up.
+fr Tout se passe dans le navigateur, et les parties et les progrès y restent. L’analyse des parties prend plus de temps, mais personne n’a besoin de s’inscrire.
+de Alles läuft im Browser, und Partien und Fortschritt bleiben dort. Das Prüfen der Partien dauert so länger, aber niemand muss sich anmelden.
+es Todo funciona en el navegador, y las partidas y el progreso se quedan ahí. Así, analizar las partidas lleva más tiempo, pero nadie tiene que registrarse.
+
+Reasons in words
+fr Des explications en mots
+de Gründe in Worten
+es Razones con palabras
+
+It says why a move fails, for example because the piece was protecting another one. A number alone doesn’t teach much.
+fr Takeback dit pourquoi un coup échoue, par exemple parce que la pièce en protégeait une autre. Un chiffre seul n’apprend pas grand-chose.
+de Takeback sagt, warum ein Zug scheitert, zum Beispiel weil die Figur eine andere gedeckt hat. Aus einer Zahl allein lernt man wenig.
+es Dice por qué falla una jugada, por ejemplo porque la pieza defendía a otra. Un número por sí solo no enseña mucho.
+
+For beginners and strong players
+fr Pour les débutants comme pour les forts joueurs
+de Für Anfänger und starke Spieler
+es Para principiantes y jugadores fuertes
+
+Five levels change how hard the positions are and how much help there is.
+fr Cinq niveaux modifient la difficulté des positions et l’aide proposée.
+de Fünf Stufen bestimmen, wie schwer die Stellungen sind und wie viel Hilfe es gibt.
+es Cinco niveles cambian la dificultad de las posiciones y la ayuda que se ofrece.
+
+Takeback uses <1>Stockfish.js</1>, <2>chess.js</2> and puzzles from <3>Lichess</3>. The chess pieces in these pictures are by Colin Burnett. The full list is on GitHub.
+fr Takeback utilise <1>Stockfish.js</1>, <2>chess.js</2> et des problèmes d’échecs de <3>Lichess</3>. Les pièces d’échecs de ces images sont de Colin Burnett. La liste complète est sur GitHub.
+de Takeback nutzt <1>Stockfish.js</1>, <2>chess.js</2> und Schachaufgaben von <3>Lichess</3>. Die Schachfiguren auf diesen Bildern sind von Colin Burnett. Die vollständige Liste steht auf GitHub.
+es Takeback usa <1>Stockfish.js</1>, <2>chess.js</2> y problemas de ajedrez de <3>Lichess</3>. Las piezas de ajedrez de estas imágenes son de Colin Burnett. La lista completa está en GitHub.
+
+Three cards with a chess board each: endings with queens, missed chances to win material, endings with rooks and minor pieces
+fr Trois cartes avec chacune un échiquier : finales de dames, occasions manquées de gagner du matériel, finales de tours et de pièces mineures
+de Drei Karten mit je einem Schachbrett: Damenendspiele, verpasste Chancen auf Materialgewinn, Endspiele mit Türmen und Leichtfiguren
+es Tres tarjetas con un tablero de ajedrez cada una: finales de damas, ocasiones perdidas de ganar material, finales de torres y piezas menores
+
+What costs me the most in my own games.
+fr Ce qui me coûte le plus dans mes propres parties.
+de Was mich in meinen eigenen Partien am meisten kostet.
+es Lo que más me cuesta en mis propias partidas.
 
 Wardrobe app
 fr Application garde-robe
